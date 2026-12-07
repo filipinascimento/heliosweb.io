@@ -1,6 +1,6 @@
 {
   "name": "heliosweb.io",
-  "version": "0.11.0",
+  "version": "0.11.1",
   "private": true,
   "description": "Helios documentation and website source.",
   "type": "module",

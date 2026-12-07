@@ -322,7 +322,7 @@ def test_homepage_lists_three_newest_published_blog_posts(tmp_path):
             f"---\ndate: {year}-01-0{day}\nslug: entry-{day}\n{draft}---\n\n"
             f"# Entry {day}\n\nOpening.\n\n<!-- more -->\n\nBody.\n"
         )
-    subprocess.run([sys.executable, "-m", "mkdocs", "build", "--strict"], cwd=tmp_path, check=True)
+    subprocess.run([sys.executable, "-m", "mkdocs", "build", "-f", "mkdocs.yml", "--strict"], cwd=tmp_path, check=True)
     home = (tmp_path / "site/index.html").read_text()
     urls = [f'/docs/blog/entry-{day}/' for day in (4, 3, 2)]
     assert home.index(urls[0]) < home.index(urls[1]) < home.index(urls[2])

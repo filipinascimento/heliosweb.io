@@ -130,8 +130,8 @@ def rewrite_main_app_source(source: str) -> str:
 
 def on_post_build(config):
     """Show the newest published Material blog posts on the public homepage."""
-    site_dir = Path(config.config_file_path).parent / "site"
-    if Path(config.site_dir) != site_dir / "docs":
+    site_dir = Path(config.config_file_path).resolve().parent / "site"
+    if Path(config.site_dir).resolve() != site_dir / "docs":
         return
     blog = config.plugins["material/blog"].blog
     posts = sorted(blog.posts, key=lambda post: post.config.date.created, reverse=True)
