@@ -82,7 +82,7 @@ Create a package:
   },
   "dependencies": {
     "helios-network": "^0.11.1",
-    "helios-web": "^0.11.0"
+    "helios-web": "^0.11.1"
   },
   "devDependencies": {
     "vite": "^6.4.6"

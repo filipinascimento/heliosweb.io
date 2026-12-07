@@ -33,7 +33,10 @@ def test_mkdocs_material_and_sidecode_are_configured():
     assert "assets/stylesheets/helios.css" in config["extra_css"]
     assert "assets/javascripts/api-search.js" in config["extra_javascript"]
     assert config["extra"]["homepage"] == "https://heliosweb.io/"
-    assert config["extra"]["version"]["default"] == "0.11.0"
+    assert config["extra"]["version"]["default"] == "0.11.1"
+    start_pages = next(item["Start here"] for item in config["nav"] if "Start here" in item)
+    assert {"Open your network": "getting-started/open-a-network.md"} in start_pages
+    assert {"Your first graph": "getting-started/interactive.md"} in start_pages
     assert any("Examples" in item for item in config["nav"])
     assert any("Apps And Integrations" in item for item in config["nav"])
     apps_nav = next(item["Apps And Integrations"] for item in config["nav"] if "Apps And Integrations" in item)

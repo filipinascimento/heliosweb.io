@@ -177,7 +177,7 @@ reports browser console errors.
 
 Docs versions follow package releases. Keep examples written with package-style
 imports and tag this repository with the matching release tag, such as
-`v0.11.0`.
+`v0.11.1`.
 
 Record documentation-impacting changes in the package changelog when a public
 API, supported file format, import path, persistence envelope, or generated

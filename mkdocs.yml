@@ -81,9 +81,9 @@ extra_javascript:
 extra:
   homepage: https://heliosweb.io/
   version:
-    default: "0.11.0"
+    default: "0.11.1"
   helios:
-    docs_channel: "0.11.0"
+    docs_channel: "0.11.1"
     public_urls:
       landing: https://heliosweb.io/
       app: https://heliosweb.io/app/
@@ -93,18 +93,22 @@ extra:
       link: https://github.com/filipinascimento/heliosweb.io
 
 nav:
-  - Overview: index.md
-  - Blog: blog/index.md
-  - Getting Started:
-      - Overview: getting-started/index.md
-      - First Visual Graph: getting-started/interactive.md
+  - Start here:
+      - Welcome: index.md
+      - Open your network: getting-started/open-a-network.md
+      - Build a visualization: getting-started/index.md
+      - Installation: guides/installation.md
+      - Your first graph: getting-started/interactive.md
   - Examples:
       - Start Here: examples/index.md
-      - Visual Examples:
-          - Guide: examples/helios-web/index.md
+      - First steps:
+          - Visual examples guide: examples/helios-web/index.md
           - Basic Rendering: examples/helios-web/basic.md
           - Attributes, Mappers, And Legends: examples/helios-web/attributes-mappers.md
           - Interaction And Labels: examples/helios-web/interaction-labels.md
+      - Embeddings and dashboards:
+          - Fixed and live UMAP: examples/helios-web/umap.md
+          - Search a coauthorship network: examples/helios-web/coauthors.md
           - Layouts And Filters: examples/helios-web/layouts-filters.md
           - Persistence And Export: examples/helios-web/persistence-export.md
           - Touch And Mobile Controls: examples/helios-web/mobile-custom.md
@@ -117,7 +121,9 @@ nav:
           - Language Bindings: examples/helios-network/language-bindings.md
   - Guides:
       - Overview: guides/index.md
-      - Installation And Bundling: guides/installation.md
+      - UMAP embeddings:
+          - Explore and interpret a map: guides/umap.md
+          - Prepare your own data in Python: guides/umap-python.md
       - Behaviors: guides/behaviors.md
       - Data Formats:
           - Overview: guides/data-formats/index.md
@@ -200,3 +206,4 @@ nav:
           - Serialization: api/helios-network-native-c/section-serialization.md
           - Measurements: api/helios-network-native-c/section-measurements.md
           - Measurement Sessions: api/helios-network-native-c/section-measurement-sessions.md
+  - Blog: blog/index.md

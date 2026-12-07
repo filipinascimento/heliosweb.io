@@ -1,6 +1,6 @@
 {
   "name": "heliosweb.io",
-  "version": "0.11.1",
+  "version": "0.11.2",
   "private": true,
   "description": "Helios documentation and website source.",
   "type": "module",
@@ -8,11 +8,11 @@
     "build": "python3 scripts/build_docs.py",
     "link:local": "npm link helios-network helios-web",
     "test": "pytest tests",
-    "version:docs": "mike deploy --push --update-aliases 0.11.0 latest"
+    "version:docs": "mike deploy --push --update-aliases 0.11.1 latest"
   },
   "dependencies": {
     "helios-network": "0.11.1",
-    "helios-web": "^0.11.0"
+    "helios-web": "^0.11.1"
   },
   "devDependencies": {
     "playwright": "^1.61.1",

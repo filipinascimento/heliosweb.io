@@ -21,6 +21,8 @@ changing behavior parameters.
   node and edge visual channels using the new chainable attribute writers.
 - [Interaction and labels](interaction-labels.md) covers selection, hover, and
   label behavior.
+- [Fixed and live UMAP](umap.md) compares saved coordinates with a running weighted graph layout.
+- [Search a coauthorship network](coauthors.md) combines category colors, search, tooltips and camera focus.
 - [Layouts and filters](layouts-filters.md) controls layout execution and
   narrows the rendered view with attribute filters.
 - [Persistence and export](persistence-export.md) saves/restores visualization

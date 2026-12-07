@@ -37158,19 +37158,19 @@ function md(r, e, t) {
   return n;
 }
 const nm = $l(0.44, {
-  sizeMul: 2,
+  sizeMul: 1.2,
   opacityMul: 1,
   outlineMul: 2,
   discard: !1,
   forceMaxAlpha: !0
 }), Gw = $l(0.3, {
-  sizeMul: 1.5,
+  sizeMul: 1.1,
   opacityMul: 1,
   outlineMul: 1.25,
   discard: !1,
   forceMaxAlpha: !1
 }), vc = $l(0.14, {
-  sizeMul: 1.35,
+  sizeMul: 1.05,
   opacityMul: 1,
   outlineMul: 1.1,
   discard: !1,
@@ -53298,7 +53298,7 @@ class DR {
   }
 }
 const Ea = Object.freeze({
-  mode: "auto",
+  mode: "selected-only",
   source: null,
   sourceVersion: 0,
   maxVisible: 120,

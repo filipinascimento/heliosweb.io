@@ -30,7 +30,7 @@ npm run dev
   },
   "dependencies": {
     "helios-network": "^0.11.1",
-    "helios-web": "^0.11.0"
+    "helios-web": "^0.11.1"
   },
   "devDependencies": {
     "vite": "^6.4.6"
@@ -137,3 +137,9 @@ those local package links before `npm run build`.
   heliosweb.io vendor bundles.
 - **WebGPU unavailable**: Helios falls back to WebGL2. Use WebGPU-specific tests
   only on a browser/profile that exposes WebGPU.
+
+## Keep an existing dashboard on its tested release
+
+A project's lockfile records the exact version its author used. Run `npm ci` to reinstall it. To reproduce a dashboard built against 0.10.9, use `npm install --save-exact helios-web@0.10.9` in that project. The [release archive](https://github.com/filipinascimento/helios-web/releases) lists the other tagged versions.
+
+For a dashboard moving to 0.11, [Search a coauthorship network](../examples/helios-web/coauthors.md) shows label-based palettes, the hover events and click-to-focus without Helios panels.

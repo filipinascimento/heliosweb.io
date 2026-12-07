@@ -1,8 +1,8 @@
 # Guides
 
-Guides explain how the runtime pieces fit together. They are longer-form than
-examples: an example should show one small thing; a guide should explain when to
-use it, what it changes internally, and what tradeoffs matter in an application.
+## Visualize a feature matrix
+
+[Explore a UMAP](umap.md) in the browser or [prepare your own embedding in Python](umap-python.md). Both paths lead to an editable example.
 
 ## Application Setup
 
@@ -32,8 +32,3 @@ use it, what it changes internally, and what tradeoffs matter in an application.
   contract for generated reference pages and future declaration generation.
 - [Apps and integrations](../apps/index.md) covers Helios CLI, Widget, and
   Desktop host surfaces.
-
-The next guide topics should be renderer capability strategy, production
-deployment, mobile input design, app-shell integration, and remote storage
-backends. New guides should include code and link back to the generated API
-reference instead of describing unverified behavior from memory.

@@ -14,6 +14,9 @@ const DOCS_SITE = path.resolve(fileURLToPath(new URL('..', import.meta.url)));
 const SITE_DIR = path.join(DOCS_SITE, 'site');
 const OUTPUT_DIR = path.join(DOCS_SITE, 'output', 'playwright');
 const TARGETS = [
+  { id: 'umap-fixed', path: '/docs/examples/helios-web/umap/', bodyName: 'umap_fixed_embedding' },
+  { id: 'umap-live', path: '/docs/examples/helios-web/umap/', bodyName: 'umap_live_graph' },
+  { id: 'coauthor-dashboard', path: '/docs/examples/helios-web/coauthors/', bodyName: 'coauthor_dashboard' },
   { id: 'basic-rendering', path: '/docs/examples/helios-web/basic/', bodyName: 'helios_web_basic_rendering' },
   { id: 'loading-building', path: '/docs/examples/helios-web/attributes-mappers/', bodyName: 'helios_web_loading_building' },
   { id: 'mappers-legends', path: '/docs/examples/helios-web/attributes-mappers/', bodyName: 'helios_web_mappers_legends' },
@@ -158,6 +161,20 @@ async function main() {
       }
       await page.screenshot({ path: screenshot, clip: bounds });
       await assertNonBlankPng(screenshot, target.id);
+      if (target.id === 'umap-fixed') {
+        await stage.getByRole('checkbox', { name: 'Show neighborhood edges' }).check();
+      }
+      if (target.id === 'umap-live') {
+        await stage.getByRole('button', { name: 'Pause layout' }).click();
+        await stage.getByRole('button', { name: 'Resume layout' }).click();
+      }
+      if (target.id === 'coauthor-dashboard') {
+        const search = stage.getByRole('searchbox', { name: 'Search authors' });
+        await search.fill('Mary');
+        await stage.getByText('2 matching authors', { exact: true }).waitFor();
+        await stage.getByRole('checkbox', { name: 'Engineering' }).check();
+        await stage.getByText('1 matching author', { exact: true }).waitFor();
+      }
       if (target.id === 'selection-hover-labels') {
         const labels = stage.locator('.helios-label-layer text[data-node-id]');
         await labels.nth(1).waitFor({ state: 'visible' });

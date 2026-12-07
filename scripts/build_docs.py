@@ -270,9 +270,9 @@ def write_root_homepage(site_dir: Path, posts) -> None:
   </section>
   <div class="below">
     <section>
-      <h2>Open The App</h2>
-      <p>Explore a 10,000-node Watts-Strogatz graph in Helios Web 0.11. On a Mac trackpad, pinch or scroll over the graph to zoom.</p>
-      <a href="/app/">Go to /app/</a>
+      <h2>Explore your network</h2>
+      <p>Open a network file, color nodes by an attribute, and follow connections. You can also start with a sample graph.</p>
+      <a href="/app/">Open Helios</a>
     </section>
     <section>
       <h2>Build With Helios</h2>
