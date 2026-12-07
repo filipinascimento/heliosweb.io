@@ -6,6 +6,8 @@ docs_dir: docs
 site_dir: site/docs
 strict: true
 not_in_nav: |
+  examples/helios-web/transit-legend.md
+  examples/helios-web/build-dependencies.md
   examples/behaviors.md
   examples/persistence-save-restore.md
   api/helios-web/*.md
@@ -101,19 +103,23 @@ nav:
       - Your first graph: getting-started/interactive.md
   - Examples:
       - Start Here: examples/index.md
-      - First steps:
-          - Visual examples guide: examples/helios-web/index.md
-          - Basic Rendering: examples/helios-web/basic.md
-          - Attributes, Mappers, And Legends: examples/helios-web/attributes-mappers.md
-          - Interaction And Labels: examples/helios-web/interaction-labels.md
-      - Embeddings and dashboards:
-          - Fixed and live UMAP: examples/helios-web/umap.md
-          - Transit legend: examples/helios-web/transit-legend.md
-          - Build dependencies: examples/helios-web/build-dependencies.md
-          - Layouts And Filters: examples/helios-web/layouts-filters.md
-          - Persistence And Export: examples/helios-web/persistence-export.md
-          - Touch And Mobile Controls: examples/helios-web/mobile-custom.md
-          - Extension Patterns: examples/helios-web/advanced-apis.md
+      - Helios Web:
+          - Learning path: examples/helios-web/index.md
+          - Draw a graph: examples/helios-web/basic.md
+          - Name and size nodes: examples/helios-web/attributes-mappers.md
+          - Color by category: examples/helios-web/category-colors.md
+          - Label selected nodes: examples/helios-web/interaction-labels.md
+          - Find and frame nodes: examples/helios-web/find-nodes.md
+          - Layouts and filters: examples/helios-web/layouts-filters.md
+          - Save and export: examples/helios-web/persistence-export.md
+      - UMAP:
+          - Display fitted coordinates: examples/helios-web/umap.md
+          - Run a live layout: examples/helios-web/live-umap.md
+      - Customization:
+          - Touch controls and behaviors: examples/helios-web/mobile-custom.md
+          - Extension patterns: examples/helios-web/advanced-apis.md
+      - Showcase:
+          - Character network: showcases/character-network.md
       - Data/API Examples:
           - Guide: examples/helios-network/index.md
           - Graphs And Attributes: examples/helios-network/graphs-attributes.md

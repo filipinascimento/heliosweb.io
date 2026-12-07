@@ -1,104 +1,52 @@
-# Attributes, Mappers, And Legends
+# Name and size nodes
 
-Visual encodings begin with graph attributes. The recommended everyday API is
-the chainable attribute writer API from `helios-network`: use
-`nodeAttribute(...)`, `edgeAttribute(...)`, `nodeAttributes(...)`, and
-`edgeAttributes(...)` for normal application code. These helpers define missing
-attributes, write values, and bump attribute versions while preserving the
-WASM-buffer safety rules internally.
+## Label from an attribute
 
-The raw `withBufferAccess(...)` API still exists and is important for very large
-bulk writes or advanced integrations, but it is not the clearest API for most
-examples. Use the chainable writers first; drop down to buffer access only when
-you need tight control over typed-array views and write loops.
+Start with the [four-node graph](basic.md). Add a string for each node, in creation order. Set the label source to the name of that attribute.
 
-## Loading Data With Attributes
-
-This example builds a graph from ordinary application rows. The label attribute
-is written with `nodeAttribute(...)`, and the labels behavior is configured to
-read from that attribute. The graph rows could come from JSON, CSV parsing, a
-database query, or any other loading step.
-
-```javascript sidecode title="Load Data Into A Network" console=true height=440
+```javascript sidecode title="Read labels from a node attribute" height=420
 //@BODY helios_web_loading_building
-import HeliosNetwork from "helios-network";
-import { Helios } from "helios-web";
+import HeliosNetwork from 'helios-network';
+import { Helios } from 'helios-web';
 
-const nodeRows = ['Ada', 'Grace', 'Katherine', 'Mary', 'Radia', 'Evelyn'];
-const edgeRows = [[0, 1], [1, 2], [2, 3], [3, 4], [4, 5], [5, 0], [0, 3]];
+const network = await HeliosNetwork.create();
+const [a, b, c, d] = network.addNodes(4);
+network.addEdges([[a, b], [b, c], [b, d]]);
+network.nodeAttribute('name', ['A', 'B', 'C', 'D']);
 
-const network = await HeliosNetwork.create({ directed: false });
-const nodes = network.addNodes(nodeRows.length);
-
-network.addEdges(edgeRows.map(([source, target]) => [nodes[source], nodes[target]]));
-network.nodeAttribute('label', (_current, _id, ordinal) => nodeRows[ordinal]);
-
-const helios = new Helios(network, {
-  container,
-  mode: '2d',
-  behaviors: {
-    labels: { mode: 'auto', source: 'label' },
-  },
-});
-
+const helios = new Helios(network, { container, mode: '2d' });
 await helios.ready;
-helios.frameNetwork({ animate: false });
+helios.labels({ mode: 'auto', source: 'name' });
 ```
 
-## Mapping Numeric Attributes
+## Map a number to size
 
-This example maps data attributes onto visual channels. The `score` node
-attribute drives node color and size, while the `strength` edge attribute drives
-edge width. Mappers and legends are built-in behaviors, so the code uses
-`helios.behavior.mappers` after the instance is ready rather than manipulating
-renderer internals.
+Keep the names and edges. Add a score for each node and map it to size. B has the highest score and should be the largest. Change D’s score to `9` and run the example again.
 
-```javascript sidecode title="Map Attributes To Visual Channels" console=true height=470
+```javascript sidecode title="Map score to node size" height=420
+//@REF BODY helios_web_loading_building
 //@BODY helios_web_mappers_legends
-import HeliosNetwork from "helios-network";
-import { Helios } from "helios-web";
-
-const network = await HeliosNetwork.create({ directed: false });
-const nodes = network.addNodes(18);
-const edges = network.addEdges(Array.from(nodes).flatMap((node, index) => [
-  [node, nodes[(index + 1) % nodes.length]],
-  [node, nodes[(index + 5) % nodes.length]],
-]));
-
-network
-  .nodeAttribute('score', (_current, _id, ordinal) => ordinal / (nodes.length - 1))
-  .edgeAttribute('strength', (_current, _id, ordinal) => 0.25 + (ordinal % 8) / 10);
-
-const helios = new Helios(network, {
-  container,
-  mode: '2d',
-  behaviors: {
-    legends: { showNodeColor: true, showNodeSize: true, showEdgeWidth: true },
-  },
-});
-
-await helios.ready;
-helios.behavior.mappers.setChannelConfig('node', 'color', {
-  type: 'colormap',
-  attributes: 'score',
-  colormap: 'interpolateViridis',
-  domain: [0, 1],
-});
+network.nodeAttribute('score', [2, 9, 5, 3]);
 helios.behavior.mappers.setChannelConfig('node', 'size', {
-  type: 'linear',
-  attributes: 'score',
-  domain: [0, 1],
-  range: [4, 12],
+  type: 'linear', attributes: 'score',
+  domain: [2, 9], range: [4, 12],
 });
-helios.behavior.mappers.setChannelConfig('edge', 'width', {
-  type: 'linear',
-  attributes: 'strength',
-  domain: [0, 1],
-  range: [0.8, 2.8],
-});
-helios.frameNetwork({ animate: false });
 ```
 
-The mapper examples deliberately use named graph attributes instead of hard-coded
-visual arrays. That keeps the graph portable: the same attributes can also be
-used by selectors, filters, legends, exports, and saved sessions.
+The domain gives the data values at the two ends of the size range.
+
+## Map an edge attribute
+
+Keep the node sizes. Give the three edges a weight in the order they were added. The edge from B to D gets the greatest width.
+
+```javascript sidecode title="Map weight to edge width" height=420
+//@REF BODY helios_web_loading_building
+//@REF BODY helios_web_mappers_legends
+//@BODY edge_width
+network.edgeAttribute('weight', [1, 2, 3]);
+helios.behavior.mappers.setChannelConfig('edge', 'width', {
+  type: 'linear', attributes: 'weight', domain: [1, 3], range: [1, 4],
+});
+```
+
+Next, [use color for categories](category-colors.md).

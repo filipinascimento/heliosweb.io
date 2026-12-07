@@ -142,4 +142,4 @@ those local package links before `npm run build`.
 
 A project's lockfile records the exact version its author used. Run `npm ci` to reinstall it. To reproduce a dashboard built against 0.10.9, use `npm install --save-exact helios-web@0.10.9` in that project. The [release archive](https://github.com/filipinascimento/helios-web/releases) lists the other tagged versions.
 
-For examples without Helios panels, see [category colors and hover events](../examples/helios-web/transit-legend.md) or [search and camera focus](../examples/helios-web/build-dependencies.md).
+Try the editable examples for [category colors](../examples/helios-web/category-colors.md), [click events](../examples/helios-web/interaction-labels.md#read-a-node-click), and [camera focus](../examples/helios-web/find-nodes.md).

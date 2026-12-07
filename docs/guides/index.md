@@ -2,7 +2,7 @@
 
 ## Visualize a feature matrix
 
-[Explore a UMAP](umap.md) in the browser or [prepare your own embedding in Python](umap-python.md). Both paths lead to an editable example.
+[Explore a UMAP](umap.md) in the browser or [prepare your own embedding in Python](umap-python.md). The [live UMAP tutorial](../examples/helios-web/live-umap.md) shows how to run the layout, label points and compare groups in code.
 
 ## Application Setup
 

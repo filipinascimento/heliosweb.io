@@ -1,39 +1,13 @@
-# Visual Examples
+# Learn Helios Web
 
-Helios Web examples are organized by the way people usually learn the library:
-start with a small rendered graph, add data attributes and mappers, add
-interaction, then move into layout, filtering, persistence, export, mobile
-behavior, and custom behavior.
+Start with four nodes and three edges. Each lesson adds a feature you can try in the editor. When a second example uses code from the first, its editor shows just the lines it adds.
 
-The snippets use package-style imports. In the docs runtime those imports are
-mapped to the local bundles staged under `assets/vendor/helios/`, so the code
-looks like package code while still running against this checkout.
+1. [Draw a graph](basic.md). Give Helios a network and a place to draw.
+2. [Name and size nodes](attributes-mappers.md). Read labels from a string attribute and map a number to node size.
+3. [Color by category](category-colors.md). Assign colors to groups and show their legend.
+4. [Label selected nodes](interaction-labels.md). Click a node to keep its name visible and read its attributes.
+5. [Find and frame nodes](find-nodes.md). Run a query, frame the matches, then select them.
+6. [Control the layout and filter the view](layouts-filters.md). Pause a layout or hide nodes below a threshold.
+7. [Save and export](persistence-export.md). Restore a selection or save a figure.
 
-Built-in behaviors attach by default. Most examples create `new Helios(...)`
-with only `container` and `mode`, then use `helios.behavior.*` for public
-behavior APIs. Constructor `behaviors` options appear only when the example is
-changing behavior parameters.
-
-## Categories
-
-- [Basic rendering](basic.md) creates the smallest useful visual graph.
-- [Attributes, mappers, and legends](attributes-mappers.md) maps data fields to
-  node and edge visual channels using the new chainable attribute writers.
-- [Interaction and labels](interaction-labels.md) covers selection, hover, and
-  label behavior.
-- [Fixed and live UMAP](umap.md) compares saved coordinates with a running weighted graph layout.
-- [Read a transit map by stop type](transit-legend.md) pairs a categorical palette with a clickable legend.
-- [Trace the inputs to a build artifact](build-dependencies.md) shows filename search, keyboard navigation and click-to-focus.
-- [Layouts and filters](layouts-filters.md) controls layout execution and
-  narrows the rendered view with attribute filters.
-- [Persistence and export](persistence-export.md) saves/restores visualization
-  state and creates a figure preview.
-- [Touch and mobile controls](mobile-custom.md) configures compact/touch state
-  and mobile-friendly behavior options.
-- [Extension patterns](advanced-apis.md) shows focused uses of
-  `HeliosFilter`, categorical colormap helpers, web component registration, and
-  custom UI controller patterns.
-
-The low-level buffer API is intentionally not the first thing shown in Helios
-Web examples. It remains documented as the fast path in
-[Helios Network low-level buffer access](../helios-network/buffer-access.md).
+Working with feature vectors? [Display a fitted embedding](umap.md) or follow the [live UMAP tutorial](live-umap.md). For a complete customized view, explore the [character network](../../showcases/character-network.md).

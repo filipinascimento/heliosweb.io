@@ -13,7 +13,7 @@ Valjean is linked to 36 other characters in the *Les Misérables* network. Zoom 
 
 ![Helios rendering of the Les Misérables character network, with Valjean selected in bold among the surrounding names.](../../assets/blog/helios-0-11-labels.png)
 
-[Explore the character network](../../examples/helios-web/interaction-labels.md)
+[Explore the character network](../../showcases/character-network.md)
 
 ## Zoom in where you’re looking
 
@@ -23,7 +23,7 @@ Put the pointer over a cluster and spread two fingers on a Mac trackpad. In a 2D
 
 In the example, Valjean is already selected. His name is a little larger and bold. We’ve given the graph room for twelve regular labels. Helios gives selected characters first choice, followed by highlighted ones, and uses the remaining space for other visible characters. As you move around, it keeps names in place where it can and makes room when they crowd together.
 
-Try **Selected labels only**. Valjean’s name stays visible. Hover over one of his neighbors and that character’s name appears too, just long enough to read it. This is handy when you’re following a few people through a network and occasionally want to know who else is nearby.
+Try changing the example’s label mode to `selected-only`. Valjean’s name stays visible. Hover over one of his neighbors and that character’s name appears too, just long enough to read it. This is handy when you’re following a few people through a network and occasionally want to know who else is nearby.
 
 If you embed Helios, the example uses `helios.labels({ mode: 'auto', source: 'Name', maxVisible: 12 })`. Switch the mode to `'selected-only'` to follow your selection. These modes replace the older `enabled` and `selectionMode` options.
 

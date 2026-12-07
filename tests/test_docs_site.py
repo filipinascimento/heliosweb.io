@@ -196,7 +196,13 @@ def test_examples_first_pages_use_real_sidecode_fences():
     ]:
         assert required in visual
     basic_text = (DOCS_SITE / "docs/examples/helios-web/basic.md").read_text(encoding="utf-8")
-    assert "helios.frameNetwork({ animate: false, paddingRatio: 0.02 });" in basic_text
+    assert "new Helios(network," in basic_text
+    assert "setTimeout(" not in basic_text
+    config = yaml.safe_load((DOCS_SITE / "mkdocs.yml").read_text())
+    examples = next(item["Examples"] for item in config["nav"] if "Examples" in item)
+    umap_pages = next(item["UMAP"] for item in examples if "UMAP" in item)
+    assert {"Display fitted coordinates": "examples/helios-web/umap.md"} in umap_pages
+    assert {"Run a live layout": "examples/helios-web/live-umap.md"} in umap_pages
 
 
 def test_docs_build_path_succeeds():
@@ -300,7 +306,8 @@ def test_docs_build_path_succeeds():
 def test_visual_validation_script_exists():
     script = DOCS_SITE / "scripts/validate_visual_examples.mjs"
     text = script.read_text(encoding="utf-8")
-    assert "exampleIdsByBodyName" in text
+    assert "umap_live_graph" in text
+    assert "umap_live_pause" in text
     assert "assertNonBlankPng" in text
 
 

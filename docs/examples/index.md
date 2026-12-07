@@ -1,20 +1,16 @@
 # Examples
 
-## Learn the renderer
+## Helios Web
 
-1. [Draw a small graph](helios-web/basic.md) from nodes and edges.
-2. [Give your data a visual encoding](helios-web/attributes-mappers.md) using color, size and edge width.
-3. [Explore interaction and labels](helios-web/interaction-labels.md) on a character network.
-4. [Make a transit legend](helios-web/transit-legend.md) with category colors and hover details.
-5. [Trace build dependencies](helios-web/build-dependencies.md) by finding files and inspecting their inputs.
+[Start with four nodes](helios-web/basic.md) and follow the [Helios Web learning path](helios-web/index.md) through attributes, labels, selection, camera controls and filters.
 
-## Work with embeddings
+## UMAP
 
-[Compare fixed and live UMAP views](helios-web/umap.md). Start with a fitted Iris embedding, then try a live layout of a weighted neighborhood graph. The [Python guide](../guides/umap-python.md) shows how to create the file.
+[Display a fitted embedding](helios-web/umap.md) when you have coordinates. [Run a live UMAP layout](helios-web/live-umap.md) when you have a weighted neighborhood graph. To make either file from a feature matrix, use the [Python guide](../guides/umap-python.md).
 
-## Extend an application
+## Customization
 
-[Layouts and filters](helios-web/layouts-filters.md), [persistence and export](helios-web/persistence-export.md), [touch controls](helios-web/mobile-custom.md) and [custom behaviors](helios-web/advanced-apis.md) each have editable examples.
+Try [touch controls and custom behaviors](helios-web/mobile-custom.md) or [extend the interface](helios-web/advanced-apis.md). The [character network showcase](../showcases/character-network.md) combines several features in one view.
 
 ## Data/API Examples
 

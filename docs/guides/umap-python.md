@@ -24,4 +24,17 @@ graph.save_zxnet("iris-embedding.zxnet")
 
 The export includes the fitted positions, neighborhood edges and their `umap_weight` values. [Download the result](../assets/umap/iris-embedding.zxnet) or [open the fixed-coordinate example](../examples/helios-web/umap.md). To display the positions in your own page, use `layout: { type: 'static' }` and `mode: '2d'`.
 
-If you only need the weighted graph, replace `model.fit_network(features)` with `model.fit_graph_network(features)`. This skips the Python coordinate optimization. Load that file with the GPU force layout to compute positions interactively. A smaller `n_neighbors` emphasizes smaller neighborhoods. Changing it requires rebuilding the graph from the features.
+## Export a graph for the live layout
+
+Use the same feature matrix and model as above. This time, build just the neighborhood graph. Helios Web will compute positions as you explore.
+
+```python
+graph = model.fit_graph_network(features)
+graph.define_attribute(AttributeScope.Node, "label", AttributeType.String, 1)
+graph.nodes["label"] = [f"Sample {i}" for i in range(len(features))]
+graph.save_zxnet("neighbors.zxnet")
+```
+
+Put `neighbors.zxnet` in your web app’s public directory. In the [live layout tutorial](../examples/helios-web/live-umap.md), replace the sample URL with `/neighbors.zxnet`. The label step works with the `label` attribute above. For group colors, use a category attribute from your own data.
+
+To change which samples count as neighbors, rebuild the graph with a different `n_neighbors` or metric in Python. Zooming and recoloring in the browser keep those neighborhoods intact.

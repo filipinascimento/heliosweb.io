@@ -15,9 +15,20 @@ const SITE_DIR = path.join(DOCS_SITE, 'site');
 const OUTPUT_DIR = path.join(DOCS_SITE, 'output', 'playwright');
 const TARGETS = [
   { id: 'umap-fixed', path: '/docs/examples/helios-web/umap/', bodyName: 'umap_fixed_embedding' },
-  { id: 'umap-live', path: '/docs/examples/helios-web/umap/', bodyName: 'umap_live_graph' },
-  { id: 'transit-legend', path: '/docs/examples/helios-web/transit-legend/', bodyName: 'transit_legend' },
-  { id: 'build-dependencies', path: '/docs/examples/helios-web/build-dependencies/', bodyName: 'build_dependencies' },
+  { id: 'umap-live', path: '/docs/examples/helios-web/live-umap/', bodyName: 'umap_live_graph' },
+  { id: 'edge-width', path: '/docs/examples/helios-web/attributes-mappers/', bodyName: 'edge_width' },
+  { id: 'umap-pause', path: '/docs/examples/helios-web/live-umap/', bodyName: 'umap_live_pause' },
+  { id: 'umap-edges', path: '/docs/examples/helios-web/umap/', bodyName: 'umap_show_edges' },
+  { id: 'umap-labels', path: '/docs/examples/helios-web/live-umap/', bodyName: 'umap_live_labels' },
+  { id: 'umap-groups', path: '/docs/examples/helios-web/live-umap/', bodyName: 'umap_live_groups' },
+  { id: 'categories', path: '/docs/examples/helios-web/category-colors/', bodyName: 'category_colors' },
+  { id: 'legend', path: '/docs/examples/helios-web/category-colors/', bodyName: 'category_legend' },
+  { id: 'named-categories', path: '/docs/examples/helios-web/category-colors/', bodyName: 'named_categories' },
+  { id: 'find', path: '/docs/examples/helios-web/find-nodes/', bodyName: 'find_nodes' },
+  { id: 'select-matches', path: '/docs/examples/helios-web/find-nodes/', bodyName: 'select_matches' },
+  { id: 'focus-match', path: '/docs/examples/helios-web/find-nodes/', bodyName: 'focus_match' },
+  { id: 'click', path: '/docs/examples/helios-web/interaction-labels/', bodyName: 'node_click' },
+  { id: 'character-showcase', path: '/docs/showcases/character-network/', bodyName: 'character_label_showcase' },
   { id: 'basic-rendering', path: '/docs/examples/helios-web/basic/', bodyName: 'helios_web_basic_rendering' },
   { id: 'loading-building', path: '/docs/examples/helios-web/attributes-mappers/', bodyName: 'helios_web_loading_building' },
   { id: 'mappers-legends', path: '/docs/examples/helios-web/attributes-mappers/', bodyName: 'helios_web_mappers_legends' },
@@ -162,44 +173,22 @@ async function main() {
       }
       await page.screenshot({ path: screenshot, clip: bounds });
       await assertNonBlankPng(screenshot, target.id);
-      if (target.id === 'umap-fixed') {
-        await stage.getByRole('checkbox', { name: 'Show neighborhood edges' }).check();
+      if (target.id === 'umap-pause') {
+        await canvas.click({ position: { x: 100, y: 100 } });
+        await stage.getByRole('button', { name: 'Run layout' }).click();
+        await stage.getByRole('button', { name: 'Pause layout' }).waitFor();
       }
-      if (target.id === 'umap-live') {
-        await stage.getByRole('button', { name: 'Pause layout' }).click();
-        await stage.getByRole('button', { name: 'Resume layout' }).click();
+      if (target.id === 'legend') {
+        await stage.locator('.helios-legend-row[data-category-value="0"]').click();
+        await stage.locator('.helios-legend-row[data-category-value="0"][data-selected="true"]').waitFor();
       }
-      if (target.id === 'transit-legend') {
-        const transfer = stage.getByRole('button', { name: 'Interchange', exact: true });
-        await transfer.click();
-        await stage.getByRole('button', { name: 'Interchange', pressed: true }).waitFor();
-        await transfer.click();
-        await stage.getByRole('button', { name: 'Interchange', pressed: false }).waitFor();
+      if (target.id === 'exporter-figure-output') {
+        await stage.locator('img.helios-export-preview').evaluate(image => image.decode());
       }
-      if (target.id === 'build-dependencies') {
-        const search = stage.getByRole('searchbox', { name: 'Find a file' });
-        await search.fill('css');
-        await stage.getByText('2 files', { exact: true }).waitFor();
-        await search.press('Enter');
-        await search.fill('missing.txt');
-        await stage.getByText('0 files', { exact: true }).waitFor();
-        if (await stage.getByRole('button', { name: 'Frame matches' }).isEnabled()) {
-          throw new Error('Framing an empty set of files should be disabled.');
-        }
-        await search.fill('');
-        await stage.getByText('8 files', { exact: true }).waitFor();
-      }
-      if (target.id === 'selection-hover-labels') {
-        const labels = stage.locator('.helios-label-layer text[data-node-id]');
-        await labels.nth(1).waitFor({ state: 'visible' });
-        const selectedOnly = stage.getByRole('checkbox', { name: 'Selected labels only' });
-        await selectedOnly.check();
-        await labels.nth(1).waitFor({ state: 'detached' });
-        if (await labels.first().textContent() !== 'Valjean') {
-          throw new Error('The selected-only example should keep Valjean visible.');
-        }
-        await selectedOnly.uncheck();
-        await labels.nth(1).waitFor({ state: 'visible' });
+      if (target.id === 'selection-hover-labels' || target.id === 'select-matches') {
+        const label = stage.locator('.helios-label-layer text[data-node-id="1"]');
+        await label.waitFor({ state: 'visible' });
+        if (await label.textContent() !== 'B') throw new Error('Expected the label of the selected node');
       }
       console.log(`validated ${target.id}`);
     }
