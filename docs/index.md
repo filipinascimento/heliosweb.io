@@ -12,7 +12,8 @@ Load a graph, select a node and follow its connections. If you already have a ne
 
 1. [Draw your first graph](getting-started/interactive.md) with Helios Network and Helios Web.
 2. [Map attributes to color and size](examples/helios-web/attributes-mappers.md).
-3. [Build a searchable coauthorship dashboard](examples/helios-web/coauthors.md) with your own controls, tooltips and click-to-focus.
+3. [Make a transit legend](examples/helios-web/transit-legend.md) that picks out transfer stations.
+4. [Trace build dependencies](examples/helios-web/build-dependencies.md) with filename search and click-to-focus.
 
 ## Find a tool or method
 

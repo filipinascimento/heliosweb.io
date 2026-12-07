@@ -22,7 +22,8 @@ changing behavior parameters.
 - [Interaction and labels](interaction-labels.md) covers selection, hover, and
   label behavior.
 - [Fixed and live UMAP](umap.md) compares saved coordinates with a running weighted graph layout.
-- [Search a coauthorship network](coauthors.md) combines category colors, search, tooltips and camera focus.
+- [Read a transit map by stop type](transit-legend.md) pairs a categorical palette with a clickable legend.
+- [Trace the inputs to a build artifact](build-dependencies.md) shows filename search, keyboard navigation and click-to-focus.
 - [Layouts and filters](layouts-filters.md) controls layout execution and
   narrows the rendered view with attribute filters.
 - [Persistence and export](persistence-export.md) saves/restores visualization

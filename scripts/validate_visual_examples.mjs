@@ -16,7 +16,8 @@ const OUTPUT_DIR = path.join(DOCS_SITE, 'output', 'playwright');
 const TARGETS = [
   { id: 'umap-fixed', path: '/docs/examples/helios-web/umap/', bodyName: 'umap_fixed_embedding' },
   { id: 'umap-live', path: '/docs/examples/helios-web/umap/', bodyName: 'umap_live_graph' },
-  { id: 'coauthor-dashboard', path: '/docs/examples/helios-web/coauthors/', bodyName: 'coauthor_dashboard' },
+  { id: 'transit-legend', path: '/docs/examples/helios-web/transit-legend/', bodyName: 'transit_legend' },
+  { id: 'build-dependencies', path: '/docs/examples/helios-web/build-dependencies/', bodyName: 'build_dependencies' },
   { id: 'basic-rendering', path: '/docs/examples/helios-web/basic/', bodyName: 'helios_web_basic_rendering' },
   { id: 'loading-building', path: '/docs/examples/helios-web/attributes-mappers/', bodyName: 'helios_web_loading_building' },
   { id: 'mappers-legends', path: '/docs/examples/helios-web/attributes-mappers/', bodyName: 'helios_web_mappers_legends' },
@@ -168,12 +169,25 @@ async function main() {
         await stage.getByRole('button', { name: 'Pause layout' }).click();
         await stage.getByRole('button', { name: 'Resume layout' }).click();
       }
-      if (target.id === 'coauthor-dashboard') {
-        const search = stage.getByRole('searchbox', { name: 'Search authors' });
-        await search.fill('Mary');
-        await stage.getByText('2 matching authors', { exact: true }).waitFor();
-        await stage.getByRole('checkbox', { name: 'Engineering' }).check();
-        await stage.getByText('1 matching author', { exact: true }).waitFor();
+      if (target.id === 'transit-legend') {
+        const transfer = stage.getByRole('button', { name: 'Interchange', exact: true });
+        await transfer.click();
+        await stage.getByRole('button', { name: 'Interchange', pressed: true }).waitFor();
+        await transfer.click();
+        await stage.getByRole('button', { name: 'Interchange', pressed: false }).waitFor();
+      }
+      if (target.id === 'build-dependencies') {
+        const search = stage.getByRole('searchbox', { name: 'Find a file' });
+        await search.fill('css');
+        await stage.getByText('2 files', { exact: true }).waitFor();
+        await search.press('Enter');
+        await search.fill('missing.txt');
+        await stage.getByText('0 files', { exact: true }).waitFor();
+        if (await stage.getByRole('button', { name: 'Frame matches' }).isEnabled()) {
+          throw new Error('Framing an empty set of files should be disabled.');
+        }
+        await search.fill('');
+        await stage.getByText('8 files', { exact: true }).waitFor();
       }
       if (target.id === 'selection-hover-labels') {
         const labels = stage.locator('.helios-label-layer text[data-node-id]');

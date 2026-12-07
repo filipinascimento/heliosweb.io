@@ -108,7 +108,8 @@ nav:
           - Interaction And Labels: examples/helios-web/interaction-labels.md
       - Embeddings and dashboards:
           - Fixed and live UMAP: examples/helios-web/umap.md
-          - Search a coauthorship network: examples/helios-web/coauthors.md
+          - Transit legend: examples/helios-web/transit-legend.md
+          - Build dependencies: examples/helios-web/build-dependencies.md
           - Layouts And Filters: examples/helios-web/layouts-filters.md
           - Persistence And Export: examples/helios-web/persistence-export.md
           - Touch And Mobile Controls: examples/helios-web/mobile-custom.md

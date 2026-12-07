@@ -5,7 +5,8 @@
 1. [Draw a small graph](helios-web/basic.md) from nodes and edges.
 2. [Give your data a visual encoding](helios-web/attributes-mappers.md) using color, size and edge width.
 3. [Explore interaction and labels](helios-web/interaction-labels.md) on a character network.
-4. [Build a coauthorship dashboard](helios-web/coauthors.md) with search, a custom legend, tooltips and click-to-focus.
+4. [Make a transit legend](helios-web/transit-legend.md) with category colors and hover details.
+5. [Trace build dependencies](helios-web/build-dependencies.md) by finding files and inspecting their inputs.
 
 ## Work with embeddings
 
