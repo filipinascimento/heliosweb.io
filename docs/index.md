@@ -11,9 +11,11 @@ Load a graph, select a node and follow its connections. If you already have a ne
 ## Build a visualization
 
 1. [Draw your first graph](getting-started/interactive.md) with Helios Network and Helios Web.
-2. [Map attributes to color and size](examples/helios-web/attributes-mappers.md).
+2. [Map visits to node size and clicks to edge width](examples/helios-web/attributes-mappers.md).
 3. [Color nodes by category](examples/helios-web/category-colors.md) and show the legend.
 4. [Select and label nodes](examples/helios-web/interaction-labels.md), then [find and frame a match](examples/helios-web/find-nodes.md).
+
+For a worked example that combines several features, [trace the tributaries of a river](examples/advanced/river-network.md) or browse the [advanced examples](examples/advanced/index.md).
 
 ## Find a tool or method
 

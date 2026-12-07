@@ -25,6 +25,7 @@ const helios = new Helios(network, { container, mode: '2d' });
 await helios.ready;
 
 const filter = new HeliosFilter({ scope: 'render' });
+// Apply the threshold to the rendered nodes while keeping the network intact.
 filter.upsertRule({
   id: 'high-score',
   type: 'numeric',
@@ -52,6 +53,7 @@ attributes.
 import { createCategoricalColormap } from "helios-web";
 
 const palette = createCategoricalColormap('CET_R1-BalancedRainbow', 4);
+// The palette uses 0–1 channels. CSS rgb() takes 0–255 for red, green, and blue.
 const cssColors = palette.map(([r, g, b, a]) =>
   `rgba(${Math.round(r * 255)}, ${Math.round(g * 255)}, ${Math.round(b * 255)}, ${a.toFixed(2)})`
 );
@@ -109,6 +111,7 @@ input.min = '0';
 input.max = '20';
 input.step = '0.25';
 input.value = String(sizeAttribute.value());
+// Write slider edits to Helios and reflect changes made elsewhere in the slider.
 input.addEventListener('input', () => sizeAttribute.write(Number(input.value)));
 sizeAttribute.subscribe((value) => { input.value = String(value); });
 row.append(input);

@@ -8,9 +8,9 @@
 
 [Display a fitted embedding](helios-web/umap.md) when you have coordinates. [Run a live UMAP layout](helios-web/live-umap.md) when you have a weighted neighborhood graph. To make either file from a feature matrix, use the [Python guide](../guides/umap-python.md).
 
-## Customization
+## Advanced examples
 
-Try [touch controls and custom behaviors](helios-web/mobile-custom.md) or [extend the interface](helios-web/advanced-apis.md). The [character network showcase](../showcases/character-network.md) combines several features in one view.
+Follow [incoming tributaries](advanced/river-network.md) on a fixed map or compare [communities and labels](../showcases/character-network.md) in a character network. The [advanced examples](advanced/index.md) also cover custom controls and behaviors.
 
 ## Data/API Examples
 

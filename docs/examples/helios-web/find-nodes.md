@@ -1,6 +1,6 @@
 # Find and frame nodes
 
-Search a node attribute and pass the matching indices to the camera. Change the query from B to D and run it again to focus on the other node.
+Find a junction in a trail network by its name, then pass the matching indices to the camera. Change the query from Lake to Camp and run it again. The camera moves to the other end of the trails.
 
 ```javascript sidecode title="Frame a node by name" height=420
 //@BODY find_nodes
@@ -8,15 +8,15 @@ import HeliosNetwork from 'helios-network';
 import { Helios } from 'helios-web';
 
 const network = await HeliosNetwork.create();
-const [a, b, c, d] = network.addNodes(4);
-network.addEdges([[a, b], [b, c], [b, d]]);
-network.nodeAttribute('name', ['A', 'B', 'C', 'D']);
+const [gate, lake, ridge, falls, camp] = network.addNodes(5);
+network.addEdges([[gate, lake], [lake, ridge], [ridge, camp], [lake, falls], [falls, camp]]);
+network.nodeAttribute('name', ['Gate', 'Lake', 'Ridge', 'Falls', 'Camp']);
 
 const helios = new Helios(network, { container, mode: '2d' });
 await helios.ready;
 helios.labels({ mode: 'auto', source: 'name' });
 
-const ids = network.selectNodes('name == "B"');
+const ids = network.selectNodes('name == "Lake"');
 if (ids.length) helios.cameraTargetNodes(ids, { animate: true });
 ```
 
@@ -45,4 +45,4 @@ helios.on(EVENTS.NODE_CLICK, ({ detail }) => {
 });
 ```
 
-To hide nodes outside a range, [apply a render filter](layouts-filters.md#filter-by-score).
+To hide nodes outside a range, [apply a render filter](layouts-filters.md#filter-by-visits).

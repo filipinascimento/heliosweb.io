@@ -115,11 +115,12 @@ nav:
       - UMAP:
           - Display fitted coordinates: examples/helios-web/umap.md
           - Run a live layout: examples/helios-web/live-umap.md
-      - Customization:
+      - Advanced examples:
+          - Overview: examples/advanced/index.md
+          - Trace tributaries: examples/advanced/river-network.md
+          - Character network: showcases/character-network.md
           - Touch controls and behaviors: examples/helios-web/mobile-custom.md
           - Extension patterns: examples/helios-web/advanced-apis.md
-      - Showcase:
-          - Character network: showcases/character-network.md
       - Data/API Examples:
           - Guide: examples/helios-network/index.md
           - Graphs And Attributes: examples/helios-network/graphs-attributes.md

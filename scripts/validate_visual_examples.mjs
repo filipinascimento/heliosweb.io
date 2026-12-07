@@ -14,6 +14,7 @@ const DOCS_SITE = path.resolve(fileURLToPath(new URL('..', import.meta.url)));
 const SITE_DIR = path.join(DOCS_SITE, 'site');
 const OUTPUT_DIR = path.join(DOCS_SITE, 'output', 'playwright');
 const TARGETS = [
+  { id: 'river', path: '/docs/examples/advanced/river-network/', bodyName: 'trace_tributaries' },
   { id: 'umap-fixed', path: '/docs/examples/helios-web/umap/', bodyName: 'umap_fixed_embedding' },
   { id: 'umap-live', path: '/docs/examples/helios-web/live-umap/', bodyName: 'umap_live_graph' },
   { id: 'edge-width', path: '/docs/examples/helios-web/attributes-mappers/', bodyName: 'edge_width' },
@@ -173,6 +174,18 @@ async function main() {
       }
       await page.screenshot({ path: screenshot, clip: bounds });
       await assertNonBlankPng(screenshot, target.id);
+      if (target.id === 'river') {
+        // The first confluence joins Pine and Alder. A real click on Mill
+        // should replace that selection with Fork, Birch, and Mill.
+        const selected = () => [...window.__helios.behavior.selection.state.selectedNodes].sort().join();
+        if (await page.evaluate(selected) !== '0,1,2') throw new Error('Expected the incoming streams at Fork');
+        const mill = stage.locator('.helios-label-layer text[data-node-id="4"]');
+        const point = await mill.evaluate(label => ({
+          x: Number(label.dataset.anchorX), y: Number(label.dataset.anchorY),
+        }));
+        await canvas.click({ position: point });
+        await page.waitForFunction(() => [...window.__helios.behavior.selection.state.selectedNodes].sort().join() === '2,3,4');
+      }
       if (target.id === 'umap-pause') {
         await canvas.click({ position: { x: 100, y: 100 } });
         await stage.getByRole('button', { name: 'Run layout' }).click();
@@ -188,7 +201,8 @@ async function main() {
       if (target.id === 'selection-hover-labels' || target.id === 'select-matches') {
         const label = stage.locator('.helios-label-layer text[data-node-id="1"]');
         await label.waitFor({ state: 'visible' });
-        if (await label.textContent() !== 'B') throw new Error('Expected the label of the selected node');
+        const expected = target.id === 'selection-hover-labels' ? 'Guide' : 'Lake';
+        if (await label.textContent() !== expected) throw new Error('Expected the label of the selected node');
       }
       console.log(`validated ${target.id}`);
     }

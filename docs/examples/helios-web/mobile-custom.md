@@ -40,6 +40,7 @@ const helios = new Helios(network, {
 });
 
 await helios.ready;
+// Preview the compact interface in this example even on a wide screen.
 helios.behavior.interface.setViewportWidth(360);
 helios.frameNetwork({ animate: false });
 ```
@@ -67,6 +68,7 @@ class SelectFirstNodesBehavior extends Behavior {
   static id = 'select-first-nodes';
 
   attach(context) {
+    // The host supplies the graph and its built-in selection behavior at attachment time.
     super.attach(context);
     context.helios.behavior.selection.selectNodes(
       Array.from(nodes).slice(0, 4),

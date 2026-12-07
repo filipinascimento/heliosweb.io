@@ -1,6 +1,6 @@
 # Learn Helios Web
 
-Start with four nodes and three edges. Each lesson adds a feature you can try in the editor. When a second example uses code from the first, its editor shows just the lines it adds.
+Start with four nodes and three edges. Then size web pages by visits, color a food web by group, and focus the camera on a trail junction. Each lesson adds a feature you can try in the editor. When a second example uses code from the first, its editor shows just the lines it adds.
 
 1. [Draw a graph](basic.md). Give Helios a network and a place to draw.
 2. [Name and size nodes](attributes-mappers.md). Read labels from a string attribute and map a number to node size.
@@ -10,4 +10,4 @@ Start with four nodes and three edges. Each lesson adds a feature you can try in
 6. [Control the layout and filter the view](layouts-filters.md). Pause a layout or hide nodes below a threshold.
 7. [Save and export](persistence-export.md). Restore a selection or save a figure.
 
-Working with feature vectors? [Display a fitted embedding](umap.md) or follow the [live UMAP tutorial](live-umap.md). For a complete customized view, explore the [character network](../../showcases/character-network.md).
+Working with feature vectors? [Display a fitted embedding](umap.md) or follow the [live UMAP tutorial](live-umap.md). To combine these techniques, try the [advanced examples](../advanced/index.md).

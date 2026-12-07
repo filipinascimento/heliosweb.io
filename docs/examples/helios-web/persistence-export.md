@@ -1,8 +1,8 @@
 # Save a view and export a figure
 
-## Restore a selection
+## Restore a selection { #save-and-restore-state }
 
-Start with the four-node graph. Select B, save the view, then clear the selection. Importing the saved state selects B again. Run it once with the last line commented out to see the difference.
+Return to the [first four-node graph](basic.md). Select B, save the view, then clear the selection. Importing the saved state selects B again. Run it once with the last line commented out to see the difference.
 
 ```javascript sidecode title="Restore a selection" height=420
 //@BODY helios_web_persistence

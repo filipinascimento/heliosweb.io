@@ -11,6 +11,7 @@ import { Helios } from "helios-web";
 
 const response = await fetch('/docs/assets/blog/les-miserables.json');
 if (!response.ok) throw new Error('Could not load the character network');
+// Each record contains a name, a community, a degree, and a saved position.
 const { nodes, edges } = await response.json();
 const network = await HeliosNetwork.create({ directed: false });
 network.addNodes(nodes.length);
@@ -22,12 +23,14 @@ network.nodeAttribute('_helios_visuals_position', nodes.map(n => n.position), {
   type: 'float', dimension: 3,
 });
 
+// Keep the saved layout so zooming changes the view while characters stay in place.
 const helios = new Helios(network, {
   container, ui: false, mode: '2d', layout: { type: 'static' },
   labels: { mode: 'auto', source: 'Name', maxVisible: 12, minScreenRadiusPx: 0 },
 });
 await helios.ready;
 helios.background([0.035, 0.07, 0.12, 1]);
+// Color separates communities. Size shows how many other characters each one meets.
 helios.behavior.mappers.setChannelConfig('node', 'color', {
   type: 'colormap', attributes: 'group', colormap: 'interpolateSpectral', domain: [-1.5, 8.5],
 });
@@ -36,6 +39,7 @@ helios.behavior.mappers.setChannelConfig('node', 'size', {
 });
 helios.legends(false);
 helios.nodeSizeScale(1.8);
+// Find Valjean by name so the selection works even if the rows are reordered.
 helios.behavior.selection.setNodeSelected(nodes.findIndex(n => n.name === 'Valjean'), true);
 helios.frameNetwork({ animate: false, paddingRatio: 0.08 });
 ```

@@ -1,28 +1,30 @@
 # Color nodes by category
 
-Use the same four nodes. Give each one a group and assign a color to each group ID. A and C share a color. Change C’s group from `0` to `1` and rerun.
+In this small food web, each link goes from food to consumer. Use one color for plants (group 0) and another for animals (group 1). Try changing the plant color in `range`. Grass and clover change together.
 
 ```javascript sidecode title="Map group IDs to colors" height=420
 //@BODY category_colors
 import HeliosNetwork from 'helios-network';
 import { Helios } from 'helios-web';
 
-const network = await HeliosNetwork.create();
-const [a, b, c, d] = network.addNodes(4);
-network.addEdges([[a, b], [b, c], [b, d]]);
-network.nodeAttribute('group', [0, 1, 0, 1]);
+const network = await HeliosNetwork.create({ directed: true });
+const [grass, clover, rabbit, vole, fox] = network.addNodes(5);
+network.addEdges([[grass, rabbit], [clover, rabbit], [grass, vole], [rabbit, fox], [vole, fox]]);
+network.nodeAttribute('name', ['Grass', 'Clover', 'Rabbit', 'Vole', 'Fox']);
+network.nodeAttribute('group', [0, 0, 1, 1, 1]);
 
 const helios = new Helios(network, { container, mode: '2d' });
 await helios.ready;
+helios.labels({ mode: 'auto', source: 'name' });
 helios.behavior.mappers.setChannelConfig('node', 'color', {
   type: 'categorical', attributes: 'group',
-  domain: [0, 1], range: ['#3478b5', '#e79442'],
+  domain: [0, 1], range: ['#43835c', '#e79442'],
 });
 ```
 
 ## Select a group from the legend
 
-Helios draws a legend from the color mapper. Set its click action to `select`, then click the entry for group 0. Both nodes in that group become selected.
+Helios draws a legend from the color mapper. Set its click action to `select`, then click the entry for group 0. Grass and clover become selected.
 
 ```javascript sidecode title="Select a category" height=420
 //@REF BODY category_colors
@@ -37,10 +39,10 @@ If the group column contains strings, convert it to a category attribute. The di
 ```javascript sidecode title="Map a text category" height=420
 //@REF BODY category_colors
 //@BODY named_categories
-network.nodeAttribute('kind', ['One', 'Two', 'One', 'Two']);
+network.nodeAttribute('kind', ['Plant', 'Plant', 'Animal', 'Animal', 'Animal']);
 network.categorizeNodeAttribute('kind');
 const { entries } = network.getNodeAttributeCategoryDictionary('kind');
-const colors = { One: '#3478b5', Two: '#e79442' };
+const colors = { Plant: '#43835c', Animal: '#e79442' };
 
 helios.behavior.mappers.setChannelConfig('node', 'color', {
   type: 'categorical', attributes: 'kind',

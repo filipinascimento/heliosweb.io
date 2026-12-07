@@ -2,16 +2,16 @@
 
 ## Pause the layout
 
-Start with the same four-node graph. Click a node to stop the layout and hold its position. You can still pan, zoom, and select nodes.
+Return to the four web pages from the [size example](attributes-mappers.md). Click a node to stop the layout and hold its position. You can still pan, zoom, and select nodes.
 
 ```javascript sidecode title="Pause a running layout" height=420
 //@BODY helios_web_layouts
 import HeliosNetwork from 'helios-network';
 import { EVENTS, Helios } from 'helios-web';
 
-const network = await HeliosNetwork.create();
-const [a, b, c, d] = network.addNodes(4);
-network.addEdges([[a, b], [b, c], [b, d]]);
+const network = await HeliosNetwork.create({ directed: true });
+const [home, guide, api, faq] = network.addNodes(4);
+network.addEdges([[home, guide], [guide, api], [guide, faq], [faq, home]]);
 
 const helios = new Helios(network, { container, mode: '2d' });
 await helios.ready;
@@ -20,17 +20,17 @@ helios.on(EVENTS.NODE_CLICK, () => helios.stopLayout());
 
 Call `helios.startLayout()` to let the nodes move again.
 
-## Filter by score
+## Filter by visits
 
-Keep the same view and click handler. Give the nodes the scores from the size example, then show only nodes with a score of at least five. B and C remain connected. Lower `min` to 3 to include D.
+Keep the same view and click handler. Reuse the sample visit counts and show pages with at least 50 visits. Guide and API remain connected. Lower `min` to 30 to include FAQ.
 
 ```javascript sidecode title="Filter by a numeric attribute" height=420
 //@REF BODY helios_web_layouts
 //@BODY helios_web_filters
-network.nodeAttribute('score', [2, 9, 5, 3]);
+network.nodeAttribute('visits', [20, 90, 50, 30]);
 helios.behavior.filters.replaceRules({
   scope: 'render',
-  nodeRules: [{ id: 'score', scope: 'node', type: 'numeric', attribute: 'score', min: 5 }],
+  nodeRules: [{ id: 'visits', scope: 'node', type: 'numeric', attribute: 'visits', min: 50 }],
 });
 ```
 
