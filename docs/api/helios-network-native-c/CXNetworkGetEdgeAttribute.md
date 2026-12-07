@@ -8,7 +8,7 @@
 <dt>Kind</dt>
 <dd>function</dd>
 <dt>Source</dt>
-<dd>src/native/include/helios/CXNetwork.h:492</dd>
+<dd>src/native/include/helios/CXNetwork.h:513</dd>
 </dl>
 
 ## Description
@@ -22,7 +22,7 @@ Fetches an edge attribute descriptor by name.
 <div markdown="1" class="helios-api-template-section">
 
 ```text
-CX_EXTERN CXAttributeRef CXNetworkGetEdgeAttribute(CXNetworkRef network, const CXString name);
+CX_WASM_EXPORT CXAttributeRef CXNetworkGetEdgeAttribute(CXNetworkRef network, const CXString name);
 ```
 
 </div>

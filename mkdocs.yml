@@ -44,8 +44,16 @@ theme:
     - content.code.copy
     - content.tabs.link
 
+hooks:
+  - scripts/build_docs.py
+
 plugins:
   - search
+  - blog:
+      post_url_format: "{slug}"
+      archive: false
+      categories: false
+      draft_if_future_date: true
   - sidecode:
       import_map:
         helios-web: /docs/assets/vendor/helios/helios-web.es.js
@@ -73,9 +81,9 @@ extra_javascript:
 extra:
   homepage: https://heliosweb.io/
   version:
-    default: "0.10.9"
+    default: "0.11.0"
   helios:
-    docs_channel: "0.10.9"
+    docs_channel: "0.11.0"
     public_urls:
       landing: https://heliosweb.io/
       app: https://heliosweb.io/app/
@@ -86,6 +94,7 @@ extra:
 
 nav:
   - Overview: index.md
+  - Blog: blog/index.md
   - Getting Started:
       - Overview: getting-started/index.md
       - First Visual Graph: getting-started/interactive.md

@@ -8,7 +8,7 @@
 <dt>Kind</dt>
 <dd>function</dd>
 <dt>Source</dt>
-<dd>src/native/include/helios/CXNetwork.h:602</dd>
+<dd>src/native/include/helios/CXNetwork.h:623</dd>
 </dl>
 
 ## Description
@@ -22,7 +22,7 @@ Returns a pointer to the raw network attribute buffer for the named attribute.
 <div markdown="1" class="helios-api-template-section">
 
 ```text
-CX_EXTERN void* CXNetworkGetNetworkAttributeBuffer(CXNetworkRef network, const CXString name);
+CX_WASM_EXPORT void* CXNetworkGetNetworkAttributeBuffer(CXNetworkRef network, const CXString name);
 ```
 
 </div>

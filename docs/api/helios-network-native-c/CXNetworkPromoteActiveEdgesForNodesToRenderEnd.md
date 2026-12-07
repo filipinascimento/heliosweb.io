@@ -8,7 +8,7 @@
 <dt>Kind</dt>
 <dd>function</dd>
 <dt>Source</dt>
-<dd>src/native/include/helios/CXNetwork.h:313</dd>
+<dd>src/native/include/helios/CXNetwork.h:334</dd>
 </dl>
 
 ## Description
@@ -22,7 +22,7 @@ Moves active edges incident to the supplied active nodes to the end of the nativ
 <div markdown="1" class="helios-api-template-section">
 
 ```text
-CX_EXTERN CXBool CXNetworkPromoteActiveEdgesForNodesToRenderEnd( CXNetworkRef network, const CXIndex *nodeIndices, CXSize nodeCount, CXNeighborDirection direction, CXSize *changedStart, CXSize *changedCount );
+CX_WASM_EXPORT CXBool CXNetworkPromoteActiveEdgesForNodesToRenderEnd( CXNetworkRef network, const CXIndex *nodeIndices, CXSize nodeCount, CXNeighborDirection direction, CXSize *changedStart, CXSize *changedCount );
 ```
 
 </div>

@@ -8,7 +8,7 @@
 <dt>Kind</dt>
 <dd>function</dd>
 <dt>Source</dt>
-<dd>src/native/include/helios/CXNetwork.h:574</dd>
+<dd>src/native/include/helios/CXNetwork.h:595</dd>
 </dl>
 
 ## Description
@@ -22,7 +22,7 @@ Replaces the packed offset/id/weight buffers for a multi-category attribute.
 <div markdown="1" class="helios-api-template-section">
 
 ```text
-CX_EXTERN CXBool CXNetworkSetMultiCategoryBuffers( CXNetworkRef network, CXAttributeScope scope, const CXString name, const uint32_t *offsets, CXSize offsetCount, const uint32_t *ids, CXSize idCount, const float *weights );
+CX_WASM_EXPORT CXBool CXNetworkSetMultiCategoryBuffers( CXNetworkRef network, CXAttributeScope scope, const CXString name, const uint32_t *offsets, CXSize offsetCount, const uint32_t *ids, CXSize idCount, const float *weights );
 ```
 
 </div>

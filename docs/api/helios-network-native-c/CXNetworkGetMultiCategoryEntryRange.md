@@ -8,7 +8,7 @@
 <dt>Kind</dt>
 <dd>function</dd>
 <dt>Source</dt>
-<dd>src/native/include/helios/CXNetwork.h:583</dd>
+<dd>src/native/include/helios/CXNetwork.h:604</dd>
 </dl>
 
 ## Description
@@ -22,7 +22,7 @@ Returns the [start,end) range for one entry inside the packed multi-category buf
 <div markdown="1" class="helios-api-template-section">
 
 ```text
-CX_EXTERN CXBool CXNetworkGetMultiCategoryEntryRange( CXNetworkRef network, CXAttributeScope scope, const CXString name, CXIndex index, CXSize *outStart, CXSize *outEnd );
+CX_WASM_EXPORT CXBool CXNetworkGetMultiCategoryEntryRange( CXNetworkRef network, CXAttributeScope scope, const CXString name, CXIndex index, CXSize *outStart, CXSize *outEnd );
 ```
 
 </div>

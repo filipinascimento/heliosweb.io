@@ -8,7 +8,7 @@
 <dt>Kind</dt>
 <dd>function</dd>
 <dt>Source</dt>
-<dd>src/native/include/helios/CXNetwork.h:636</dd>
+<dd>src/native/include/helios/CXNetwork.h:657</dd>
 </dl>
 
 ## Description
@@ -22,7 +22,7 @@ Compacts the network so that node and edge indices become contiguous starting at
 <div markdown="1" class="helios-api-template-section">
 
 ```text
-CX_EXTERN CXBool CXNetworkCompact( CXNetworkRef network, const CXString nodeOriginalIndexAttr, const CXString edgeOriginalIndexAttr );
+CX_WASM_EXPORT CXBool CXNetworkCompact( CXNetworkRef network, const CXString nodeOriginalIndexAttr, const CXString edgeOriginalIndexAttr );
 ```
 
 </div>

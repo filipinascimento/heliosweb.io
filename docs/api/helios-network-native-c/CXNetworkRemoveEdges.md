@@ -8,7 +8,7 @@
 <dt>Kind</dt>
 <dd>function</dd>
 <dt>Source</dt>
-<dd>src/native/include/helios/CXNetwork.h:382</dd>
+<dd>src/native/include/helios/CXNetwork.h:403</dd>
 </dl>
 
 ## Description
@@ -22,7 +22,7 @@ Removes the supplied edges from the network.
 <div markdown="1" class="helios-api-template-section">
 
 ```text
-CX_EXTERN CXBool CXNetworkRemoveEdges(CXNetworkRef network, const CXIndex *indices, CXSize count);
+CX_WASM_EXPORT CXBool CXNetworkRemoveEdges(CXNetworkRef network, const CXIndex *indices, CXSize count);
 ```
 
 </div>

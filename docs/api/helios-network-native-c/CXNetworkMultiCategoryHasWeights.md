@@ -8,7 +8,7 @@
 <dt>Kind</dt>
 <dd>function</dd>
 <dt>Source</dt>
-<dd>src/native/include/helios/CXNetwork.h:595</dd>
+<dd>src/native/include/helios/CXNetwork.h:616</dd>
 </dl>
 
 ## Description
@@ -22,7 +22,7 @@ Returns CXTrue when the multi-category attribute stores per-entry weights.
 <div markdown="1" class="helios-api-template-section">
 
 ```text
-CX_EXTERN CXBool CXNetworkMultiCategoryHasWeights(CXNetworkRef network, CXAttributeScope scope, const CXString name);
+CX_WASM_EXPORT CXBool CXNetworkMultiCategoryHasWeights(CXNetworkRef network, CXAttributeScope scope, const CXString name);
 ```
 
 </div>

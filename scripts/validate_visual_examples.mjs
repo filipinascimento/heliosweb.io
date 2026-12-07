@@ -158,6 +158,18 @@ async function main() {
       }
       await page.screenshot({ path: screenshot, clip: bounds });
       await assertNonBlankPng(screenshot, target.id);
+      if (target.id === 'selection-hover-labels') {
+        const labels = stage.locator('.helios-label-layer text[data-node-id]');
+        await labels.nth(1).waitFor({ state: 'visible' });
+        const selectedOnly = stage.getByRole('checkbox', { name: 'Selected labels only' });
+        await selectedOnly.check();
+        await labels.nth(1).waitFor({ state: 'detached' });
+        if (await labels.first().textContent() !== 'Valjean') {
+          throw new Error('The selected-only example should keep Valjean visible.');
+        }
+        await selectedOnly.uncheck();
+        await labels.nth(1).waitFor({ state: 'visible' });
+      }
       console.log(`validated ${target.id}`);
     }
 

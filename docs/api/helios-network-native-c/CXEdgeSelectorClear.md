@@ -8,7 +8,7 @@
 <dt>Kind</dt>
 <dd>function</dd>
 <dt>Source</dt>
-<dd>src/native/include/helios/CXNetwork.h:1071</dd>
+<dd>src/native/include/helios/CXNetwork.h:1092</dd>
 </dl>
 
 ## Description
@@ -22,7 +22,7 @@ Clears all indices from an edge selector without releasing its capacity.
 <div markdown="1" class="helios-api-template-section">
 
 ```text
-CX_EXTERN CXBool CXEdgeSelectorClear(CXEdgeSelectorRef selector);
+CX_WASM_EXPORT CXBool CXEdgeSelectorClear(CXEdgeSelectorRef selector);
 ```
 
 </div>

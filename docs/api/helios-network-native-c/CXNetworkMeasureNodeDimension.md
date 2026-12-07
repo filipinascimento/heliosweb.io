@@ -8,7 +8,7 @@
 <dt>Kind</dt>
 <dd>function</dd>
 <dt>Source</dt>
-<dd>src/native/include/helios/CXNetwork.h:886</dd>
+<dd>src/native/include/helios/CXNetwork.h:907</dd>
 </dl>
 
 ## Description
@@ -22,7 +22,7 @@ Computes local multiscale capacity and dimension for a single node. - `maxLevel`
 <div markdown="1" class="helios-api-template-section">
 
 ```text
-CX_EXTERN CXBool CXNetworkMeasureNodeDimension( CXNetworkRef network, CXIndex node, CXSize maxLevel, CXDimensionDifferenceMethod method, CXSize order, uint32_t *outCapacity, float *outDimension );
+CX_WASM_EXPORT CXBool CXNetworkMeasureNodeDimension( CXNetworkRef network, CXIndex node, CXSize maxLevel, CXDimensionDifferenceMethod method, CXSize order, uint32_t *outCapacity, float *outDimension );
 ```
 
 </div>

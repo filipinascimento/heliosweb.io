@@ -8,7 +8,7 @@
 <dt>Kind</dt>
 <dd>function</dd>
 <dt>Source</dt>
-<dd>src/native/include/helios/CXNetwork.h:380</dd>
+<dd>src/native/include/helios/CXNetwork.h:401</dd>
 </dl>
 
 ## Description
@@ -22,7 +22,7 @@ Inserts the provided edges, writing the new indices to `outIndices` when supplie
 <div markdown="1" class="helios-api-template-section">
 
 ```text
-CX_EXTERN CXBool CXNetworkAddEdges(CXNetworkRef network, const CXEdge *edges, CXSize count, CXIndex *outIndices);
+CX_WASM_EXPORT CXBool CXNetworkAddEdges(CXNetworkRef network, const CXEdge *edges, CXSize count, CXIndex *outIndices);
 ```
 
 </div>

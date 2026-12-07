@@ -8,7 +8,7 @@
 <dt>Kind</dt>
 <dd>function</dd>
 <dt>Source</dt>
-<dd>src/native/include/helios/CXNetwork.h:371</dd>
+<dd>src/native/include/helios/CXNetwork.h:392</dd>
 </dl>
 
 ## Description
@@ -22,7 +22,7 @@ Returns CXTrue if the given node index is currently active.
 <div markdown="1" class="helios-api-template-section">
 
 ```text
-CX_EXTERN CXBool CXNetworkIsNodeActive(CXNetworkRef network, CXIndex node);
+CX_WASM_EXPORT CXBool CXNetworkIsNodeActive(CXNetworkRef network, CXIndex node);
 ```
 
 </div>

@@ -8,7 +8,7 @@
 <dt>Kind</dt>
 <dd>function</dd>
 <dt>Source</dt>
-<dd>src/native/include/helios/CXNetwork.h:264</dd>
+<dd>src/native/include/helios/CXNetwork.h:285</dd>
 </dl>
 
 ## Description
@@ -22,7 +22,7 @@ Returns the allocated node free-list capacity (reserved slots).
 <div markdown="1" class="helios-api-template-section">
 
 ```text
-CX_EXTERN CXSize CXNetworkNodeFreeListCapacity(CXNetworkRef network);
+CX_WASM_EXPORT CXSize CXNetworkNodeFreeListCapacity(CXNetworkRef network);
 ```
 
 </div>

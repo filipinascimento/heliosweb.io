@@ -22,7 +22,7 @@ Serializes a network as GML. Lossy cases (for example unsupported attribute payl
 <div markdown="1" class="helios-api-template-section">
 
 ```text
-CX_EXTERN CXBool CXNetworkWriteGML(struct CXNetwork *network, const char *path);
+CX_WASM_EXPORT CXBool CXNetworkWriteGML(struct CXNetwork *network, const char *path);
 ```
 
 </div>

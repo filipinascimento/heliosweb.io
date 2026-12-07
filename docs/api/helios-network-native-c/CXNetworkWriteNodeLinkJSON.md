@@ -22,7 +22,7 @@ Serializes a network as node-link JSON compatible with common D3/NetworkX style 
 <div markdown="1" class="helios-api-template-section">
 
 ```text
-CX_EXTERN CXBool CXNetworkWriteNodeLinkJSON(struct CXNetwork *network, const char *path);
+CX_WASM_EXPORT CXBool CXNetworkWriteNodeLinkJSON(struct CXNetwork *network, const char *path);
 ```
 
 </div>

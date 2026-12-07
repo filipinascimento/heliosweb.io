@@ -68,7 +68,7 @@ the implementation pages when you want to configure an existing workflow.
 <a class="helios-api-directory-item" href="../LabelsBehavior/">
 <span>class</span>
 <strong>LabelsBehavior</strong>
-<em>Built-in behavior for SVG label overlays.</em>
+<em>Public state and runtime owner for the modular label system. Helios retains only a small facade; this behavior constructs and destroys HeliosLabelHost + LabelSystem and owns every subscription.</em>
 </a>
 <a class="helios-api-directory-item" href="../LayoutBehavior/">
 <span>class</span>

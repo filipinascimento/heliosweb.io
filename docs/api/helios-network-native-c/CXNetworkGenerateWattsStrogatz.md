@@ -8,7 +8,7 @@
 <dt>Kind</dt>
 <dd>function</dd>
 <dt>Source</dt>
-<dd>src/native/include/helios/CXNetwork.h:405</dd>
+<dd>src/native/include/helios/CXNetwork.h:426</dd>
 </dl>
 
 ## Description
@@ -22,7 +22,7 @@ Creates a Watts-Strogatz small-world graph.
 <div markdown="1" class="helios-api-template-section">
 
 ```text
-CX_EXTERN CXNetworkRef CXNetworkGenerateWattsStrogatz(CXSize nodeCount, CXSize neighborLevel, double rewiringProbability, CXBool directed, uint32_t seed);
+CX_WASM_EXPORT CXNetworkRef CXNetworkGenerateWattsStrogatz(CXSize nodeCount, CXSize neighborLevel, double rewiringProbability, CXBool directed, uint32_t seed);
 ```
 
 </div>

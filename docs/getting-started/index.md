@@ -13,7 +13,7 @@ then pass it to `new Helios(network, options)`.
 
 ## What To Install
 
-Use the current 0.10 package train across the renderer, graph core, and host
+Use the 0.11 releases across the renderer, graph core, and host
 tools.
 
 For a visual browser app:
@@ -65,7 +65,7 @@ const helios = new Helios(network, {
 
 await helios.ready;
 helios.nodeSizeScale(8);
-helios.behavior.labels.labels({ enabled: true, source: "label" });
+helios.labels({ mode: "auto", source: "label" });
 helios.frameNetwork({ animate: false });
 ```
 
@@ -81,11 +81,11 @@ Create a package:
     "build": "vite build"
   },
   "dependencies": {
-    "helios-network": "^0.10.3",
-    "helios-web": "^0.10.9"
+    "helios-network": "^0.11.1",
+    "helios-web": "^0.11.0"
   },
   "devDependencies": {
-    "vite": "^5"
+    "vite": "^6.4.6"
   },
 }
 ```

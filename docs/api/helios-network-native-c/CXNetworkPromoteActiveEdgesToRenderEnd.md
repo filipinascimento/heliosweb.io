@@ -8,7 +8,7 @@
 <dt>Kind</dt>
 <dd>function</dd>
 <dt>Source</dt>
-<dd>src/native/include/helios/CXNetwork.h:304</dd>
+<dd>src/native/include/helios/CXNetwork.h:325</dd>
 </dl>
 
 ## Description
@@ -22,7 +22,7 @@ Moves active edge indices to the end of the native active order, preserving batc
 <div markdown="1" class="helios-api-template-section">
 
 ```text
-CX_EXTERN CXBool CXNetworkPromoteActiveEdgesToRenderEnd( CXNetworkRef network, const CXIndex *indices, CXSize count, CXSize *changedStart, CXSize *changedCount );
+CX_WASM_EXPORT CXBool CXNetworkPromoteActiveEdgesToRenderEnd( CXNetworkRef network, const CXIndex *indices, CXSize count, CXSize *changedStart, CXSize *changedCount );
 ```
 
 </div>

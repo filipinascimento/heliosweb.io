@@ -8,7 +8,7 @@
 <dt>Kind</dt>
 <dd>function</dd>
 <dt>Source</dt>
-<dd>src/native/include/helios/CXNetwork.h:236</dd>
+<dd>src/native/include/helios/CXNetwork.h:257</dd>
 </dl>
 
 ## Description
@@ -22,7 +22,7 @@ Returns the semantic version string for the compiled library (e.g. "1.2.3").
 <div markdown="1" class="helios-api-template-section">
 
 ```text
-CX_EXTERN const char* CXNetworkVersionString(void);
+CX_WASM_EXPORT const char* CXNetworkVersionString(void);
 ```
 
 </div>

@@ -8,7 +8,7 @@
 <dt>Kind</dt>
 <dd>function</dd>
 <dt>Source</dt>
-<dd>src/native/include/helios/CXNetwork.h:463</dd>
+<dd>src/native/include/helios/CXNetwork.h:484</dd>
 </dl>
 
 ## Description
@@ -22,7 +22,7 @@ Collects neighbors at exactly the given concentric level (shortest-path hop dist
 <div markdown="1" class="helios-api-template-section">
 
 ```text
-CX_EXTERN CXBool CXNetworkCollectNeighborsAtLevel( CXNetworkRef network, const CXIndex *sourceNodes, CXSize sourceCount, CXNeighborDirection direction, CXSize level, CXBool includeSourceNodes, CXNodeSelectorRef outNodeSelector, CXEdgeSelectorRef outEdgeSelector );
+CX_WASM_EXPORT CXBool CXNetworkCollectNeighborsAtLevel( CXNetworkRef network, const CXIndex *sourceNodes, CXSize sourceCount, CXNeighborDirection direction, CXSize level, CXBool includeSourceNodes, CXNodeSelectorRef outNodeSelector, CXEdgeSelectorRef outEdgeSelector );
 ```
 
 </div>

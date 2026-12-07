@@ -8,7 +8,7 @@
 <dt>Kind</dt>
 <dd>function</dd>
 <dt>Source</dt>
-<dd>src/native/include/helios/CXNetwork.h:1056</dd>
+<dd>src/native/include/helios/CXNetwork.h:1077</dd>
 </dl>
 
 ## Description
@@ -22,7 +22,7 @@ Fills the selector with the provided node indices.
 <div markdown="1" class="helios-api-template-section">
 
 ```text
-CX_EXTERN CXBool CXNodeSelectorFillFromArray(CXNodeSelectorRef selector, const CXIndex *indices, CXSize count);
+CX_WASM_EXPORT CXBool CXNodeSelectorFillFromArray(CXNodeSelectorRef selector, const CXIndex *indices, CXSize count);
 ```
 
 </div>

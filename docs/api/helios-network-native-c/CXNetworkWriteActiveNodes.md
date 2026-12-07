@@ -8,7 +8,7 @@
 <dt>Kind</dt>
 <dd>function</dd>
 <dt>Source</dt>
-<dd>src/native/include/helios/CXNetwork.h:275</dd>
+<dd>src/native/include/helios/CXNetwork.h:296</dd>
 </dl>
 
 ## Description
@@ -22,7 +22,7 @@ Writes active node indices into caller-provided storage. When `capacity` is insu
 <div markdown="1" class="helios-api-template-section">
 
 ```text
-CX_EXTERN CXSize CXNetworkWriteActiveNodes(CXNetworkRef network, CXIndex *dst, CXSize capacity);
+CX_WASM_EXPORT CXSize CXNetworkWriteActiveNodes(CXNetworkRef network, CXIndex *dst, CXSize capacity);
 ```
 
 </div>

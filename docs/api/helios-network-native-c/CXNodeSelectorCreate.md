@@ -8,7 +8,7 @@
 <dt>Kind</dt>
 <dd>function</dd>
 <dt>Source</dt>
-<dd>src/native/include/helios/CXNetwork.h:1048</dd>
+<dd>src/native/include/helios/CXNetwork.h:1069</dd>
 </dl>
 
 ## Description
@@ -22,7 +22,7 @@ Creates a selector object for nodes with an optional initial capacity.
 <div markdown="1" class="helios-api-template-section">
 
 ```text
-CX_EXTERN CXNodeSelectorRef CXNodeSelectorCreate(CXSize initialCapacity);
+CX_WASM_EXPORT CXNodeSelectorRef CXNodeSelectorCreate(CXSize initialCapacity);
 ```
 
 </div>

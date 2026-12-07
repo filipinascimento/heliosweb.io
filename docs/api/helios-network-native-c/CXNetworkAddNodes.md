@@ -8,7 +8,7 @@
 <dt>Kind</dt>
 <dd>function</dd>
 <dt>Source</dt>
-<dd>src/native/include/helios/CXNetwork.h:367</dd>
+<dd>src/native/include/helios/CXNetwork.h:388</dd>
 </dl>
 
 ## Description
@@ -22,7 +22,7 @@ Appends `count` new nodes to the network. When `outIndices` is non-null it recei
 <div markdown="1" class="helios-api-template-section">
 
 ```text
-CX_EXTERN CXBool CXNetworkAddNodes(CXNetworkRef network, CXSize count, CXIndex *outIndices);
+CX_WASM_EXPORT CXBool CXNetworkAddNodes(CXNetworkRef network, CXSize count, CXIndex *outIndices);
 ```
 
 </div>

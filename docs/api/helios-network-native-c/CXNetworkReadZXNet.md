@@ -22,7 +22,7 @@ Reads a BGZF-compressed ZXNet file from disk.
 <div markdown="1" class="helios-api-template-section">
 
 ```text
-CX_EXTERN struct CXNetwork* CXNetworkReadZXNet(const char *path);
+CX_WASM_EXPORT struct CXNetwork* CXNetworkReadZXNet(const char *path);
 ```
 
 </div>

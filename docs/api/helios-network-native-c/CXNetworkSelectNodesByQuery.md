@@ -8,7 +8,7 @@
 <dt>Kind</dt>
 <dd>function</dd>
 <dt>Source</dt>
-<dd>src/native/include/helios/CXNetwork.h:226</dd>
+<dd>src/native/include/helios/CXNetwork.h:247</dd>
 </dl>
 
 ## Description
@@ -22,7 +22,7 @@ Evaluates a query string against the network, populating the provided selector. 
 <div markdown="1" class="helios-api-template-section">
 
 ```text
-CX_EXTERN CXBool CXNetworkSelectNodesByQuery(CXNetworkRef network, const CXString query, CXNodeSelectorRef selector);
+CX_WASM_EXPORT CXBool CXNetworkSelectNodesByQuery(CXNetworkRef network, const CXString query, CXNodeSelectorRef selector);
 ```
 
 </div>

@@ -8,7 +8,7 @@
 <dt>Kind</dt>
 <dd>function</dd>
 <dt>Source</dt>
-<dd>src/native/include/helios/CXNetwork.h:648</dd>
+<dd>src/native/include/helios/CXNetwork.h:669</dd>
 </dl>
 
 ## Description
@@ -22,7 +22,7 @@ Measures node degree for every node index (inactive nodes receive 0). Output buf
 <div markdown="1" class="helios-api-template-section">
 
 ```text
-CX_EXTERN CXBool CXNetworkMeasureDegree( CXNetworkRef network, CXNeighborDirection direction, float *outNodeDegree );
+CX_WASM_EXPORT CXBool CXNetworkMeasureDegree( CXNetworkRef network, CXNeighborDirection direction, float *outNodeDegree );
 ```
 
 </div>

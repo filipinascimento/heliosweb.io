@@ -8,7 +8,7 @@
 <dt>Kind</dt>
 <dd>function</dd>
 <dt>Source</dt>
-<dd>src/native/include/helios/CXNetwork.h:1062</dd>
+<dd>src/native/include/helios/CXNetwork.h:1083</dd>
 </dl>
 
 ## Description
@@ -22,7 +22,7 @@ Returns a pointer to the selector's contiguous index data.
 <div markdown="1" class="helios-api-template-section">
 
 ```text
-CX_EXTERN CXIndex* CXNodeSelectorData(CXNodeSelectorRef selector);
+CX_WASM_EXPORT CXIndex* CXNodeSelectorData(CXNodeSelectorRef selector);
 ```
 
 </div>

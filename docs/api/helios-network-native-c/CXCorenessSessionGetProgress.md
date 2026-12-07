@@ -8,7 +8,7 @@
 <dt>Kind</dt>
 <dd>function</dd>
 <dt>Source</dt>
-<dd>src/native/include/helios/CXNetwork.h:782</dd>
+<dd>src/native/include/helios/CXNetwork.h:803</dd>
 </dl>
 
 ## Description
@@ -22,7 +22,7 @@ Returns current progress metrics. Any output pointer may be NULL.
 <div markdown="1" class="helios-api-template-section">
 
 ```text
-CX_EXTERN void CXCorenessSessionGetProgress( CXCorenessSessionRef session, double *outProgressCurrent, double *outProgressTotal, CXCorenessPhase *outPhase, CXSize *outPeeledNodes, CXSize *outActiveNodes, uint32_t *outCurrentCore, uint32_t *outMaxCore );
+CX_WASM_EXPORT void CXCorenessSessionGetProgress( CXCorenessSessionRef session, double *outProgressCurrent, double *outProgressTotal, CXCorenessPhase *outPhase, CXSize *outPeeledNodes, CXSize *outActiveNodes, uint32_t *outCurrentCore, uint32_t *outMaxCore );
 ```
 
 </div>

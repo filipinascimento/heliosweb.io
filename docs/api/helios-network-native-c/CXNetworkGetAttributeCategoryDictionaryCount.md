@@ -8,7 +8,7 @@
 <dt>Kind</dt>
 <dd>function</dd>
 <dt>Source</dt>
-<dd>src/native/include/helios/CXNetwork.h:514</dd>
+<dd>src/native/include/helios/CXNetwork.h:535</dd>
 </dl>
 
 ## Description
@@ -22,7 +22,7 @@ Returns how many category entries are defined for a categorical attribute.
 <div markdown="1" class="helios-api-template-section">
 
 ```text
-CX_EXTERN CXSize CXNetworkGetAttributeCategoryDictionaryCount(CXNetworkRef network, CXAttributeScope scope, const CXString name);
+CX_WASM_EXPORT CXSize CXNetworkGetAttributeCategoryDictionaryCount(CXNetworkRef network, CXAttributeScope scope, const CXString name);
 ```
 
 </div>

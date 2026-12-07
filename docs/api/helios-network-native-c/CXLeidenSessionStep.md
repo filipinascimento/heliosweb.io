@@ -8,7 +8,7 @@
 <dt>Kind</dt>
 <dd>function</dd>
 <dt>Source</dt>
-<dd>src/native/include/helios/CXNetwork.h:971</dd>
+<dd>src/native/include/helios/CXNetwork.h:992</dd>
 </dl>
 
 ## Description
@@ -22,7 +22,7 @@ Advances the session by at most `budget` node-visits (best effort). Returns the 
 <div markdown="1" class="helios-api-template-section">
 
 ```text
-CX_EXTERN CXLeidenPhase CXLeidenSessionStep(CXLeidenSessionRef session, CXSize budget);
+CX_WASM_EXPORT CXLeidenPhase CXLeidenSessionStep(CXLeidenSessionRef session, CXSize budget);
 ```
 
 </div>

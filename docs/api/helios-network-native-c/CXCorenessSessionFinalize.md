@@ -8,7 +8,7 @@
 <dt>Kind</dt>
 <dd>function</dd>
 <dt>Source</dt>
-<dd>src/native/include/helios/CXNetwork.h:792</dd>
+<dd>src/native/include/helios/CXNetwork.h:813</dd>
 </dl>
 
 ## Description
@@ -22,7 +22,7 @@ Finalizes a completed session, copying per-node coreness values into `outNodeCor
 <div markdown="1" class="helios-api-template-section">
 
 ```text
-CX_EXTERN CXBool CXCorenessSessionFinalize( CXCorenessSessionRef session, uint32_t *outNodeCoreness, CXSize outNodeCorenessCount, uint32_t *outMaxCore );
+CX_WASM_EXPORT CXBool CXCorenessSessionFinalize( CXCorenessSessionRef session, uint32_t *outNodeCoreness, CXSize outNodeCorenessCount, uint32_t *outMaxCore );
 ```
 
 </div>

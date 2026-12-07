@@ -8,7 +8,7 @@
 <dt>Kind</dt>
 <dd>function</dd>
 <dt>Source</dt>
-<dd>src/native/include/helios/CXNetwork.h:1012</dd>
+<dd>src/native/include/helios/CXNetwork.h:1033</dd>
 </dl>
 
 ## Description
@@ -22,7 +22,7 @@ Returns the version counter for an attribute descriptor.
 <div markdown="1" class="helios-api-template-section">
 
 ```text
-CX_EXTERN uint64_t CXAttributeVersion(CXAttributeRef attribute);
+CX_WASM_EXPORT uint64_t CXAttributeVersion(CXAttributeRef attribute);
 ```
 
 </div>

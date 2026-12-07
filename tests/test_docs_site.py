@@ -33,7 +33,7 @@ def test_mkdocs_material_and_sidecode_are_configured():
     assert "assets/stylesheets/helios.css" in config["extra_css"]
     assert "assets/javascripts/api-search.js" in config["extra_javascript"]
     assert config["extra"]["homepage"] == "https://heliosweb.io/"
-    assert config["extra"]["version"]["default"] == "0.10.9"
+    assert config["extra"]["version"]["default"] == "0.11.0"
     assert any("Examples" in item for item in config["nav"])
     assert any("Apps And Integrations" in item for item in config["nav"])
     apps_nav = next(item["Apps And Integrations"] for item in config["nav"] if "Apps And Integrations" in item)
@@ -78,6 +78,7 @@ def test_api_generator_emits_public_reference_pages():
     assert (DOCS_SITE / "docs/api/helios-network-python/Network.md").exists()
     assert (DOCS_SITE / "docs/api/helios-network-native-c/section-attributes.md").exists()
     assert (DOCS_SITE / "docs/api/helios-network-native-c/CXNewNetwork.md").exists()
+    assert (DOCS_SITE / "docs/api/helios-network-native-c/CXNetworkPrepareForceTopology.md").exists()
     assert "Helios Web is the browser visualization layer" in (DOCS_SITE / "docs/api/helios-web/index.md").read_text(encoding="utf-8")
     network_js_text = (DOCS_SITE / "docs/api/helios-network-js-wasm/index.md").read_text(encoding="utf-8")
     assert "HeliosNetwork" in network_js_text
@@ -298,3 +299,33 @@ def test_visual_validation_script_exists():
     text = script.read_text(encoding="utf-8")
     assert "exampleIdsByBodyName" in text
     assert "assertNonBlankPng" in text
+
+
+def test_homepage_lists_three_newest_published_blog_posts(tmp_path):
+    posts = tmp_path / "docs/blog/posts"
+    posts.mkdir(parents=True)
+    (posts.parent / "index.md").write_text("# Blog\n")
+    config = {
+        "site_name": "Blog test",
+        "site_url": "https://heliosweb.io/docs/",
+        "site_dir": "site/docs",
+        "theme": {"name": "material"},
+        "plugins": [{"blog": {"post_url_format": "{slug}", "draft_if_future_date": True}}],
+        "hooks": [str(DOCS_SITE / "scripts/build_docs.py")],
+        "nav": [{"Blog": "blog/index.md"}],
+    }
+    (tmp_path / "mkdocs.yml").write_text(yaml.safe_dump(config))
+    for day in (3, 1, 5, 2, 4, 6):
+        year = 2099 if day == 6 else 2024
+        draft = "draft: true\n" if day == 5 else ""
+        (posts / f"entry-{day}.md").write_text(
+            f"---\ndate: {year}-01-0{day}\nslug: entry-{day}\n{draft}---\n\n"
+            f"# Entry {day}\n\nOpening.\n\n<!-- more -->\n\nBody.\n"
+        )
+    subprocess.run([sys.executable, "-m", "mkdocs", "build", "--strict"], cwd=tmp_path, check=True)
+    home = (tmp_path / "site/index.html").read_text()
+    urls = [f'/docs/blog/entry-{day}/' for day in (4, 3, 2)]
+    assert home.index(urls[0]) < home.index(urls[1]) < home.index(urls[2])
+    for day in (1, 5, 6):
+        assert f'/docs/blog/entry-{day}/' not in home
+    assert (tmp_path / "site/docs/blog/entry-1/index.html").is_file()

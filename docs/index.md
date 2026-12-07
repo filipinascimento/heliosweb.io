@@ -90,7 +90,7 @@ or manipulating graphs programmatically.
 
 ## Install
 
-Use the current 0.10 release packages for browser and data workflows.
+Helios Web 0.11 supports pinch zoom on Mac trackpads and keeps hover highlights responsive as the pointer moves. Selected nodes and edges darken on light canvases and brighten on dark canvases. GPU force layouts use packed adjacency from Helios Network 0.11. The hosted app and CLI use the same renderer.
 
 ```bash
 npm install helios-network helios-web

@@ -8,7 +8,7 @@
 <dt>Kind</dt>
 <dd>function</dd>
 <dt>Source</dt>
-<dd>src/native/include/helios/CXNetwork.h:500</dd>
+<dd>src/native/include/helios/CXNetwork.h:521</dd>
 </dl>
 
 ## Description
@@ -22,7 +22,7 @@ Returns the number of network attributes currently defined on the network.
 <div markdown="1" class="helios-api-template-section">
 
 ```text
-CX_EXTERN CXSize CXNetworkNetworkAttributeCount(CXNetworkRef network);
+CX_WASM_EXPORT CXSize CXNetworkNetworkAttributeCount(CXNetworkRef network);
 ```
 
 </div>

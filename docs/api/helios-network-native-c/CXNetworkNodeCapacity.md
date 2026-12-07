@@ -8,7 +8,7 @@
 <dt>Kind</dt>
 <dd>function</dd>
 <dt>Source</dt>
-<dd>src/native/include/helios/CXNetwork.h:258</dd>
+<dd>src/native/include/helios/CXNetwork.h:279</dd>
 </dl>
 
 ## Description
@@ -22,7 +22,7 @@ Returns the allocated node capacity (useful for buffer sizing).
 <div markdown="1" class="helios-api-template-section">
 
 ```text
-CX_EXTERN CXSize CXNetworkNodeCapacity(CXNetworkRef network);
+CX_WASM_EXPORT CXSize CXNetworkNodeCapacity(CXNetworkRef network);
 ```
 
 </div>

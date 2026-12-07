@@ -8,7 +8,7 @@
 <dt>Kind</dt>
 <dd>function</dd>
 <dt>Source</dt>
-<dd>src/native/include/helios/CXNetwork.h:507</dd>
+<dd>src/native/include/helios/CXNetwork.h:528</dd>
 </dl>
 
 ## Description
@@ -22,7 +22,7 @@ Returns the edge attribute name at `index`, or NULL when out of range.
 <div markdown="1" class="helios-api-template-section">
 
 ```text
-CX_EXTERN const CXString CXNetworkEdgeAttributeNameAt(CXNetworkRef network, CXSize index);
+CX_WASM_EXPORT const CXString CXNetworkEdgeAttributeNameAt(CXNetworkRef network, CXSize index);
 ```
 
 </div>

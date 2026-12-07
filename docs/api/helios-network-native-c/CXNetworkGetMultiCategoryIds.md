@@ -8,7 +8,7 @@
 <dt>Kind</dt>
 <dd>function</dd>
 <dt>Source</dt>
-<dd>src/native/include/helios/CXNetwork.h:587</dd>
+<dd>src/native/include/helios/CXNetwork.h:608</dd>
 </dl>
 
 ## Description
@@ -22,7 +22,7 @@ Returns the packed category id buffer for a multi-category attribute.
 <div markdown="1" class="helios-api-template-section">
 
 ```text
-CX_EXTERN uint32_t* CXNetworkGetMultiCategoryIds(CXNetworkRef network, CXAttributeScope scope, const CXString name);
+CX_WASM_EXPORT uint32_t* CXNetworkGetMultiCategoryIds(CXNetworkRef network, CXAttributeScope scope, const CXString name);
 ```
 
 </div>

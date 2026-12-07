@@ -7,7 +7,7 @@ It generates Markdown reference pages before MkDocs builds:
 - Helios Web from the `filipinascimento/helios-web` source checkout.
 - Helios Network JS/WASM from `src/helios-network.js` and JSDoc in `src/js/HeliosNetwork.js`.
 - Helios Network Python from `helios_network.__all__` and docstrings.
-- Helios Network native C from `CX_EXTERN` declarations and Doxygen-style comments in public headers.
+- Helios Network native C from `CX_EXTERN` and `CX_WASM_EXPORT` declarations and Doxygen-style comments in public headers.
 
 Helios Web and Helios Network API extraction should use source checkouts from
 GitHub. The docs runtime, examples, landing preview, and `/app/` route still use

@@ -37,7 +37,7 @@ export class HeliosStorageManager extends EventTarget {
 
 <div class="helios-api-member-detail">
 
-<p class="helios-api-source">Source: <code>src/storage/HeliosStorageManager.js:3426</code></p>
+<p class="helios-api-source">Source: <code>src/storage/HeliosStorageManager.js:3444</code></p>
 <p>Manages destroy for the current instance.</p>
 </div>
 
@@ -51,7 +51,7 @@ export class HeliosStorageManager extends EventTarget {
 
 <div class="helios-api-member-detail">
 
-<p class="helios-api-source">Source: <code>src/storage/HeliosStorageManager.js:1680</code></p>
+<p class="helios-api-source">Source: <code>src/storage/HeliosStorageManager.js:1698</code></p>
 <p>Configures or reads pending state change count.</p>
 </div>
 
@@ -61,7 +61,7 @@ export class HeliosStorageManager extends EventTarget {
 
 <div class="helios-api-member-detail">
 
-<p class="helios-api-source">Source: <code>src/storage/HeliosStorageManager.js:1684</code></p>
+<p class="helios-api-source">Source: <code>src/storage/HeliosStorageManager.js:1702</code></p>
 <p>Returns the current pending state changes value or state.</p>
 <h4>Example</h4>
 <pre class="helios-api-example"><code>
@@ -75,7 +75,7 @@ const value = helios.hasPendingStateChanges();
 
 <div class="helios-api-member-detail">
 
-<p class="helios-api-source">Source: <code>src/storage/HeliosStorageManager.js:2140</code></p>
+<p class="helios-api-source">Source: <code>src/storage/HeliosStorageManager.js:2158</code></p>
 <p>Configures or reads record portable state.</p>
 <h4>Parameters</h4>
 <table class="helios-api-params">
@@ -94,7 +94,7 @@ const value = helios.hasPendingStateChanges();
 
 <div class="helios-api-member-detail">
 
-<p class="helios-api-source">Source: <code>src/storage/HeliosStorageManager.js:3334</code></p>
+<p class="helios-api-source">Source: <code>src/storage/HeliosStorageManager.js:3352</code></p>
 <p>Read or set the restore portable state from network setting.</p>
 <h4>Parameters</h4>
 <table class="helios-api-params">
@@ -123,7 +123,7 @@ helios.restorePortableStateFromNetwork({
 
 <div class="helios-api-member-detail">
 
-<p class="helios-api-source">Source: <code>src/storage/HeliosStorageManager.js:1068</code></p>
+<p class="helios-api-source">Source: <code>src/storage/HeliosStorageManager.js:1086</code></p>
 <p>Handles preferences for the current graph or visualization state.</p>
 </div>
 
@@ -133,7 +133,7 @@ helios.restorePortableStateFromNetwork({
 
 <div class="helios-api-member-detail">
 
-<p class="helios-api-source">Source: <code>src/storage/HeliosStorageManager.js:1100</code></p>
+<p class="helios-api-source">Source: <code>src/storage/HeliosStorageManager.js:1118</code></p>
 <p>Configures or reads mark network dirty.</p>
 <h4>Parameters</h4>
 <table class="helios-api-params">
@@ -150,7 +150,7 @@ helios.restorePortableStateFromNetwork({
 
 <div class="helios-api-member-detail">
 
-<p class="helios-api-source">Source: <code>src/storage/HeliosStorageManager.js:2191</code></p>
+<p class="helios-api-source">Source: <code>src/storage/HeliosStorageManager.js:2209</code></p>
 <p>Read or set the serialize snapshot setting.</p>
 <h4>Parameters</h4>
 <table class="helios-api-params">
@@ -175,7 +175,7 @@ helios.serializeSnapshot({
 
 <div class="helios-api-member-detail">
 
-<p class="helios-api-source">Source: <code>src/storage/HeliosStorageManager.js:2443</code></p>
+<p class="helios-api-source">Source: <code>src/storage/HeliosStorageManager.js:2461</code></p>
 <p>Read or set the serialize session snapshot setting.</p>
 <h4>Parameters</h4>
 <table class="helios-api-params">
@@ -200,7 +200,7 @@ helios.serializeSessionSnapshot({
 
 <div class="helios-api-member-detail">
 
-<p class="helios-api-source">Source: <code>src/storage/HeliosStorageManager.js:2689</code></p>
+<p class="helios-api-source">Source: <code>src/storage/HeliosStorageManager.js:2707</code></p>
 <p>Read or set the save session snapshot setting.</p>
 <h4>Parameters</h4>
 <table class="helios-api-params">
@@ -225,7 +225,7 @@ helios.saveSessionSnapshot({
 
 <div class="helios-api-member-detail">
 
-<p class="helios-api-source">Source: <code>src/storage/HeliosStorageManager.js:2753</code></p>
+<p class="helios-api-source">Source: <code>src/storage/HeliosStorageManager.js:2771</code></p>
 <p>Updates the session snapshot state on the current instance.</p>
 <h4>Parameters</h4>
 <table class="helios-api-params">
@@ -245,7 +245,7 @@ helios.saveSessionSnapshot({
 
 <div class="helios-api-member-detail">
 
-<p class="helios-api-source">Source: <code>src/storage/HeliosStorageManager.js:2850</code></p>
+<p class="helios-api-source">Source: <code>src/storage/HeliosStorageManager.js:2868</code></p>
 <p>Serialize a visualization envelope suitable for attachment to a portable network export. The envelope includes the current <code>storageState</code> snapshot.</p>
 <h4>Parameters</h4>
 <table class="helios-api-params">
@@ -270,7 +270,7 @@ helios.serializeNetworkSnapshot({
 
 <div class="helios-api-member-detail">
 
-<p class="helios-api-source">Source: <code>src/storage/HeliosStorageManager.js:2886</code></p>
+<p class="helios-api-source">Source: <code>src/storage/HeliosStorageManager.js:2904</code></p>
 <p>Attach a visualization-state envelope to the active network.</p>
 <h4>Parameters</h4>
 <table class="helios-api-params">
@@ -290,7 +290,7 @@ helios.serializeNetworkSnapshot({
 
 <div class="helios-api-member-detail">
 
-<p class="helios-api-source">Source: <code>src/storage/HeliosStorageManager.js:2901</code></p>
+<p class="helios-api-source">Source: <code>src/storage/HeliosStorageManager.js:2919</code></p>
 <p>Save the active network with visualization state attached.</p>
 <h4>Parameters</h4>
 <table class="helios-api-params">
@@ -310,7 +310,7 @@ helios.serializeNetworkSnapshot({
 
 <div class="helios-api-member-detail">
 
-<p class="helios-api-source">Source: <code>src/storage/HeliosStorageManager.js:2919</code></p>
+<p class="helios-api-source">Source: <code>src/storage/HeliosStorageManager.js:2937</code></p>
 <p>Restore a portable network snapshot through Helios network loading.</p>
 <h4>Parameters</h4>
 <table class="helios-api-params">
@@ -330,7 +330,7 @@ helios.serializeNetworkSnapshot({
 
 <div class="helios-api-member-detail">
 
-<p class="helios-api-source">Source: <code>src/storage/HeliosStorageManager.js:2927</code></p>
+<p class="helios-api-source">Source: <code>src/storage/HeliosStorageManager.js:2945</code></p>
 <p>Updates the snapshot state on the current instance.</p>
 <h4>Parameters</h4>
 <table class="helios-api-params">
@@ -350,7 +350,7 @@ helios.serializeNetworkSnapshot({
 
 <div class="helios-api-member-detail">
 
-<p class="helios-api-source">Source: <code>src/storage/HeliosStorageManager.js:2945</code></p>
+<p class="helios-api-source">Source: <code>src/storage/HeliosStorageManager.js:2963</code></p>
 <p>Handles session for the current graph or visualization state.</p>
 <h4>Parameters</h4>
 <table class="helios-api-params">
@@ -368,7 +368,7 @@ helios.serializeNetworkSnapshot({
 
 <div class="helios-api-member-detail">
 
-<p class="helios-api-source">Source: <code>src/storage/HeliosStorageManager.js:3021</code></p>
+<p class="helios-api-source">Source: <code>src/storage/HeliosStorageManager.js:3039</code></p>
 <p>Read or set the restore active session setting.</p>
 <h4>Parameters</h4>
 <table class="helios-api-params">
@@ -393,7 +393,7 @@ helios.restoreActiveSession({
 
 <div class="helios-api-member-detail">
 
-<p class="helios-api-source">Source: <code>src/storage/HeliosStorageManager.js:3206</code></p>
+<p class="helios-api-source">Source: <code>src/storage/HeliosStorageManager.js:3224</code></p>
 <p>Read or set the save session setting.</p>
 <h4>Parameters</h4>
 <table class="helios-api-params">
@@ -418,7 +418,7 @@ helios.saveSession({
 
 <div class="helios-api-member-detail">
 
-<p class="helios-api-source">Source: <code>src/storage/HeliosStorageManager.js:3302</code></p>
+<p class="helios-api-source">Source: <code>src/storage/HeliosStorageManager.js:3320</code></p>
 <p>Updates the session state on the current instance.</p>
 <h4>Parameters</h4>
 <table class="helios-api-params">
@@ -442,7 +442,7 @@ helios.saveSession({
 
 <div class="helios-api-member-detail">
 
-<p class="helios-api-source">Source: <code>src/storage/HeliosStorageManager.js:1131</code></p>
+<p class="helios-api-source">Source: <code>src/storage/HeliosStorageManager.js:1149</code></p>
 <p>Configures or reads mark positions dirty.</p>
 <h4>Parameters</h4>
 <table class="helios-api-params">
@@ -463,7 +463,7 @@ helios.saveSession({
 
 <div class="helios-api-member-detail">
 
-<p class="helios-api-source">Source: <code>src/storage/HeliosStorageManager.js:882</code></p>
+<p class="helios-api-source">Source: <code>src/storage/HeliosStorageManager.js:900</code></p>
 <p>Returns the current unfinished session id value or state.</p>
 <h4>Example</h4>
 <pre class="helios-api-example"><code>
@@ -477,7 +477,7 @@ const value = helios.getUnfinishedSessionId();
 
 <div class="helios-api-member-detail">
 
-<p class="helios-api-source">Source: <code>src/storage/HeliosStorageManager.js:886</code></p>
+<p class="helios-api-source">Source: <code>src/storage/HeliosStorageManager.js:904</code></p>
 <p>Set the unfinished session id setting.</p>
 <h4>Parameters</h4>
 <table class="helios-api-params">
@@ -496,7 +496,7 @@ const value = helios.getUnfinishedSessionId();
 
 <div class="helios-api-member-detail">
 
-<p class="helios-api-source">Source: <code>src/storage/HeliosStorageManager.js:890</code></p>
+<p class="helios-api-source">Source: <code>src/storage/HeliosStorageManager.js:908</code></p>
 <p>Set the override tracking ready setting.</p>
 <h4>Parameters</h4>
 <table class="helios-api-params">
@@ -515,7 +515,7 @@ const value = helios.getUnfinishedSessionId();
 
 <div class="helios-api-member-detail">
 
-<p class="helios-api-source">Source: <code>src/storage/HeliosStorageManager.js:1056</code></p>
+<p class="helios-api-source">Source: <code>src/storage/HeliosStorageManager.js:1074</code></p>
 <p>Returns the current preferences value or state.</p>
 <h4>Example</h4>
 <pre class="helios-api-example"><code>
@@ -529,7 +529,7 @@ const value = helios.getPreferences();
 
 <div class="helios-api-member-detail">
 
-<p class="helios-api-source">Source: <code>src/storage/HeliosStorageManager.js:1171</code></p>
+<p class="helios-api-source">Source: <code>src/storage/HeliosStorageManager.js:1189</code></p>
 <p>Set the session nickname setting.</p>
 <h4>Parameters</h4>
 <table class="helios-api-params">
@@ -549,7 +549,7 @@ const value = helios.getPreferences();
 
 <div class="helios-api-member-detail">
 
-<p class="helios-api-source">Source: <code>src/storage/HeliosStorageManager.js:3215</code></p>
+<p class="helios-api-source">Source: <code>src/storage/HeliosStorageManager.js:3233</code></p>
 <p>Returns the current session value or state.</p>
 <h4>Parameters</h4>
 <table class="helios-api-params">
@@ -566,7 +566,7 @@ const value = helios.getPreferences();
 
 <div class="helios-api-member-detail">
 
-<p class="helios-api-source">Source: <code>src/storage/HeliosStorageManager.js:3252</code></p>
+<p class="helios-api-source">Source: <code>src/storage/HeliosStorageManager.js:3270</code></p>
 <p>Read or set the get resume sessions setting.</p>
 <h4>Parameters</h4>
 <table class="helios-api-params">
@@ -591,7 +591,7 @@ helios.getResumeSessions({
 
 <div class="helios-api-member-detail">
 
-<p class="helios-api-source">Source: <code>src/storage/HeliosStorageManager.js:3281</code></p>
+<p class="helios-api-source">Source: <code>src/storage/HeliosStorageManager.js:3299</code></p>
 <p>Read or set the get resume prompt setting.</p>
 <h4>Parameters</h4>
 <table class="helios-api-params">
@@ -620,7 +620,7 @@ helios.getResumePrompt({
 
 <div class="helios-api-member-detail">
 
-<p class="helios-api-source">Source: <code>src/storage/HeliosStorageManager.js:1001</code></p>
+<p class="helios-api-source">Source: <code>src/storage/HeliosStorageManager.js:1019</code></p>
 <p>Read or set the configure setting.</p>
 <h4>Parameters</h4>
 <table class="helios-api-params">
@@ -645,7 +645,7 @@ helios.configure({
 
 <div class="helios-api-member-detail">
 
-<p class="helios-api-source">Source: <code>src/storage/HeliosStorageManager.js:1072</code></p>
+<p class="helios-api-source">Source: <code>src/storage/HeliosStorageManager.js:1090</code></p>
 <p>Configures or reads update preferences.</p>
 <h4>Parameters</h4>
 <table class="helios-api-params">
@@ -662,7 +662,7 @@ helios.configure({
 
 <div class="helios-api-member-detail">
 
-<p class="helios-api-source">Source: <code>src/storage/HeliosStorageManager.js:1688</code></p>
+<p class="helios-api-source">Source: <code>src/storage/HeliosStorageManager.js:1706</code></p>
 <p>Configures or reads acknowledge saved snapshot.</p>
 <h4>Parameters</h4>
 <table class="helios-api-params">
@@ -680,7 +680,7 @@ helios.configure({
 
 <div class="helios-api-member-detail">
 
-<p class="helios-api-source">Source: <code>src/storage/HeliosStorageManager.js:2068</code></p>
+<p class="helios-api-source">Source: <code>src/storage/HeliosStorageManager.js:2086</code></p>
 <p>Read or set the debug stats setting.</p>
 <h4>Parameters</h4>
 <table class="helios-api-params">
@@ -705,7 +705,7 @@ helios.debugStats({
 
 <div class="helios-api-member-detail">
 
-<p class="helios-api-source">Source: <code>src/storage/HeliosStorageManager.js:2149</code></p>
+<p class="helios-api-source">Source: <code>src/storage/HeliosStorageManager.js:2167</code></p>
 <p>Configures or reads status.</p>
 </div>
 
@@ -715,7 +715,7 @@ helios.debugStats({
 
 <div class="helios-api-member-detail">
 
-<p class="helios-api-source">Source: <code>src/storage/HeliosStorageManager.js:2153</code></p>
+<p class="helios-api-source">Source: <code>src/storage/HeliosStorageManager.js:2171</code></p>
 <p>Configures or reads persistence status.</p>
 </div>
 
@@ -725,7 +725,7 @@ helios.debugStats({
 
 <div class="helios-api-member-detail">
 
-<p class="helios-api-source">Source: <code>src/storage/HeliosStorageManager.js:2632</code></p>
+<p class="helios-api-source">Source: <code>src/storage/HeliosStorageManager.js:2650</code></p>
 <p>Configures or reads deserialize session snapshot.</p>
 <h4>Parameters</h4>
 <table class="helios-api-params">
@@ -742,7 +742,7 @@ helios.debugStats({
 
 <div class="helios-api-member-detail">
 
-<p class="helios-api-source">Source: <code>src/storage/HeliosStorageManager.js:2636</code></p>
+<p class="helios-api-source">Source: <code>src/storage/HeliosStorageManager.js:2654</code></p>
 <p>Read or set the capture session thumbnail setting.</p>
 <h4>Parameters</h4>
 <table class="helios-api-params">
@@ -767,7 +767,7 @@ helios.captureSessionThumbnail({
 
 <div class="helios-api-member-detail">
 
-<p class="helios-api-source">Source: <code>src/storage/HeliosStorageManager.js:2977</code></p>
+<p class="helios-api-source">Source: <code>src/storage/HeliosStorageManager.js:2995</code></p>
 <p>Read or set the configure session setting.</p>
 <h4>Parameters</h4>
 <table class="helios-api-params">
@@ -792,7 +792,7 @@ helios.configureSession({
 
 <div class="helios-api-member-detail">
 
-<p class="helios-api-source">Source: <code>src/storage/HeliosStorageManager.js:3062</code></p>
+<p class="helios-api-source">Source: <code>src/storage/HeliosStorageManager.js:3080</code></p>
 <p>Read or set the start new session setting.</p>
 <h4>Parameters</h4>
 <table class="helios-api-params">
@@ -817,7 +817,7 @@ helios.startNewSession({
 
 <div class="helios-api-member-detail">
 
-<p class="helios-api-source">Source: <code>src/storage/HeliosStorageManager.js:3098</code></p>
+<p class="helios-api-source">Source: <code>src/storage/HeliosStorageManager.js:3116</code></p>
 <p>Read or set the flush previous session for switch setting.</p>
 <h4>Parameters</h4>
 <table class="helios-api-params">
@@ -842,7 +842,7 @@ helios.flushPreviousSessionForSwitch({
 
 <div class="helios-api-member-detail">
 
-<p class="helios-api-source">Source: <code>src/storage/HeliosStorageManager.js:3222</code></p>
+<p class="helios-api-source">Source: <code>src/storage/HeliosStorageManager.js:3240</code></p>
 <p>Read or set the list sessions setting.</p>
 <h4>Parameters</h4>
 <table class="helios-api-params">
@@ -867,7 +867,7 @@ helios.listSessions({
 
 <div class="helios-api-member-detail">
 
-<p class="helios-api-source">Source: <code>src/storage/HeliosStorageManager.js:3245</code></p>
+<p class="helios-api-source">Source: <code>src/storage/HeliosStorageManager.js:3263</code></p>
 <p>Read or set the list session summaries setting.</p>
 <h4>Parameters</h4>
 <table class="helios-api-params">
@@ -892,7 +892,7 @@ helios.listSessionSummaries({
 
 <div class="helios-api-member-detail">
 
-<p class="helios-api-source">Source: <code>src/storage/HeliosStorageManager.js:3297</code></p>
+<p class="helios-api-source">Source: <code>src/storage/HeliosStorageManager.js:3315</code></p>
 <p>Configures or reads resume session.</p>
 <h4>Parameters</h4>
 <table class="helios-api-params">
@@ -910,7 +910,7 @@ helios.listSessionSummaries({
 
 <div class="helios-api-member-detail">
 
-<p class="helios-api-source">Source: <code>src/storage/HeliosStorageManager.js:3309</code></p>
+<p class="helios-api-source">Source: <code>src/storage/HeliosStorageManager.js:3327</code></p>
 <p>Configures or reads delete session.</p>
 <h4>Parameters</h4>
 <table class="helios-api-params">
@@ -927,7 +927,7 @@ helios.listSessionSummaries({
 
 <div class="helios-api-member-detail">
 
-<p class="helios-api-source">Source: <code>src/storage/HeliosStorageManager.js:3320</code></p>
+<p class="helios-api-source">Source: <code>src/storage/HeliosStorageManager.js:3338</code></p>
 <p>Configures or reads mark session finished.</p>
 <h4>Parameters</h4>
 <table class="helios-api-params">
@@ -944,7 +944,7 @@ helios.listSessionSummaries({
 
 <div class="helios-api-member-detail">
 
-<p class="helios-api-source">Source: <code>src/storage/HeliosStorageManager.js:3345</code></p>
+<p class="helios-api-source">Source: <code>src/storage/HeliosStorageManager.js:3363</code></p>
 <p>Read or set the flush setting.</p>
 <h4>Parameters</h4>
 <table class="helios-api-params">
@@ -969,7 +969,7 @@ helios.flush({
 
 <div class="helios-api-member-detail">
 
-<p class="helios-api-source">Source: <code>src/storage/HeliosStorageManager.js:3383</code></p>
+<p class="helios-api-source">Source: <code>src/storage/HeliosStorageManager.js:3401</code></p>
 <p>Read or set the sync setting.</p>
 <h4>Parameters</h4>
 <table class="helios-api-params">
@@ -994,7 +994,7 @@ helios.sync({
 
 <div class="helios-api-member-detail">
 
-<p class="helios-api-source">Source: <code>src/storage/HeliosStorageManager.js:3403</code></p>
+<p class="helios-api-source">Source: <code>src/storage/HeliosStorageManager.js:3421</code></p>
 <p>Read or set the flush autosync setting.</p>
 <h4>Parameters</h4>
 <table class="helios-api-params">

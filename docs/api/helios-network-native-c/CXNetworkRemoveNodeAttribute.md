@@ -8,7 +8,7 @@
 <dt>Kind</dt>
 <dd>function</dd>
 <dt>Source</dt>
-<dd>src/native/include/helios/CXNetwork.h:1006</dd>
+<dd>src/native/include/helios/CXNetwork.h:1027</dd>
 </dl>
 
 ## Description
@@ -22,7 +22,7 @@ Removes a sparse node attribute and its storage.
 <div markdown="1" class="helios-api-template-section">
 
 ```text
-CX_EXTERN CXBool CXNetworkRemoveNodeAttribute(CXNetworkRef network, const CXString name);
+CX_WASM_EXPORT CXBool CXNetworkRemoveNodeAttribute(CXNetworkRef network, const CXString name);
 ```
 
 </div>

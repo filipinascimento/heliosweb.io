@@ -8,7 +8,7 @@
 <dt>Kind</dt>
 <dd>function</dd>
 <dt>Source</dt>
-<dd>src/native/include/helios/CXNetwork.h:533</dd>
+<dd>src/native/include/helios/CXNetwork.h:554</dd>
 </dl>
 
 ## Description
@@ -22,7 +22,7 @@ Replaces or remaps the category dictionary for a categorical attribute.
 <div markdown="1" class="helios-api-template-section">
 
 ```text
-CX_EXTERN CXBool CXNetworkSetAttributeCategoryDictionary( CXNetworkRef network, CXAttributeScope scope, const CXString name, const CXString *labels, const int32_t *ids, CXSize count, CXBool remapExisting );
+CX_WASM_EXPORT CXBool CXNetworkSetAttributeCategoryDictionary( CXNetworkRef network, CXAttributeScope scope, const CXString name, const CXString *labels, const int32_t *ids, CXSize count, CXBool remapExisting );
 ```
 
 </div>

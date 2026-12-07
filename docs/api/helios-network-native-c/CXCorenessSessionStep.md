@@ -8,7 +8,7 @@
 <dt>Kind</dt>
 <dd>function</dd>
 <dt>Source</dt>
-<dd>src/native/include/helios/CXNetwork.h:771</dd>
+<dd>src/native/include/helios/CXNetwork.h:792</dd>
 </dl>
 
 ## Description
@@ -22,7 +22,7 @@ Advances the session by at most `budget` peeled nodes (best effort).
 <div markdown="1" class="helios-api-template-section">
 
 ```text
-CX_EXTERN CXCorenessPhase CXCorenessSessionStep( CXCorenessSessionRef session, CXSize budget );
+CX_WASM_EXPORT CXCorenessPhase CXCorenessSessionStep( CXCorenessSessionRef session, CXSize budget );
 ```
 
 </div>

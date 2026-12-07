@@ -8,7 +8,7 @@
 <dt>Kind</dt>
 <dd>function</dd>
 <dt>Source</dt>
-<dd>src/native/include/helios/CXNetwork.h:287</dd>
+<dd>src/native/include/helios/CXNetwork.h:308</dd>
 </dl>
 
 ## Description
@@ -22,7 +22,7 @@ Moves active node indices to the end of the native active order, preserving batc
 <div markdown="1" class="helios-api-template-section">
 
 ```text
-CX_EXTERN CXBool CXNetworkPromoteActiveNodesToRenderEnd( CXNetworkRef network, const CXIndex *indices, CXSize count, CXSize *changedStart, CXSize *changedCount );
+CX_WASM_EXPORT CXBool CXNetworkPromoteActiveNodesToRenderEnd( CXNetworkRef network, const CXIndex *indices, CXSize count, CXSize *changedStart, CXSize *changedCount );
 ```
 
 </div>

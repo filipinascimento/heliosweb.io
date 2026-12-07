@@ -8,7 +8,7 @@
 <dt>Kind</dt>
 <dd>function</dd>
 <dt>Source</dt>
-<dd>src/native/include/helios/CXNetwork.h:933</dd>
+<dd>src/native/include/helios/CXNetwork.h:954</dd>
 </dl>
 
 ## Description
@@ -22,7 +22,7 @@ Runs Leiden community detection optimizing (weighted) modularity. - For undirect
 <div markdown="1" class="helios-api-template-section">
 
 ```text
-CX_EXTERN CXSize CXNetworkLeidenModularity( CXNetworkRef network, const CXString edgeWeightAttribute, double resolution, uint32_t seed, CXSize maxLevels, CXSize maxPasses, const CXString outNodeCommunityAttribute, double *outModularity );
+CX_WASM_EXPORT CXSize CXNetworkLeidenModularity( CXNetworkRef network, const CXString edgeWeightAttribute, double resolution, uint32_t seed, CXSize maxLevels, CXSize maxPasses, const CXString outNodeCommunityAttribute, double *outModularity );
 ```
 
 </div>

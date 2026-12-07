@@ -8,7 +8,7 @@
 <dt>Kind</dt>
 <dd>class</dd>
 <dt>Source</dt>
-<dd>src/behaviors/LayoutBehavior.js:338</dd>
+<dd>src/behaviors/LayoutBehavior.js:339</dd>
 </dl>
 
 ## Description
@@ -60,7 +60,7 @@ dynamic layout without replacing the Helios instance.
 
 <div class="helios-api-member-detail">
 
-<p class="helios-api-source">Source: <code>src/behaviors/LayoutBehavior.js:339</code></p>
+<p class="helios-api-source">Source: <code>src/behaviors/LayoutBehavior.js:340</code></p>
 <p>Id exposed by the class.</p>
 </div>
 
@@ -74,7 +74,7 @@ dynamic layout without replacing the Helios instance.
 
 <div class="helios-api-member-detail">
 
-<p class="helios-api-source">Source: <code>src/behaviors/LayoutBehavior.js:508</code></p>
+<p class="helios-api-source">Source: <code>src/behaviors/LayoutBehavior.js:509</code></p>
 <p>Configures or reads refresh parameter state entries.</p>
 </div>
 
@@ -84,7 +84,7 @@ dynamic layout without replacing the Helios instance.
 
 <div class="helios-api-member-detail">
 
-<p class="helios-api-source">Source: <code>src/behaviors/LayoutBehavior.js:518</code></p>
+<p class="helios-api-source">Source: <code>src/behaviors/LayoutBehavior.js:519</code></p>
 <p>Configures or reads refresh pause on interaction state entry.</p>
 </div>
 
@@ -94,7 +94,7 @@ dynamic layout without replacing the Helios instance.
 
 <div class="helios-api-member-detail">
 
-<p class="helios-api-source">Source: <code>src/behaviors/LayoutBehavior.js:577</code></p>
+<p class="helios-api-source">Source: <code>src/behaviors/LayoutBehavior.js:578</code></p>
 <p>Returns the current public state value or state.</p>
 <h4>Example</h4>
 <pre class="helios-api-example"><code>
@@ -108,7 +108,7 @@ const value = helios.getPublicState();
 
 <div class="helios-api-member-detail">
 
-<p class="helios-api-source">Source: <code>src/behaviors/LayoutBehavior.js:610</code></p>
+<p class="helios-api-source">Source: <code>src/behaviors/LayoutBehavior.js:611</code></p>
 <p>Configures or reads run state.</p>
 </div>
 
@@ -122,7 +122,7 @@ const value = helios.getPublicState();
 
 <div class="helios-api-member-detail">
 
-<p class="helios-api-source">Source: <code>src/behaviors/LayoutBehavior.js:357</code></p>
+<p class="helios-api-source">Source: <code>src/behaviors/LayoutBehavior.js:358</code></p>
 <p>Configures or reads attach.</p>
 <h4>Parameters</h4>
 <table class="helios-api-params">
@@ -139,7 +139,7 @@ const value = helios.getPublicState();
 
 <div class="helios-api-member-detail">
 
-<p class="helios-api-source">Source: <code>src/behaviors/LayoutBehavior.js:418</code></p>
+<p class="helios-api-source">Source: <code>src/behaviors/LayoutBehavior.js:419</code></p>
 <p>Handles serialize for the current graph or visualization state.</p>
 </div>
 
@@ -149,7 +149,7 @@ const value = helios.getPublicState();
 
 <div class="helios-api-member-detail">
 
-<p class="helios-api-source">Source: <code>src/behaviors/LayoutBehavior.js:527</code></p>
+<p class="helios-api-source">Source: <code>src/behaviors/LayoutBehavior.js:528</code></p>
 <p>Updates the restore state on the current instance.</p>
 <h4>Parameters</h4>
 <table class="helios-api-params">
@@ -172,7 +172,7 @@ const value = helios.getPublicState();
 
 <div class="helios-api-member-detail">
 
-<p class="helios-api-source">Source: <code>src/behaviors/LayoutBehavior.js:849</code></p>
+<p class="helios-api-source">Source: <code>src/behaviors/LayoutBehavior.js:859</code></p>
 <p>Updates the position attribute state on the current instance.</p>
 <h4>Parameters</h4>
 <table class="helios-api-params">
@@ -198,7 +198,7 @@ helios.applyPositionAttribute(1);
 
 <div class="helios-api-member-detail">
 
-<p class="helios-api-source">Source: <code>src/behaviors/LayoutBehavior.js:893</code></p>
+<p class="helios-api-source">Source: <code>src/behaviors/LayoutBehavior.js:903</code></p>
 <p>Read or set the reset setting.</p>
 <h4>Parameters</h4>
 <table class="helios-api-params">
@@ -227,7 +227,7 @@ helios.reset({
 
 <div class="helios-api-member-detail">
 
-<p class="helios-api-source">Source: <code>src/behaviors/LayoutBehavior.js:381</code></p>
+<p class="helios-api-source">Source: <code>src/behaviors/LayoutBehavior.js:382</code></p>
 <p>Read or set the update setting.</p>
 <h4>Parameters</h4>
 <table class="helios-api-params">
@@ -252,7 +252,7 @@ helios.update({
 
 <div class="helios-api-member-detail">
 
-<p class="helios-api-source">Source: <code>src/behaviors/LayoutBehavior.js:430</code></p>
+<p class="helios-api-source">Source: <code>src/behaviors/LayoutBehavior.js:431</code></p>
 <p>Configures or reads state entries.</p>
 </div>
 
@@ -262,7 +262,7 @@ helios.update({
 
 <div class="helios-api-member-detail">
 
-<p class="helios-api-source">Source: <code>src/behaviors/LayoutBehavior.js:572</code></p>
+<p class="helios-api-source">Source: <code>src/behaviors/LayoutBehavior.js:573</code></p>
 <p>Configures or reads emit change.</p>
 <h4>Parameters</h4>
 <table class="helios-api-params">
@@ -280,7 +280,7 @@ helios.update({
 
 <div class="helios-api-member-detail">
 
-<p class="helios-api-source">Source: <code>src/behaviors/LayoutBehavior.js:598</code></p>
+<p class="helios-api-source">Source: <code>src/behaviors/LayoutBehavior.js:599</code></p>
 <p>Configures or reads descriptor.</p>
 </div>
 
@@ -290,7 +290,7 @@ helios.update({
 
 <div class="helios-api-member-detail">
 
-<p class="helios-api-source">Source: <code>src/behaviors/LayoutBehavior.js:602</code></p>
+<p class="helios-api-source">Source: <code>src/behaviors/LayoutBehavior.js:603</code></p>
 <p>Configures or reads choices.</p>
 </div>
 
@@ -300,7 +300,7 @@ helios.update({
 
 <div class="helios-api-member-detail">
 
-<p class="helios-api-source">Source: <code>src/behaviors/LayoutBehavior.js:606</code></p>
+<p class="helios-api-source">Source: <code>src/behaviors/LayoutBehavior.js:607</code></p>
 <p>Configures or reads bindings.</p>
 </div>
 
@@ -310,7 +310,7 @@ helios.update({
 
 <div class="helios-api-member-detail">
 
-<p class="helios-api-source">Source: <code>src/behaviors/LayoutBehavior.js:614</code></p>
+<p class="helios-api-source">Source: <code>src/behaviors/LayoutBehavior.js:615</code></p>
 <p>Returns the current dynamic value or state.</p>
 <h4>Example</h4>
 <pre class="helios-api-example"><code>
@@ -324,7 +324,7 @@ const value = helios.isDynamic();
 
 <div class="helios-api-member-detail">
 
-<p class="helios-api-source">Source: <code>src/behaviors/LayoutBehavior.js:618</code></p>
+<p class="helios-api-source">Source: <code>src/behaviors/LayoutBehavior.js:619</code></p>
 <p>Configures or reads type.</p>
 <h4>Parameters</h4>
 <table class="helios-api-params">
@@ -346,7 +346,7 @@ helios.type(1);
 
 <div class="helios-api-member-detail">
 
-<p class="helios-api-source">Source: <code>src/behaviors/LayoutBehavior.js:639</code></p>
+<p class="helios-api-source">Source: <code>src/behaviors/LayoutBehavior.js:640</code></p>
 <p>Configures or reads parameter.</p>
 <h4>Parameters</h4>
 <table class="helios-api-params">
@@ -365,7 +365,7 @@ helios.type(1);
 
 <div class="helios-api-member-detail">
 
-<p class="helios-api-source">Source: <code>src/behaviors/LayoutBehavior.js:656</code></p>
+<p class="helios-api-source">Source: <code>src/behaviors/LayoutBehavior.js:657</code></p>
 <p>Configures or reads parameters.</p>
 <h4>Parameters</h4>
 <table class="helios-api-params">
@@ -383,7 +383,7 @@ helios.type(1);
 
 <div class="helios-api-member-detail">
 
-<p class="helios-api-source">Source: <code>src/behaviors/LayoutBehavior.js:671</code></p>
+<p class="helios-api-source">Source: <code>src/behaviors/LayoutBehavior.js:672</code></p>
 <p>Configures or reads pause on interaction.</p>
 <h4>Parameters</h4>
 <table class="helios-api-params">
@@ -405,7 +405,7 @@ helios.pauseOnInteraction(1);
 
 <div class="helios-api-member-detail">
 
-<p class="helios-api-source">Source: <code>src/behaviors/LayoutBehavior.js:832</code></p>
+<p class="helios-api-source">Source: <code>src/behaviors/LayoutBehavior.js:842</code></p>
 <p>Configures or reads position attribute.</p>
 <h4>Parameters</h4>
 <table class="helios-api-params">
@@ -427,7 +427,7 @@ helios.positionAttribute(1);
 
 <div class="helios-api-member-detail">
 
-<p class="helios-api-source">Source: <code>src/behaviors/LayoutBehavior.js:842</code></p>
+<p class="helios-api-source">Source: <code>src/behaviors/LayoutBehavior.js:852</code></p>
 <p>Configures or reads position attribute choices.</p>
 </div>
 
@@ -437,7 +437,7 @@ helios.positionAttribute(1);
 
 <div class="helios-api-member-detail">
 
-<p class="helios-api-source">Source: <code>src/behaviors/LayoutBehavior.js:869</code></p>
+<p class="helios-api-source">Source: <code>src/behaviors/LayoutBehavior.js:879</code></p>
 <p>Configures or reads start.</p>
 </div>
 
@@ -447,7 +447,7 @@ helios.positionAttribute(1);
 
 <div class="helios-api-member-detail">
 
-<p class="helios-api-source">Source: <code>src/behaviors/LayoutBehavior.js:876</code></p>
+<p class="helios-api-source">Source: <code>src/behaviors/LayoutBehavior.js:886</code></p>
 <p>Configures or reads stop.</p>
 <h4>Parameters</h4>
 <table class="helios-api-params">
@@ -464,7 +464,7 @@ helios.positionAttribute(1);
 
 <div class="helios-api-member-detail">
 
-<p class="helios-api-source">Source: <code>src/behaviors/LayoutBehavior.js:882</code></p>
+<p class="helios-api-source">Source: <code>src/behaviors/LayoutBehavior.js:892</code></p>
 <p>Configures or reads reheat.</p>
 <h4>Parameters</h4>
 <table class="helios-api-params">

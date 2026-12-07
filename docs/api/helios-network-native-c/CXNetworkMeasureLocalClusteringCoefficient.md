@@ -8,7 +8,7 @@
 <dt>Kind</dt>
 <dd>function</dd>
 <dt>Source</dt>
-<dd>src/native/include/helios/CXNetwork.h:678</dd>
+<dd>src/native/include/helios/CXNetwork.h:699</dd>
 </dl>
 
 ## Description
@@ -22,7 +22,7 @@ Measures local clustering coefficients for all node indices. - `variant` selects
 <div markdown="1" class="helios-api-template-section">
 
 ```text
-CX_EXTERN CXBool CXNetworkMeasureLocalClusteringCoefficient( CXNetworkRef network, const CXString edgeWeightAttribute, CXNeighborDirection direction, CXClusteringCoefficientVariant variant, float *outNodeCoefficient );
+CX_WASM_EXPORT CXBool CXNetworkMeasureLocalClusteringCoefficient( CXNetworkRef network, const CXString edgeWeightAttribute, CXNeighborDirection direction, CXClusteringCoefficientVariant variant, float *outNodeCoefficient );
 ```
 
 </div>

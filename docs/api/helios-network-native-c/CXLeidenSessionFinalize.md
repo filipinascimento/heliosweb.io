@@ -8,7 +8,7 @@
 <dt>Kind</dt>
 <dd>function</dd>
 <dt>Source</dt>
-<dd>src/native/include/helios/CXNetwork.h:1003</dd>
+<dd>src/native/include/helios/CXNetwork.h:1024</dd>
 </dl>
 
 ## Description
@@ -22,7 +22,7 @@ Finalizes a completed session, writing the resulting community ids into a node a
 <div markdown="1" class="helios-api-template-section">
 
 ```text
-CX_EXTERN CXBool CXLeidenSessionFinalize( CXLeidenSessionRef session, const CXString outNodeCommunityAttribute, double *outModularity, uint32_t *outCommunityCount );
+CX_WASM_EXPORT CXBool CXLeidenSessionFinalize( CXLeidenSessionRef session, const CXString outNodeCommunityAttribute, double *outModularity, uint32_t *outCommunityCount );
 ```
 
 </div>

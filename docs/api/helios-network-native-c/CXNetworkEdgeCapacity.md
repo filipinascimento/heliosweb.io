@@ -8,7 +8,7 @@
 <dt>Kind</dt>
 <dd>function</dd>
 <dt>Source</dt>
-<dd>src/native/include/helios/CXNetwork.h:260</dd>
+<dd>src/native/include/helios/CXNetwork.h:281</dd>
 </dl>
 
 ## Description
@@ -22,7 +22,7 @@ Returns the allocated edge capacity.
 <div markdown="1" class="helios-api-template-section">
 
 ```text
-CX_EXTERN CXSize CXNetworkEdgeCapacity(CXNetworkRef network);
+CX_WASM_EXPORT CXSize CXNetworkEdgeCapacity(CXNetworkRef network);
 ```
 
 </div>

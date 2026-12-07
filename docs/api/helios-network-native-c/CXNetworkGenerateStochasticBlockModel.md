@@ -8,7 +8,7 @@
 <dt>Kind</dt>
 <dd>function</dd>
 <dt>Source</dt>
-<dd>src/native/include/helios/CXNetwork.h:401</dd>
+<dd>src/native/include/helios/CXNetwork.h:422</dd>
 </dl>
 
 ## Description
@@ -22,7 +22,7 @@ Creates a stochastic block model graph from block sizes and a flattened block-to
 <div markdown="1" class="helios-api-template-section">
 
 ```text
-CX_EXTERN CXNetworkRef CXNetworkGenerateStochasticBlockModel( CXSize blockCount, const CXSize *blockSizes, const double *probabilities, CXBool directed, uint32_t seed );
+CX_WASM_EXPORT CXNetworkRef CXNetworkGenerateStochasticBlockModel( CXSize blockCount, const CXSize *blockSizes, const double *probabilities, CXBool directed, uint32_t seed );
 ```
 
 </div>

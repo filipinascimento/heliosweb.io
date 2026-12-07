@@ -8,7 +8,7 @@
 <dt>Kind</dt>
 <dd>function</dd>
 <dt>Source</dt>
-<dd>src/native/include/helios/CXNetwork.h:605</dd>
+<dd>src/native/include/helios/CXNetwork.h:626</dd>
 </dl>
 
 ## Description
@@ -22,7 +22,7 @@ Returns the byte stride between consecutive entries of an attribute.
 <div markdown="1" class="helios-api-template-section">
 
 ```text
-CX_EXTERN CXSize CXAttributeStride(CXAttributeRef attribute);
+CX_WASM_EXPORT CXSize CXAttributeStride(CXAttributeRef attribute);
 ```
 
 </div>

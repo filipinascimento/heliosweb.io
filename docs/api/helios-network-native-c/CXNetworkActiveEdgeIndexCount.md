@@ -8,7 +8,7 @@
 <dt>Kind</dt>
 <dd>function</dd>
 <dt>Source</dt>
-<dd>src/native/include/helios/CXNetwork.h:296</dd>
+<dd>src/native/include/helios/CXNetwork.h:317</dd>
 </dl>
 
 ## Description
@@ -22,7 +22,7 @@ Returns the number of entries in the stable active edge index buffer.
 <div markdown="1" class="helios-api-template-section">
 
 ```text
-CX_EXTERN CXSize CXNetworkActiveEdgeIndexCount(CXNetworkRef network);
+CX_WASM_EXPORT CXSize CXNetworkActiveEdgeIndexCount(CXNetworkRef network);
 ```
 
 </div>

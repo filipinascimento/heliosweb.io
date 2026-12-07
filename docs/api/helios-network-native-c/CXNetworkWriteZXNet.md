@@ -22,7 +22,7 @@ Writes a BGZF-compressed ZXNet file to disk.
 <div markdown="1" class="helios-api-template-section">
 
 ```text
-CX_EXTERN CXBool CXNetworkWriteZXNet(struct CXNetwork *network, const char *path, int compressionLevel);
+CX_WASM_EXPORT CXBool CXNetworkWriteZXNet(struct CXNetwork *network, const char *path, int compressionLevel);
 ```
 
 </div>

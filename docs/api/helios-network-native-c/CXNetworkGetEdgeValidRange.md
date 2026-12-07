@@ -8,7 +8,7 @@
 <dt>Kind</dt>
 <dd>function</dd>
 <dt>Source</dt>
-<dd>src/native/include/helios/CXNetwork.h:1026</dd>
+<dd>src/native/include/helios/CXNetwork.h:1047</dd>
 </dl>
 
 ## Description
@@ -22,7 +22,7 @@ Returns the min/max active edge indices as [start,end).
 <div markdown="1" class="helios-api-template-section">
 
 ```text
-CX_EXTERN CXBool CXNetworkGetEdgeValidRange(CXNetworkRef network, CXSize *start, CXSize *end);
+CX_WASM_EXPORT CXBool CXNetworkGetEdgeValidRange(CXNetworkRef network, CXSize *start, CXSize *end);
 ```
 
 </div>

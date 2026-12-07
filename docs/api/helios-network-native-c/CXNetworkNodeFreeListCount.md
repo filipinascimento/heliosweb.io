@@ -8,7 +8,7 @@
 <dt>Kind</dt>
 <dd>function</dd>
 <dt>Source</dt>
-<dd>src/native/include/helios/CXNetwork.h:262</dd>
+<dd>src/native/include/helios/CXNetwork.h:283</dd>
 </dl>
 
 ## Description
@@ -22,7 +22,7 @@ Returns the current node free-list size (recycled indices).
 <div markdown="1" class="helios-api-template-section">
 
 ```text
-CX_EXTERN CXSize CXNetworkNodeFreeListCount(CXNetworkRef network);
+CX_WASM_EXPORT CXSize CXNetworkNodeFreeListCount(CXNetworkRef network);
 ```
 
 </div>

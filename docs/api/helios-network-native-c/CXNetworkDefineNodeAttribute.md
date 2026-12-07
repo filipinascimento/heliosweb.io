@@ -8,7 +8,7 @@
 <dt>Kind</dt>
 <dd>function</dd>
 <dt>Source</dt>
-<dd>src/native/include/helios/CXNetwork.h:483</dd>
+<dd>src/native/include/helios/CXNetwork.h:504</dd>
 </dl>
 
 ## Description
@@ -22,7 +22,7 @@ Declares a node attribute backing buffer. Dimension defaults to 1.
 <div markdown="1" class="helios-api-template-section">
 
 ```text
-CX_EXTERN CXBool CXNetworkDefineNodeAttribute(CXNetworkRef network, const CXString name, CXAttributeType type, CXSize dimension);
+CX_WASM_EXPORT CXBool CXNetworkDefineNodeAttribute(CXNetworkRef network, const CXString name, CXAttributeType type, CXSize dimension);
 ```
 
 </div>

@@ -8,7 +8,7 @@
 <dt>Kind</dt>
 <dd>function</dd>
 <dt>Source</dt>
-<dd>src/native/include/helios/CXNetwork.h:232</dd>
+<dd>src/native/include/helios/CXNetwork.h:253</dd>
 </dl>
 
 ## Description
@@ -22,7 +22,7 @@ Returns the byte offset for the most recent query parser/evaluator error.
 <div markdown="1" class="helios-api-template-section">
 
 ```text
-CX_EXTERN CXSize CXNetworkQueryLastErrorOffset(void);
+CX_WASM_EXPORT CXSize CXNetworkQueryLastErrorOffset(void);
 ```
 
 </div>

@@ -8,7 +8,7 @@
 <dt>Kind</dt>
 <dd>function</dd>
 <dt>Source</dt>
-<dd>src/native/include/helios/CXNetwork.h:701</dd>
+<dd>src/native/include/helios/CXNetwork.h:722</dd>
 </dl>
 
 ## Description
@@ -22,7 +22,7 @@ Runs power-iteration eigenvector centrality. - `initialNodeCentrality`, when non
 <div markdown="1" class="helios-api-template-section">
 
 ```text
-CX_EXTERN CXBool CXNetworkMeasureEigenvectorCentrality( CXNetworkRef network, const CXString edgeWeightAttribute, CXNeighborDirection direction, CXMeasurementExecutionMode executionMode, CXSize maxIterations, double tolerance, const float *initialNodeCentrality, float *outNodeCentrality, double *outEigenvalue, double *outDelta, CXSize *outIterations, CXBool *outConverged );
+CX_WASM_EXPORT CXBool CXNetworkMeasureEigenvectorCentrality( CXNetworkRef network, const CXString edgeWeightAttribute, CXNeighborDirection direction, CXMeasurementExecutionMode executionMode, CXSize maxIterations, double tolerance, const float *initialNodeCentrality, float *outNodeCentrality, double *outEigenvalue, double *outDelta, CXSize *outIterations, CXBool *outConverged );
 ```
 
 </div>

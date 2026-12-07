@@ -8,7 +8,7 @@
 <dt>Kind</dt>
 <dd>function</dd>
 <dt>Source</dt>
-<dd>src/native/include/helios/CXNetwork.h:266</dd>
+<dd>src/native/include/helios/CXNetwork.h:287</dd>
 </dl>
 
 ## Description
@@ -22,7 +22,7 @@ Returns the current edge free-list size (recycled indices).
 <div markdown="1" class="helios-api-template-section">
 
 ```text
-CX_EXTERN CXSize CXNetworkEdgeFreeListCount(CXNetworkRef network);
+CX_WASM_EXPORT CXSize CXNetworkEdgeFreeListCount(CXNetworkRef network);
 ```
 
 </div>

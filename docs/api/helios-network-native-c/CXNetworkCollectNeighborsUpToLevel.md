@@ -8,7 +8,7 @@
 <dt>Kind</dt>
 <dd>function</dd>
 <dt>Source</dt>
-<dd>src/native/include/helios/CXNetwork.h:479</dd>
+<dd>src/native/include/helios/CXNetwork.h:500</dd>
 </dl>
 
 ## Description
@@ -22,7 +22,7 @@ Collects neighbors up to (and including) the given concentric level. - `maxLevel
 <div markdown="1" class="helios-api-template-section">
 
 ```text
-CX_EXTERN CXBool CXNetworkCollectNeighborsUpToLevel( CXNetworkRef network, const CXIndex *sourceNodes, CXSize sourceCount, CXNeighborDirection direction, CXSize maxLevel, CXBool includeSourceNodes, CXNodeSelectorRef outNodeSelector, CXEdgeSelectorRef outEdgeSelector );
+CX_WASM_EXPORT CXBool CXNetworkCollectNeighborsUpToLevel( CXNetworkRef network, const CXIndex *sourceNodes, CXSize sourceCount, CXNeighborDirection direction, CXSize maxLevel, CXBool includeSourceNodes, CXNodeSelectorRef outNodeSelector, CXEdgeSelectorRef outEdgeSelector );
 ```
 
 </div>

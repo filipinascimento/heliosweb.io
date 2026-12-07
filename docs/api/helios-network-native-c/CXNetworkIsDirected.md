@@ -8,7 +8,7 @@
 <dt>Kind</dt>
 <dd>function</dd>
 <dt>Source</dt>
-<dd>src/native/include/helios/CXNetwork.h:270</dd>
+<dd>src/native/include/helios/CXNetwork.h:291</dd>
 </dl>
 
 ## Description
@@ -22,7 +22,7 @@ Returns CXTrue when the network treats edges as directed.
 <div markdown="1" class="helios-api-template-section">
 
 ```text
-CX_EXTERN CXBool CXNetworkIsDirected(CXNetworkRef network);
+CX_WASM_EXPORT CXBool CXNetworkIsDirected(CXNetworkRef network);
 ```
 
 </div>

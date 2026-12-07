@@ -22,7 +22,7 @@ Writes a ZXNet file while allowing or ignoring selected attributes by scope.
 <div markdown="1" class="helios-api-template-section">
 
 ```text
-CX_EXTERN CXBool CXNetworkWriteZXNetFiltered(struct CXNetwork *network, const char *path, int compressionLevel, const char **nodeAllow, size_t nodeAllowCount, const char **nodeIgnore, size_t nodeIgnoreCount, const char **edgeAllow, size_t edgeAllowCount, const char **edgeIgnore, size_t edgeIgnoreCount, const char **networkAllow, size_t networkAllowCount, const char **networkIgnore, size_t networkIgnoreCount);
+CX_WASM_EXPORT CXBool CXNetworkWriteZXNetFiltered(struct CXNetwork *network, const char *path, int compressionLevel, const char **nodeAllow, size_t nodeAllowCount, const char **nodeIgnore, size_t nodeIgnoreCount, const char **edgeAllow, size_t edgeAllowCount, const char **edgeIgnore, size_t edgeIgnoreCount, const char **networkAllow, size_t networkAllowCount, const char **networkIgnore, size_t networkIgnoreCount);
 ```
 
 </div>

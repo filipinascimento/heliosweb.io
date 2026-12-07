@@ -8,7 +8,7 @@
 <dt>Kind</dt>
 <dd>function</dd>
 <dt>Source</dt>
-<dd>src/native/include/helios/CXNetwork.h:1052</dd>
+<dd>src/native/include/helios/CXNetwork.h:1073</dd>
 </dl>
 
 ## Description
@@ -22,7 +22,7 @@ Clears all indices from a node selector without releasing its capacity.
 <div markdown="1" class="helios-api-template-section">
 
 ```text
-CX_EXTERN CXBool CXNodeSelectorClear(CXNodeSelectorRef selector);
+CX_WASM_EXPORT CXBool CXNodeSelectorClear(CXNodeSelectorRef selector);
 ```
 
 </div>

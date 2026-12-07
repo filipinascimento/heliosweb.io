@@ -8,7 +8,7 @@
 <dt>Kind</dt>
 <dd>function</dd>
 <dt>Source</dt>
-<dd>src/native/include/helios/CXNetwork.h:523</dd>
+<dd>src/native/include/helios/CXNetwork.h:544</dd>
 </dl>
 
 ## Description
@@ -22,7 +22,7 @@ Copies category ids and labels into caller-provided arrays.
 <div markdown="1" class="helios-api-template-section">
 
 ```text
-CX_EXTERN CXBool CXNetworkGetAttributeCategoryDictionaryEntries( CXNetworkRef network, CXAttributeScope scope, const CXString name, int32_t *outIds, CXString *outLabels, CXSize capacity );
+CX_WASM_EXPORT CXBool CXNetworkGetAttributeCategoryDictionaryEntries( CXNetworkRef network, CXAttributeScope scope, const CXString name, int32_t *outIds, CXString *outLabels, CXSize capacity );
 ```
 
 </div>

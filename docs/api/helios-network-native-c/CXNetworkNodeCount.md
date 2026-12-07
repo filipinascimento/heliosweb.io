@@ -8,7 +8,7 @@
 <dt>Kind</dt>
 <dd>function</dd>
 <dt>Source</dt>
-<dd>src/native/include/helios/CXNetwork.h:254</dd>
+<dd>src/native/include/helios/CXNetwork.h:275</dd>
 </dl>
 
 ## Description
@@ -22,7 +22,7 @@ Returns the number of active nodes currently stored.
 <div markdown="1" class="helios-api-template-section">
 
 ```text
-CX_EXTERN CXSize CXNetworkNodeCount(CXNetworkRef network);
+CX_WASM_EXPORT CXSize CXNetworkNodeCount(CXNetworkRef network);
 ```
 
 </div>

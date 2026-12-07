@@ -8,7 +8,7 @@
 <dt>Kind</dt>
 <dd>function</dd>
 <dt>Source</dt>
-<dd>src/native/include/helios/CXNetwork.h:1018</dd>
+<dd>src/native/include/helios/CXNetwork.h:1039</dd>
 </dl>
 
 ## Description
@@ -22,7 +22,7 @@ Manually bumps a node attribute version and returns the new value.
 <div markdown="1" class="helios-api-template-section">
 
 ```text
-CX_EXTERN uint64_t CXNetworkBumpNodeAttributeVersion(CXNetworkRef network, const CXString name);
+CX_WASM_EXPORT uint64_t CXNetworkBumpNodeAttributeVersion(CXNetworkRef network, const CXString name);
 ```
 
 </div>

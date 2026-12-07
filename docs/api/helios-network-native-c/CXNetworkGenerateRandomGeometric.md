@@ -8,7 +8,7 @@
 <dt>Kind</dt>
 <dd>function</dd>
 <dt>Source</dt>
-<dd>src/native/include/helios/CXNetwork.h:407</dd>
+<dd>src/native/include/helios/CXNetwork.h:428</dd>
 </dl>
 
 ## Description
@@ -22,7 +22,7 @@ Creates a random geometric graph using random 2D positions and a radius cutoff.
 <div markdown="1" class="helios-api-template-section">
 
 ```text
-CX_EXTERN CXNetworkRef CXNetworkGenerateRandomGeometric(CXSize nodeCount, double radius, CXBool directed, uint32_t seed);
+CX_WASM_EXPORT CXNetworkRef CXNetworkGenerateRandomGeometric(CXSize nodeCount, double radius, CXBool directed, uint32_t seed);
 ```
 
 </div>

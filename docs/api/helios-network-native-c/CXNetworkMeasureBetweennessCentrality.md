@@ -8,7 +8,7 @@
 <dt>Kind</dt>
 <dd>function</dd>
 <dt>Source</dt>
-<dd>src/native/include/helios/CXNetwork.h:724</dd>
+<dd>src/native/include/helios/CXNetwork.h:745</dd>
 </dl>
 
 ## Description
@@ -22,7 +22,7 @@ Runs Brandes betweenness centrality (weighted when an edge weight attribute is p
 <div markdown="1" class="helios-api-template-section">
 
 ```text
-CX_EXTERN CXSize CXNetworkMeasureBetweennessCentrality( CXNetworkRef network, const CXString edgeWeightAttribute, CXMeasurementExecutionMode executionMode, const CXIndex *sourceNodes, CXSize sourceCount, CXBool normalize, CXBool accumulate, float *inOutNodeBetweenness );
+CX_WASM_EXPORT CXSize CXNetworkMeasureBetweennessCentrality( CXNetworkRef network, const CXString edgeWeightAttribute, CXMeasurementExecutionMode executionMode, const CXIndex *sourceNodes, CXSize sourceCount, CXBool normalize, CXBool accumulate, float *inOutNodeBetweenness );
 ```
 
 </div>

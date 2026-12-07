@@ -8,7 +8,7 @@
 <dt>Kind</dt>
 <dd>function</dd>
 <dt>Source</dt>
-<dd>src/native/include/helios/CXNetwork.h:908</dd>
+<dd>src/native/include/helios/CXNetwork.h:929</dd>
 </dl>
 
 ## Description
@@ -22,7 +22,7 @@ Computes global multiscale dimension statistics over a node set. - If `nodes` is
 <div markdown="1" class="helios-api-template-section">
 
 ```text
-CX_EXTERN CXSize CXNetworkMeasureDimension( CXNetworkRef network, const CXIndex *nodes, CXSize nodeCount, CXSize maxLevel, CXDimensionDifferenceMethod method, CXSize order, float *outAverageCapacity, float *outGlobalDimension, float *outAverageNodeDimension, float *outNodeDimensionStddev );
+CX_WASM_EXPORT CXSize CXNetworkMeasureDimension( CXNetworkRef network, const CXIndex *nodes, CXSize nodeCount, CXSize maxLevel, CXDimensionDifferenceMethod method, CXSize order, float *outAverageCapacity, float *outGlobalDimension, float *outAverageNodeDimension, float *outNodeDimensionStddev );
 ```
 
 </div>

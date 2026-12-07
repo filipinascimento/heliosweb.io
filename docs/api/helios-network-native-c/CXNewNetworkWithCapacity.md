@@ -8,7 +8,7 @@
 <dt>Kind</dt>
 <dd>function</dd>
 <dt>Source</dt>
-<dd>src/native/include/helios/CXNetwork.h:248</dd>
+<dd>src/native/include/helios/CXNetwork.h:269</dd>
 </dl>
 
 ## Description
@@ -22,7 +22,7 @@ Allocates a new network with explicit node/edge capacities.
 <div markdown="1" class="helios-api-template-section">
 
 ```text
-CX_EXTERN CXNetworkRef CXNewNetworkWithCapacity(CXBool isDirected, CXSize initialNodeCapacity, CXSize initialEdgeCapacity);
+CX_WASM_EXPORT CXNetworkRef CXNewNetworkWithCapacity(CXBool isDirected, CXSize initialNodeCapacity, CXSize initialEdgeCapacity);
 ```
 
 </div>

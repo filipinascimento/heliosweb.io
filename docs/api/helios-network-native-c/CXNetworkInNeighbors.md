@@ -8,7 +8,7 @@
 <dt>Kind</dt>
 <dd>function</dd>
 <dt>Source</dt>
-<dd>src/native/include/helios/CXNetwork.h:429</dd>
+<dd>src/native/include/helios/CXNetwork.h:450</dd>
 </dl>
 
 ## Description
@@ -22,7 +22,7 @@ Returns the inbound neighbor container for the given node.
 <div markdown="1" class="helios-api-template-section">
 
 ```text
-CX_EXTERN CXNeighborContainer* CXNetworkInNeighbors(CXNetworkRef network, CXIndex node);
+CX_WASM_EXPORT CXNeighborContainer* CXNetworkInNeighbors(CXNetworkRef network, CXIndex node);
 ```
 
 </div>

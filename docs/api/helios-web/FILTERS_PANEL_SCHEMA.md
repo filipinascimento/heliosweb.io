@@ -8,7 +8,7 @@
 <dt>Kind</dt>
 <dd>symbol</dd>
 <dt>Source</dt>
-<dd>src/ui/panels/panelSchema.js:496</dd>
+<dd>src/ui/panels/panelSchema.js:500</dd>
 </dl>
 
 ## Description

@@ -8,7 +8,7 @@
 <dt>Kind</dt>
 <dd>class</dd>
 <dt>Source</dt>
-<dd>src/delegates/GpuForcePositionDelegate.js:5279</dd>
+<dd>src/delegates/GpuForcePositionDelegate.js:6066</dd>
 </dl>
 
 ## Description
@@ -61,7 +61,7 @@ indirectly through `GpuForceLayout` or `LayoutBehavior`.
 
 <div class="helios-api-member-detail">
 
-<p class="helios-api-source">Source: <code>src/delegates/GpuForcePositionDelegate.js:5464</code></p>
+<p class="helios-api-source">Source: <code>src/delegates/GpuForcePositionDelegate.js:6331</code></p>
 <p>Updates the dynamic state from network state on the current instance.</p>
 <h4>Parameters</h4>
 <table class="helios-api-params">
@@ -84,7 +84,7 @@ indirectly through `GpuForceLayout` or `LayoutBehavior`.
 
 <div class="helios-api-member-detail">
 
-<p class="helios-api-source">Source: <code>src/delegates/GpuForcePositionDelegate.js:5523</code></p>
+<p class="helios-api-source">Source: <code>src/delegates/GpuForcePositionDelegate.js:6390</code></p>
 <p>Configures or reads capture network version snapshot.</p>
 <h4>Parameters</h4>
 <table class="helios-api-params">
@@ -101,7 +101,7 @@ indirectly through `GpuForceLayout` or `LayoutBehavior`.
 
 <div class="helios-api-member-detail">
 
-<p class="helios-api-source">Source: <code>src/delegates/GpuForcePositionDelegate.js:6257</code></p>
+<p class="helios-api-source">Source: <code>src/delegates/GpuForcePositionDelegate.js:7243</code></p>
 <p>Configures or reads synchronize node positions to network.</p>
 <h4>Parameters</h4>
 <table class="helios-api-params">
@@ -122,7 +122,7 @@ indirectly through `GpuForceLayout` or `LayoutBehavior`.
 
 <div class="helios-api-member-detail">
 
-<p class="helios-api-source">Source: <code>src/delegates/GpuForcePositionDelegate.js:5941</code></p>
+<p class="helios-api-source">Source: <code>src/delegates/GpuForcePositionDelegate.js:6866</code></p>
 <p>Returns the current node position view value or state.</p>
 <h4>Parameters</h4>
 <table class="helios-api-params">
@@ -139,7 +139,7 @@ indirectly through `GpuForceLayout` or `LayoutBehavior`.
 
 <div class="helios-api-member-detail">
 
-<p class="helios-api-source">Source: <code>src/delegates/GpuForcePositionDelegate.js:5954</code></p>
+<p class="helios-api-source">Source: <code>src/delegates/GpuForcePositionDelegate.js:6879</code></p>
 <p>Returns the current web gpuposition buffer value or state.</p>
 <h4>Parameters</h4>
 <table class="helios-api-params">
@@ -156,7 +156,7 @@ indirectly through `GpuForceLayout` or `LayoutBehavior`.
 
 <div class="helios-api-member-detail">
 
-<p class="helios-api-source">Source: <code>src/delegates/GpuForcePositionDelegate.js:5966</code></p>
+<p class="helios-api-source">Source: <code>src/delegates/GpuForcePositionDelegate.js:6891</code></p>
 <p>Returns the current web glposition texture value or state.</p>
 <h4>Parameters</h4>
 <table class="helios-api-params">
@@ -173,7 +173,7 @@ indirectly through `GpuForceLayout` or `LayoutBehavior`.
 
 <div class="helios-api-member-detail">
 
-<p class="helios-api-source">Source: <code>src/delegates/GpuForcePositionDelegate.js:5979</code></p>
+<p class="helios-api-source">Source: <code>src/delegates/GpuForcePositionDelegate.js:6904</code></p>
 <p>Returns the current gpu position resource value or state.</p>
 <h4>Parameters</h4>
 <table class="helios-api-params">
@@ -190,7 +190,7 @@ indirectly through `GpuForceLayout` or `LayoutBehavior`.
 
 <div class="helios-api-member-detail">
 
-<p class="helios-api-source">Source: <code>src/delegates/GpuForcePositionDelegate.js:5992</code></p>
+<p class="helios-api-source">Source: <code>src/delegates/GpuForcePositionDelegate.js:6917</code></p>
 <p>Configures or reads snapshot node positions.</p>
 <h4>Parameters</h4>
 <table class="helios-api-params">
@@ -207,7 +207,7 @@ indirectly through `GpuForceLayout` or `LayoutBehavior`.
 
 <div class="helios-api-member-detail">
 
-<p class="helios-api-source">Source: <code>src/delegates/GpuForcePositionDelegate.js:6079</code></p>
+<p class="helios-api-source">Source: <code>src/delegates/GpuForcePositionDelegate.js:7020</code></p>
 <p>Configures or reads snapshot node positions by id.</p>
 <h4>Parameters</h4>
 <table class="helios-api-params">
@@ -220,13 +220,32 @@ indirectly through `GpuForceLayout` or `LayoutBehavior`.
 </table>
 </div>
 
+<a id="method-snapshotnodepositionsbyidsync" class="helios-api-member-anchor"></a>
+
+### `snapshotNodePositionsByIdSync(context = {}, nodeIds = [], options = {})`
+
+<div class="helios-api-member-detail">
+
+<p class="helios-api-source">Source: <code>src/delegates/GpuForcePositionDelegate.js:7059</code></p>
+<p>Read a bounded sparse position set without crossing an asynchronous task boundary when the active backend can do so exactly. WebGL readPixels and CPU views are synchronous; WebGPU deliberately returns null here. This path is used by overlays immediately after the graph render so their anchors describe that same rendered position generation. Membership is still decided independently by the time-based label policy.</p>
+<h4>Parameters</h4>
+<table class="helios-api-params">
+<thead><tr><th>Name</th><th>Type</th><th>Attributes</th><th>Default</th><th>Description</th></tr></thead>
+<tbody>
+<tr><td class="helios-api-param-name"><code>context</code></td><td class="helios-api-param-type"></td><td class="helios-api-param-attributes">optional</td><td class="helios-api-param-default"><code>{}</code></td><td class="helios-api-param-description">Value passed to <code>snapshotNodePositionsByIdSync</code>.</td></tr>
+<tr><td class="helios-api-param-name"><code>nodeIds</code></td><td class="helios-api-param-type"><code>Array</code>&lt;<code>number</code>&gt;|<code>TypedArray</code></td><td class="helios-api-param-attributes">optional</td><td class="helios-api-param-default"><code>[]</code></td><td class="helios-api-param-description">Node or edge identifiers/indices used by the operation.</td></tr>
+<tr><td class="helios-api-param-name"><code>options</code></td><td class="helios-api-param-type"><code>Object</code></td><td class="helios-api-param-attributes">optional</td><td class="helios-api-param-default"><code>{}</code></td><td class="helios-api-param-description">Options object for this operation.</td></tr>
+</tbody>
+</table>
+</div>
+
 <a id="method-writepositionsnapshot" class="helios-api-member-anchor"></a>
 
 ### `writePositionSnapshot(snapshot, options = {})`
 
 <div class="helios-api-member-detail">
 
-<p class="helios-api-source">Source: <code>src/delegates/GpuForcePositionDelegate.js:6241</code></p>
+<p class="helios-api-source">Source: <code>src/delegates/GpuForcePositionDelegate.js:7227</code></p>
 <p>Configures or reads write position snapshot.</p>
 <h4>Parameters</h4>
 <table class="helios-api-params">
@@ -248,7 +267,7 @@ indirectly through `GpuForceLayout` or `LayoutBehavior`.
 
 <div class="helios-api-member-detail">
 
-<p class="helios-api-source">Source: <code>src/delegates/GpuForcePositionDelegate.js:6282</code></p>
+<p class="helios-api-source">Source: <code>src/delegates/GpuForcePositionDelegate.js:7268</code></p>
 <p>Configures or reads flatten node depth to plane.</p>
 <h4>Parameters</h4>
 <table class="helios-api-params">
@@ -266,7 +285,7 @@ indirectly through `GpuForceLayout` or `LayoutBehavior`.
 
 <div class="helios-api-member-detail">
 
-<p class="helios-api-source">Source: <code>src/delegates/GpuForcePositionDelegate.js:6323</code></p>
+<p class="helios-api-source">Source: <code>src/delegates/GpuForcePositionDelegate.js:7309</code></p>
 <p>Configures or reads inject planar depth jitter.</p>
 <h4>Parameters</h4>
 <table class="helios-api-params">
@@ -288,7 +307,7 @@ indirectly through `GpuForceLayout` or `LayoutBehavior`.
 
 <div class="helios-api-member-detail">
 
-<p class="helios-api-source">Source: <code>src/delegates/GpuForcePositionDelegate.js:5473</code></p>
+<p class="helios-api-source">Source: <code>src/delegates/GpuForcePositionDelegate.js:6340</code></p>
 <p>Updates the annealing state on the current instance.</p>
 <h4>Returns</h4>
 <div class="helios-api-return"><p>This instance.</p><span class="helios-api-return-type"><strong>Type</strong> <code>this</code></span></div>
@@ -300,7 +319,7 @@ indirectly through `GpuForceLayout` or `LayoutBehavior`.
 
 <div class="helios-api-member-detail">
 
-<p class="helios-api-source">Source: <code>src/delegates/GpuForcePositionDelegate.js:5484</code></p>
+<p class="helios-api-source">Source: <code>src/delegates/GpuForcePositionDelegate.js:6351</code></p>
 <p>Returns the current completed epochs value or state.</p>
 <h4>Example</h4>
 <pre class="helios-api-example"><code>
@@ -318,7 +337,7 @@ const value = helios.getCompletedEpochs();
 
 <div class="helios-api-member-detail">
 
-<p class="helios-api-source">Source: <code>src/delegates/GpuForcePositionDelegate.js:5343</code></p>
+<p class="helios-api-source">Source: <code>src/delegates/GpuForcePositionDelegate.js:6136</code></p>
 <p>Configures or reads mark topology dirty.</p>
 <h4>Parameters</h4>
 <table class="helios-api-params">
@@ -335,7 +354,7 @@ const value = helios.getCompletedEpochs();
 
 <div class="helios-api-member-detail">
 
-<p class="helios-api-source">Source: <code>src/delegates/GpuForcePositionDelegate.js:5354</code></p>
+<p class="helios-api-source">Source: <code>src/delegates/GpuForcePositionDelegate.js:6205</code></p>
 <p>Configures or reads did detach.</p>
 </div>
 
@@ -345,7 +364,7 @@ const value = helios.getCompletedEpochs();
 
 <div class="helios-api-member-detail">
 
-<p class="helios-api-source">Source: <code>src/delegates/GpuForcePositionDelegate.js:5358</code></p>
+<p class="helios-api-source">Source: <code>src/delegates/GpuForcePositionDelegate.js:6209</code></p>
 <p>Configures or reads update options.</p>
 <h4>Parameters</h4>
 <table class="helios-api-params">
@@ -362,8 +381,43 @@ const value = helios.getCompletedEpochs();
 
 <div class="helios-api-member-detail">
 
-<p class="helios-api-source">Source: <code>src/delegates/GpuForcePositionDelegate.js:5427</code></p>
+<p class="helios-api-source">Source: <code>src/delegates/GpuForcePositionDelegate.js:6288</code></p>
 <p>Configures or reads dispose.</p>
+</div>
+
+<a id="method-preparetopologyforbufferaccess" class="helios-api-member-anchor"></a>
+
+### `prepareTopologyForBufferAccess(context)`
+
+<div class="helios-api-member-detail">
+
+<p class="helios-api-source">Source: <code>src/delegates/GpuForcePositionDelegate.js:6454</code></p>
+<p>Configures or reads prepare topology for buffer access.</p>
+<h4>Parameters</h4>
+<table class="helios-api-params">
+<thead><tr><th>Name</th><th>Type</th><th>Attributes</th><th>Default</th><th>Description</th></tr></thead>
+<tbody>
+<tr><td class="helios-api-param-name"><code>context</code></td><td class="helios-api-param-type"></td><td class="helios-api-param-attributes"></td><td class="helios-api-param-default"></td><td class="helios-api-param-description">Value passed to <code>prepareTopologyForBufferAccess</code>.</td></tr>
+</tbody>
+</table>
+</div>
+
+<a id="method-ensuresynchronized" class="helios-api-member-anchor"></a>
+
+### `ensureSynchronized(context = {}, synchronizationOptions)`
+
+<div class="helios-api-member-detail">
+
+<p class="helios-api-source">Source: <code>src/delegates/GpuForcePositionDelegate.js:6463</code></p>
+<p>Configures or reads ensure synchronized.</p>
+<h4>Parameters</h4>
+<table class="helios-api-params">
+<thead><tr><th>Name</th><th>Type</th><th>Attributes</th><th>Default</th><th>Description</th></tr></thead>
+<tbody>
+<tr><td class="helios-api-param-name"><code>context</code></td><td class="helios-api-param-type"></td><td class="helios-api-param-attributes">optional</td><td class="helios-api-param-default"><code>{}</code></td><td class="helios-api-param-description">Value passed to <code>ensureSynchronized</code>.</td></tr>
+<tr><td class="helios-api-param-name"><code>synchronizationOptions</code></td><td class="helios-api-param-type"></td><td class="helios-api-param-attributes"></td><td class="helios-api-param-default"></td><td class="helios-api-param-description">Value passed to <code>ensureSynchronized</code>.</td></tr>
+</tbody>
+</table>
 </div>
 
 <a id="method-synchronizetopology" class="helios-api-member-anchor"></a>
@@ -372,7 +426,7 @@ const value = helios.getCompletedEpochs();
 
 <div class="helios-api-member-detail">
 
-<p class="helios-api-source">Source: <code>src/delegates/GpuForcePositionDelegate.js:5587</code></p>
+<p class="helios-api-source">Source: <code>src/delegates/GpuForcePositionDelegate.js:6476</code></p>
 <p>Configures or reads synchronize topology.</p>
 <h4>Parameters</h4>
 <table class="helios-api-params">
@@ -389,7 +443,7 @@ const value = helios.getCompletedEpochs();
 
 <div class="helios-api-member-detail">
 
-<p class="helios-api-source">Source: <code>src/delegates/GpuForcePositionDelegate.js:5730</code></p>
+<p class="helios-api-source">Source: <code>src/delegates/GpuForcePositionDelegate.js:6651</code></p>
 <p>Configures or reads step.</p>
 <h4>Parameters</h4>
 <table class="helios-api-params">
@@ -406,7 +460,7 @@ const value = helios.getCompletedEpochs();
 
 <div class="helios-api-member-detail">
 
-<p class="helios-api-source">Source: <code>src/delegates/GpuForcePositionDelegate.js:6153</code></p>
+<p class="helios-api-source">Source: <code>src/delegates/GpuForcePositionDelegate.js:7139</code></p>
 <p>Configures or reads snapshot node centroid by id.</p>
 <h4>Parameters</h4>
 <table class="helios-api-params">

@@ -8,7 +8,7 @@
 <dt>Kind</dt>
 <dd>function</dd>
 <dt>Source</dt>
-<dd>src/native/include/helios/CXNetwork.h:1050</dd>
+<dd>src/native/include/helios/CXNetwork.h:1071</dd>
 </dl>
 
 ## Description
@@ -22,7 +22,7 @@ Releases all heap memory associated with a node selector.
 <div markdown="1" class="helios-api-template-section">
 
 ```text
-CX_EXTERN void CXNodeSelectorDestroy(CXNodeSelectorRef selector);
+CX_WASM_EXPORT void CXNodeSelectorDestroy(CXNodeSelectorRef selector);
 ```
 
 </div>

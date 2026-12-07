@@ -8,6 +8,21 @@ Node, edge, neighbor, compaction, and topology mutation APIs.
 
 
 <div class="helios-api-directory">
+<a class="helios-api-directory-item" href="../CXNeighborContainerCount/">
+<span>function</span>
+<strong>CXNeighborContainerCount</strong>
+<em>Returns the number of neighbours stored in the container.</em>
+</a>
+<a class="helios-api-directory-item" href="../CXNeighborContainerGetEdges/">
+<span>function</span>
+<strong>CXNeighborContainerGetEdges</strong>
+<em>Copies neighbour edge ids into `outEdges`.</em>
+</a>
+<a class="helios-api-directory-item" href="../CXNeighborContainerGetNodes/">
+<span>function</span>
+<strong>CXNeighborContainerGetNodes</strong>
+<em>Copies neighbour node ids into `outNodes`.</em>
+</a>
 <a class="helios-api-directory-item" href="../CXNetworkAddEdges/">
 <span>function</span>
 <strong>CXNetworkAddEdges</strong>
@@ -58,6 +73,16 @@ Node, edge, neighbor, compaction, and topology mutation APIs.
 <strong>CXNetworkEdgeFreeListCount</strong>
 <em>Returns the current edge free-list size (recycled indices).</em>
 </a>
+<a class="helios-api-directory-item" href="../CXNetworkForceTopologyAllocatedBytes/">
+<span>function</span>
+<strong>CXNetworkForceTopologyAllocatedBytes</strong>
+<em>Returns the total bytes allocated for the cached topology and its buffers.</em>
+</a>
+<a class="helios-api-directory-item" href="../CXNetworkForceTopologyNeighborCount/">
+<span>function</span>
+<strong>CXNetworkForceTopologyNeighborCount</strong>
+<em>Returns the number of entries in the prepared neighbor array, or zero without a valid topology.</em>
+</a>
 <a class="helios-api-directory-item" href="../CXNetworkGetEdgeValidRange/">
 <span>function</span>
 <strong>CXNetworkGetEdgeValidRange</strong>
@@ -97,6 +122,11 @@ Node, edge, neighbor, compaction, and topology mutation APIs.
 <span>function</span>
 <strong>CXNetworkOutNeighbors</strong>
 <em>Returns the outbound neighbor container for the given node.</em>
+</a>
+<a class="helios-api-directory-item" href="../CXNetworkPrepareForceTopology/">
+<span>function</span>
+<strong>CXNetworkPrepareForceTopology</strong>
+<em>Packs bidirectional, non-self adjacency in active edge order. Null selectors use the current native active indices.</em>
 </a>
 <a class="helios-api-directory-item" href="../CXNetworkRemoveEdges/">
 <span>function</span>

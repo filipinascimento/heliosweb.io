@@ -22,7 +22,7 @@ Reads a graph from a GML file. Accepts standard GML and a looser dialect that to
 <div markdown="1" class="helios-api-template-section">
 
 ```text
-CX_EXTERN struct CXNetwork* CXNetworkReadGML(const char *path);
+CX_WASM_EXPORT struct CXNetwork* CXNetworkReadGML(const char *path);
 ```
 
 </div>

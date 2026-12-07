@@ -74,7 +74,7 @@ enabled.
 
 <div class="helios-api-member-detail">
 
-<p class="helios-api-source">Source: <code>src/behaviors/HoverBehavior.js:179</code></p>
+<p class="helios-api-source">Source: <code>src/behaviors/HoverBehavior.js:177</code></p>
 <p>Returns the current public state value or state.</p>
 <h4>Example</h4>
 <pre class="helios-api-example"><code>
@@ -88,7 +88,7 @@ const value = helios.getPublicState();
 
 <div class="helios-api-member-detail">
 
-<p class="helios-api-source">Source: <code>src/behaviors/HoverBehavior.js:183</code></p>
+<p class="helios-api-source">Source: <code>src/behaviors/HoverBehavior.js:181</code></p>
 <p>Configures or reads ensure state style defaults.</p>
 </div>
 
@@ -98,7 +98,7 @@ const value = helios.getPublicState();
 
 <div class="helios-api-member-detail">
 
-<p class="helios-api-source">Source: <code>src/behaviors/HoverBehavior.js:203</code></p>
+<p class="helios-api-source">Source: <code>src/behaviors/HoverBehavior.js:201</code></p>
 <p>Updates the other elements state state on the current instance.</p>
 </div>
 
@@ -112,7 +112,7 @@ const value = helios.getPublicState();
 
 <div class="helios-api-member-detail">
 
-<p class="helios-api-source">Source: <code>src/behaviors/HoverBehavior.js:62</code></p>
+<p class="helios-api-source">Source: <code>src/behaviors/HoverBehavior.js:58</code></p>
 <p>Configures or reads attach.</p>
 <h4>Parameters</h4>
 <table class="helios-api-params">
@@ -129,7 +129,7 @@ const value = helios.getPublicState();
 
 <div class="helios-api-member-detail">
 
-<p class="helios-api-source">Source: <code>src/behaviors/HoverBehavior.js:147</code></p>
+<p class="helios-api-source">Source: <code>src/behaviors/HoverBehavior.js:145</code></p>
 <p>Handles serialize for the current graph or visualization state.</p>
 </div>
 
@@ -139,7 +139,7 @@ const value = helios.getPublicState();
 
 <div class="helios-api-member-detail">
 
-<p class="helios-api-source">Source: <code>src/behaviors/HoverBehavior.js:166</code></p>
+<p class="helios-api-source">Source: <code>src/behaviors/HoverBehavior.js:164</code></p>
 <p>Updates the restore state on the current instance.</p>
 <h4>Parameters</h4>
 <table class="helios-api-params">
@@ -158,7 +158,7 @@ const value = helios.getPublicState();
 
 <div class="helios-api-member-detail">
 
-<p class="helios-api-source">Source: <code>src/behaviors/HoverBehavior.js:257</code></p>
+<p class="helios-api-source">Source: <code>src/behaviors/HoverBehavior.js:262</code></p>
 <p>Configures or reads handle network replaced.</p>
 </div>
 
@@ -172,7 +172,7 @@ const value = helios.getPublicState();
 
 <div class="helios-api-member-detail">
 
-<p class="helios-api-source">Source: <code>src/behaviors/HoverBehavior.js:187</code></p>
+<p class="helios-api-source">Source: <code>src/behaviors/HoverBehavior.js:185</code></p>
 <p>Updates the hover label config state on the current instance.</p>
 </div>
 
@@ -182,7 +182,7 @@ const value = helios.getPublicState();
 
 <div class="helios-api-member-detail">
 
-<p class="helios-api-source">Source: <code>src/behaviors/HoverBehavior.js:211</code></p>
+<p class="helios-api-source">Source: <code>src/behaviors/HoverBehavior.js:209</code></p>
 <p>Configures or reads resolve hover label value.</p>
 <h4>Parameters</h4>
 <table class="helios-api-params">
@@ -204,7 +204,7 @@ const value = helios.getPublicState();
 
 <div class="helios-api-member-detail">
 
-<p class="helios-api-source">Source: <code>src/behaviors/HoverBehavior.js:207</code></p>
+<p class="helios-api-source">Source: <code>src/behaviors/HoverBehavior.js:205</code></p>
 <p>Configures or reads sync picking.</p>
 </div>
 
@@ -218,7 +218,7 @@ const value = helios.getPublicState();
 
 <div class="helios-api-member-detail">
 
-<p class="helios-api-source">Source: <code>src/behaviors/HoverBehavior.js:215</code></p>
+<p class="helios-api-source">Source: <code>src/behaviors/HoverBehavior.js:213</code></p>
 <p>Read or set the clear node hover setting.</p>
 <h4>Parameters</h4>
 <table class="helios-api-params">
@@ -243,7 +243,7 @@ helios.clearNodeHover({
 
 <div class="helios-api-member-detail">
 
-<p class="helios-api-source">Source: <code>src/behaviors/HoverBehavior.js:223</code></p>
+<p class="helios-api-source">Source: <code>src/behaviors/HoverBehavior.js:228</code></p>
 <p>Read or set the clear edge hover setting.</p>
 <h4>Parameters</h4>
 <table class="helios-api-params">
@@ -272,7 +272,7 @@ helios.clearEdgeHover({
 
 <div class="helios-api-member-detail">
 
-<p class="helios-api-source">Source: <code>src/behaviors/HoverBehavior.js:89</code></p>
+<p class="helios-api-source">Source: <code>src/behaviors/HoverBehavior.js:77</code></p>
 <p>Manages detach for the current instance.</p>
 </div>
 
@@ -282,7 +282,7 @@ helios.clearEdgeHover({
 
 <div class="helios-api-member-detail">
 
-<p class="helios-api-source">Source: <code>src/behaviors/HoverBehavior.js:102</code></p>
+<p class="helios-api-source">Source: <code>src/behaviors/HoverBehavior.js:89</code></p>
 <p>Read or set the update setting.</p>
 <h4>Parameters</h4>
 <table class="helios-api-params">
@@ -307,7 +307,7 @@ helios.update({
 
 <div class="helios-api-member-detail">
 
-<p class="helios-api-source">Source: <code>src/behaviors/HoverBehavior.js:175</code></p>
+<p class="helios-api-source">Source: <code>src/behaviors/HoverBehavior.js:173</code></p>
 <p>Configures or reads emit change.</p>
 <h4>Parameters</h4>
 <table class="helios-api-params">
@@ -325,7 +325,7 @@ helios.update({
 
 <div class="helios-api-member-detail">
 
-<p class="helios-api-source">Source: <code>src/behaviors/HoverBehavior.js:191</code></p>
+<p class="helios-api-source">Source: <code>src/behaviors/HoverBehavior.js:189</code></p>
 <p>Updates the hover connected edges state on the current instance.</p>
 </div>
 
@@ -335,7 +335,7 @@ helios.update({
 
 <div class="helios-api-member-detail">
 
-<p class="helios-api-source">Source: <code>src/behaviors/HoverBehavior.js:195</code></p>
+<p class="helios-api-source">Source: <code>src/behaviors/HoverBehavior.js:193</code></p>
 <p>Updates the highlight connected edges state on the current instance.</p>
 </div>
 
@@ -345,7 +345,7 @@ helios.update({
 
 <div class="helios-api-member-detail">
 
-<p class="helios-api-source">Source: <code>src/behaviors/HoverBehavior.js:199</code></p>
+<p class="helios-api-source">Source: <code>src/behaviors/HoverBehavior.js:197</code></p>
 <p>Updates the hover style policy state on the current instance.</p>
 </div>
 
@@ -355,7 +355,7 @@ helios.update({
 
 <div class="helios-api-member-detail">
 
-<p class="helios-api-source">Source: <code>src/behaviors/HoverBehavior.js:231</code></p>
+<p class="helios-api-source">Source: <code>src/behaviors/HoverBehavior.js:236</code></p>
 <p>Configures or reads handle node hover.</p>
 <h4>Parameters</h4>
 <table class="helios-api-params">
@@ -372,7 +372,7 @@ helios.update({
 
 <div class="helios-api-member-detail">
 
-<p class="helios-api-source">Source: <code>src/behaviors/HoverBehavior.js:244</code></p>
+<p class="helios-api-source">Source: <code>src/behaviors/HoverBehavior.js:249</code></p>
 <p>Configures or reads handle edge hover.</p>
 <h4>Parameters</h4>
 <table class="helios-api-params">
@@ -389,7 +389,7 @@ helios.update({
 
 <div class="helios-api-member-detail">
 
-<p class="helios-api-source">Source: <code>src/behaviors/HoverBehavior.js:277</code></p>
+<p class="helios-api-source">Source: <code>src/behaviors/HoverBehavior.js:274</code></p>
 <p>Configures or reads handle ui binding change.</p>
 <h4>Parameters</h4>
 <table class="helios-api-params">
@@ -406,6 +406,6 @@ helios.update({
 
 <div class="helios-api-member-detail">
 
-<p class="helios-api-source">Source: <code>src/behaviors/HoverBehavior.js:284</code></p>
+<p class="helios-api-source">Source: <code>src/behaviors/HoverBehavior.js:281</code></p>
 <p>Configures or reads handle highlight change.</p>
 </div>

@@ -8,7 +8,7 @@
 <dt>Kind</dt>
 <dd>symbol</dd>
 <dt>Source</dt>
-<dd>src/Helios.js:2197</dd>
+<dd>src/Helios.js:2206</dd>
 </dl>
 
 ## Description
@@ -41,8 +41,8 @@ filter, or network replacement changes.
 <div markdown="1" class="helios-api-template-section">
 
 ```js
-helios.on(EVENTS.NODE_HOVER, (event) => {
-  console.log(event.detail?.index);
+helios.on(EVENTS.NODE_HOVER_IN, (event) => {
+  console.log('entered node', event.detail?.index);
 });
 ```
 

@@ -8,7 +8,7 @@
 <dt>Kind</dt>
 <dd>function</dd>
 <dt>Source</dt>
-<dd>src/native/include/helios/CXNetwork.h:421</dd>
+<dd>src/native/include/helios/CXNetwork.h:442</dd>
 </dl>
 
 ## Description
@@ -22,7 +22,7 @@ Creates a graph with the requested degree sequence using the configuration model
 <div markdown="1" class="helios-api-template-section">
 
 ```text
-CX_EXTERN CXNetworkRef CXNetworkGenerateConfigurationModel( CXSize nodeCount, const CXSize *degrees, CXBool directed, CXBool allowSelfLoops, CXBool allowMultiEdges, uint32_t seed );
+CX_WASM_EXPORT CXNetworkRef CXNetworkGenerateConfigurationModel( CXSize nodeCount, const CXSize *degrees, CXBool directed, CXBool allowSelfLoops, CXBool allowMultiEdges, uint32_t seed );
 ```
 
 </div>

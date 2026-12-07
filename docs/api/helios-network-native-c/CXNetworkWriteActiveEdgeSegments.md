@@ -8,7 +8,7 @@
 <dt>Kind</dt>
 <dd>function</dd>
 <dt>Source</dt>
-<dd>src/native/include/helios/CXNetwork.h:327</dd>
+<dd>src/native/include/helios/CXNetwork.h:348</dd>
 </dl>
 
 ## Description
@@ -22,7 +22,7 @@ Writes two position vectors per active edge directly into the provided buffer. `
 <div markdown="1" class="helios-api-template-section">
 
 ```text
-CX_EXTERN CXSize CXNetworkWriteActiveEdgeSegments( CXNetworkRef network, const float *positions, CXSize componentsPerNode, float *dstSegments, CXSize dstCapacityEdges );
+CX_WASM_EXPORT CXSize CXNetworkWriteActiveEdgeSegments( CXNetworkRef network, const float *positions, CXSize componentsPerNode, float *dstSegments, CXSize dstCapacityEdges );
 ```
 
 </div>

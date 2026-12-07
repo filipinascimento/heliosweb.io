@@ -8,7 +8,7 @@
 <dt>Kind</dt>
 <dd>function</dd>
 <dt>Source</dt>
-<dd>src/native/include/helios/CXNetwork.h:509</dd>
+<dd>src/native/include/helios/CXNetwork.h:530</dd>
 </dl>
 
 ## Description
@@ -22,7 +22,7 @@ Returns the network attribute name at `index`, or NULL when out of range.
 <div markdown="1" class="helios-api-template-section">
 
 ```text
-CX_EXTERN const CXString CXNetworkNetworkAttributeNameAt(CXNetworkRef network, CXSize index);
+CX_WASM_EXPORT const CXString CXNetworkNetworkAttributeNameAt(CXNetworkRef network, CXSize index);
 ```
 
 </div>

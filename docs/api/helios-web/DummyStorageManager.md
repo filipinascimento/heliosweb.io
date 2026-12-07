@@ -8,7 +8,7 @@
 <dt>Kind</dt>
 <dd>class</dd>
 <dt>Source</dt>
-<dd>src/storage/HeliosStorageManager.js:3446</dd>
+<dd>src/storage/HeliosStorageManager.js:3464</dd>
 </dl>
 
 ## Description

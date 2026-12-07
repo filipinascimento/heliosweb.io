@@ -8,7 +8,7 @@
 <dt>Kind</dt>
 <dd>function</dd>
 <dt>Source</dt>
-<dd>src/native/include/helios/CXNetwork.h:745</dd>
+<dd>src/native/include/helios/CXNetwork.h:766</dd>
 </dl>
 
 ## Description
@@ -22,7 +22,7 @@ Measures node coreness (k-core index) for all node capacity indices. - Uses iter
 <div markdown="1" class="helios-api-template-section">
 
 ```text
-CX_EXTERN CXBool CXNetworkMeasureCoreness( CXNetworkRef network, CXNeighborDirection direction, CXMeasurementExecutionMode executionMode, uint32_t *outNodeCoreness, uint32_t *outMaxCore );
+CX_WASM_EXPORT CXBool CXNetworkMeasureCoreness( CXNetworkRef network, CXNeighborDirection direction, CXMeasurementExecutionMode executionMode, uint32_t *outNodeCoreness, uint32_t *outMaxCore );
 ```
 
 </div>

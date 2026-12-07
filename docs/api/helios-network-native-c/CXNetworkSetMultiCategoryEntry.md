@@ -8,7 +8,7 @@
 <dt>Kind</dt>
 <dd>function</dd>
 <dt>Source</dt>
-<dd>src/native/include/helios/CXNetwork.h:551</dd>
+<dd>src/native/include/helios/CXNetwork.h:572</dd>
 </dl>
 
 ## Description
@@ -22,7 +22,7 @@ Writes one entry of a multi-category attribute using category ids.
 <div markdown="1" class="helios-api-template-section">
 
 ```text
-CX_EXTERN CXBool CXNetworkSetMultiCategoryEntry( CXNetworkRef network, CXAttributeScope scope, const CXString name, CXIndex index, const uint32_t *ids, CXSize count, const float *weights );
+CX_WASM_EXPORT CXBool CXNetworkSetMultiCategoryEntry( CXNetworkRef network, CXAttributeScope scope, const CXString name, CXIndex index, const uint32_t *ids, CXSize count, const float *weights );
 ```
 
 </div>

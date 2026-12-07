@@ -8,7 +8,7 @@
 <dt>Kind</dt>
 <dd>function</dd>
 <dt>Source</dt>
-<dd>src/native/include/helios/CXNetwork.h:1085</dd>
+<dd>src/native/include/helios/CXNetwork.h:1106</dd>
 </dl>
 
 ## Description
@@ -22,7 +22,7 @@ Returns how many indices are currently stored in the selector.
 <div markdown="1" class="helios-api-template-section">
 
 ```text
-CX_EXTERN CXSize CXEdgeSelectorCount(CXEdgeSelectorRef selector);
+CX_WASM_EXPORT CXSize CXEdgeSelectorCount(CXEdgeSelectorRef selector);
 ```
 
 </div>

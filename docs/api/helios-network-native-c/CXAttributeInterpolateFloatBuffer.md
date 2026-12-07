@@ -8,7 +8,7 @@
 <dt>Kind</dt>
 <dd>function</dd>
 <dt>Source</dt>
-<dd>src/native/include/helios/CXNetwork.h:622</dd>
+<dd>src/native/include/helios/CXNetwork.h:643</dd>
 </dl>
 
 ## Description
@@ -22,7 +22,7 @@ Interpolates a float attribute buffer toward target values and bumps the attribu
 <div markdown="1" class="helios-api-template-section">
 
 ```text
-CX_EXTERN CXBool CXAttributeInterpolateFloatBuffer( CXAttributeRef attribute, const float *target, CXSize targetCount, float elapsedMs, float layoutElapsedMs, float smoothing, float minDisplacementRatio );
+CX_WASM_EXPORT CXBool CXAttributeInterpolateFloatBuffer( CXAttributeRef attribute, const float *target, CXSize targetCount, float elapsedMs, float layoutElapsedMs, float smoothing, float minDisplacementRatio );
 ```
 
 </div>

@@ -8,7 +8,7 @@
 <dt>Kind</dt>
 <dd>function</dd>
 <dt>Source</dt>
-<dd>src/native/include/helios/CXNetwork.h:591</dd>
+<dd>src/native/include/helios/CXNetwork.h:612</dd>
 </dl>
 
 ## Description
@@ -22,7 +22,7 @@ Returns the number of offsets stored for a multi-category attribute.
 <div markdown="1" class="helios-api-template-section">
 
 ```text
-CX_EXTERN CXSize CXNetworkGetMultiCategoryOffsetCount(CXNetworkRef network, CXAttributeScope scope, const CXString name);
+CX_WASM_EXPORT CXSize CXNetworkGetMultiCategoryOffsetCount(CXNetworkRef network, CXAttributeScope scope, const CXString name);
 ```
 
 </div>

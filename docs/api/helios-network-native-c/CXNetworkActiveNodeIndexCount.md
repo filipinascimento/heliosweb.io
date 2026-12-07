@@ -8,7 +8,7 @@
 <dt>Kind</dt>
 <dd>function</dd>
 <dt>Source</dt>
-<dd>src/native/include/helios/CXNetwork.h:279</dd>
+<dd>src/native/include/helios/CXNetwork.h:300</dd>
 </dl>
 
 ## Description
@@ -22,7 +22,7 @@ Returns the number of entries in the stable active node index buffer.
 <div markdown="1" class="helios-api-template-section">
 
 ```text
-CX_EXTERN CXSize CXNetworkActiveNodeIndexCount(CXNetworkRef network);
+CX_WASM_EXPORT CXSize CXNetworkActiveNodeIndexCount(CXNetworkRef network);
 ```
 
 </div>

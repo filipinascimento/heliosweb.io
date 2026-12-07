@@ -93,7 +93,7 @@ API reference pages are generated from source:
 - Helios Network JS/WASM: public JS exports and JSDoc in
   `src/js/HeliosNetwork.js`.
 - Python: `helios_network.__all__` and docstrings.
-- Native C: `CX_EXTERN` declarations and Doxygen comments in public headers.
+- Native C: `CX_EXTERN` and `CX_WASM_EXPORT` declarations and Doxygen comments in public headers.
 
 Do not hand-edit generated API Markdown as the source of truth. Fix the source
 annotation or the generator, then rebuild heliosweb.io.
@@ -177,7 +177,7 @@ reports browser console errors.
 
 Docs versions follow package releases. Keep examples written with package-style
 imports and tag this repository with the matching release tag, such as
-`v0.10.9`.
+`v0.11.0`.
 
 Record documentation-impacting changes in the package changelog when a public
 API, supported file format, import path, persistence envelope, or generated

@@ -8,7 +8,7 @@
 <dt>Kind</dt>
 <dd>function</dd>
 <dt>Source</dt>
-<dd>src/native/include/helios/CXNetwork.h:1060</dd>
+<dd>src/native/include/helios/CXNetwork.h:1081</dd>
 </dl>
 
 ## Description
@@ -22,7 +22,7 @@ Intersects a node selector in-place with another selector (active indices only).
 <div markdown="1" class="helios-api-template-section">
 
 ```text
-CX_EXTERN CXBool CXNodeSelectorIntersect(CXNodeSelectorRef selector, CXNodeSelectorRef other, CXNetworkRef network);
+CX_WASM_EXPORT CXBool CXNodeSelectorIntersect(CXNodeSelectorRef selector, CXNodeSelectorRef other, CXNetworkRef network);
 ```
 
 </div>

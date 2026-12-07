@@ -8,7 +8,7 @@
 <dt>Kind</dt>
 <dd>function</dd>
 <dt>Source</dt>
-<dd>src/native/include/helios/CXNetwork.h:505</dd>
+<dd>src/native/include/helios/CXNetwork.h:526</dd>
 </dl>
 
 ## Description
@@ -22,7 +22,7 @@ Returns the node attribute name at `index` in the internal dictionary iteration 
 <div markdown="1" class="helios-api-template-section">
 
 ```text
-CX_EXTERN const CXString CXNetworkNodeAttributeNameAt(CXNetworkRef network, CXSize index);
+CX_WASM_EXPORT const CXString CXNetworkNodeAttributeNameAt(CXNetworkRef network, CXSize index);
 ```
 
 </div>

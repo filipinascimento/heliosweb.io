@@ -22,7 +22,7 @@ Serializes a network as a graph-tool `.gt` binary graph file. `.gt` is an intero
 <div markdown="1" class="helios-api-template-section">
 
 ```text
-CX_EXTERN CXBool CXNetworkWriteGT(struct CXNetwork *network, const char *path);
+CX_WASM_EXPORT CXBool CXNetworkWriteGT(struct CXNetwork *network, const char *path);
 ```
 
 </div>

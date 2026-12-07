@@ -8,7 +8,7 @@
 <dt>Kind</dt>
 <dd>class</dd>
 <dt>Source</dt>
-<dd>src/behaviors/Behavior.js:33</dd>
+<dd>src/behaviors/Behavior.js:34</dd>
 </dl>
 
 ## Description
@@ -61,7 +61,7 @@ and `restore` only where needed.
 
 <div class="helios-api-member-detail">
 
-<p class="helios-api-source">Source: <code>src/behaviors/Behavior.js:34</code></p>
+<p class="helios-api-source">Source: <code>src/behaviors/Behavior.js:35</code></p>
 <p>Id exposed by the class.</p>
 </div>
 
@@ -75,7 +75,7 @@ and `restore` only where needed.
 
 <div class="helios-api-member-detail">
 
-<p class="helios-api-source">Source: <code>src/behaviors/Behavior.js:44</code></p>
+<p class="helios-api-source">Source: <code>src/behaviors/Behavior.js:45</code></p>
 <p>Configures or reads attach.</p>
 <h4>Parameters</h4>
 <table class="helios-api-params">
@@ -92,7 +92,7 @@ and `restore` only where needed.
 
 <div class="helios-api-member-detail">
 
-<p class="helios-api-source">Source: <code>src/behaviors/Behavior.js:69</code></p>
+<p class="helios-api-source">Source: <code>src/behaviors/Behavior.js:70</code></p>
 <p>Handles serialize for the current graph or visualization state.</p>
 </div>
 
@@ -102,7 +102,7 @@ and `restore` only where needed.
 
 <div class="helios-api-member-detail">
 
-<p class="helios-api-source">Source: <code>src/behaviors/Behavior.js:73</code></p>
+<p class="helios-api-source">Source: <code>src/behaviors/Behavior.js:74</code></p>
 <p>Updates the restore state on the current instance.</p>
 <h4>Parameters</h4>
 <table class="helios-api-params">
@@ -125,7 +125,7 @@ and `restore` only where needed.
 
 <div class="helios-api-member-detail">
 
-<p class="helios-api-source">Source: <code>src/behaviors/Behavior.js:91</code></p>
+<p class="helios-api-source">Source: <code>src/behaviors/Behavior.js:92</code></p>
 <p>Configures or reads emit.</p>
 <h4>Parameters</h4>
 <table class="helios-api-params">
@@ -143,7 +143,7 @@ and `restore` only where needed.
 
 <div class="helios-api-member-detail">
 
-<p class="helios-api-source">Source: <code>src/behaviors/Behavior.js:96</code></p>
+<p class="helios-api-source">Source: <code>src/behaviors/Behavior.js:97</code></p>
 <p>Configures or reads on.</p>
 <h4>Parameters</h4>
 <table class="helios-api-params">
@@ -166,7 +166,7 @@ and `restore` only where needed.
 
 <div class="helios-api-member-detail">
 
-<p class="helios-api-source">Source: <code>src/behaviors/Behavior.js:49</code></p>
+<p class="helios-api-source">Source: <code>src/behaviors/Behavior.js:50</code></p>
 <p>Manages detach for the current instance.</p>
 </div>
 
@@ -176,7 +176,7 @@ and `restore` only where needed.
 
 <div class="helios-api-member-detail">
 
-<p class="helios-api-source">Source: <code>src/behaviors/Behavior.js:62</code></p>
+<p class="helios-api-source">Source: <code>src/behaviors/Behavior.js:63</code></p>
 <p>Read or set the update setting.</p>
 <h4>Parameters</h4>
 <table class="helios-api-params">
@@ -201,7 +201,7 @@ helios.update({
 
 <div class="helios-api-member-detail">
 
-<p class="helios-api-source">Source: <code>src/behaviors/Behavior.js:80</code></p>
+<p class="helios-api-source">Source: <code>src/behaviors/Behavior.js:81</code></p>
 <p>Manages cleanup for the current instance.</p>
 <h4>Parameters</h4>
 <table class="helios-api-params">
@@ -220,7 +220,7 @@ helios.update({
 
 <div class="helios-api-member-detail">
 
-<p class="helios-api-source">Source: <code>src/behaviors/Behavior.js:86</code></p>
+<p class="helios-api-source">Source: <code>src/behaviors/Behavior.js:87</code></p>
 <p>Manages cleanup for the current instance.</p>
 <h4>Parameters</h4>
 <table class="helios-api-params">
@@ -241,8 +241,9 @@ class PulseBehavior extends Behavior {
   static id = 'pulse';
   attach(context) {
     super.attach(context);
-    const timer = setInterval(() => context.helios.requestRender(), 500);
-    this.addCleanup(() => clearInterval(timer));
+    const scheduler = context.helios?.scheduler;
+    const timer = scheduler?.scheduleInterval?.(() => context.helios.requestRender(), 500);
+    this.addCleanup(() => scheduler?.clearScheduledInterval?.(timer));
     return this;
   }
 }

@@ -8,7 +8,7 @@
 <dt>Kind</dt>
 <dd>function</dd>
 <dt>Source</dt>
-<dd>src/native/include/helios/CXNetwork.h:541</dd>
+<dd>src/native/include/helios/CXNetwork.h:562</dd>
 </dl>
 
 ## Description
@@ -22,7 +22,7 @@ Defines a multi-category attribute with optional per-entry weights.
 <div markdown="1" class="helios-api-template-section">
 
 ```text
-CX_EXTERN CXBool CXNetworkDefineMultiCategoryAttribute(CXNetworkRef network, CXAttributeScope scope, const CXString name, CXBool hasWeights);
+CX_WASM_EXPORT CXBool CXNetworkDefineMultiCategoryAttribute(CXNetworkRef network, CXAttributeScope scope, const CXString name, CXBool hasWeights);
 ```
 
 </div>

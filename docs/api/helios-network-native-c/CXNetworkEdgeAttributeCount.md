@@ -8,7 +8,7 @@
 <dt>Kind</dt>
 <dd>function</dd>
 <dt>Source</dt>
-<dd>src/native/include/helios/CXNetwork.h:498</dd>
+<dd>src/native/include/helios/CXNetwork.h:519</dd>
 </dl>
 
 ## Description
@@ -22,7 +22,7 @@ Returns the number of edge attributes currently defined on the network.
 <div markdown="1" class="helios-api-template-section">
 
 ```text
-CX_EXTERN CXSize CXNetworkEdgeAttributeCount(CXNetworkRef network);
+CX_WASM_EXPORT CXSize CXNetworkEdgeAttributeCount(CXNetworkRef network);
 ```
 
 </div>

@@ -22,7 +22,7 @@ Reads a graph from an `.xnet` (XNET 1.0.0 or legacy) container. @param path Path
 <div markdown="1" class="helios-api-template-section">
 
 ```text
-CX_EXTERN struct CXNetwork* CXNetworkReadXNet(const char *path);
+CX_WASM_EXPORT struct CXNetwork* CXNetworkReadXNet(const char *path);
 ```
 
 </div>

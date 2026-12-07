@@ -8,7 +8,7 @@
 <dt>Kind</dt>
 <dd>function</dd>
 <dt>Source</dt>
-<dd>src/native/include/helios/CXNetwork.h:409</dd>
+<dd>src/native/include/helios/CXNetwork.h:430</dd>
 </dl>
 
 ## Description
@@ -22,7 +22,7 @@ Creates a Waxman random graph using distance-weighted edge probabilities.
 <div markdown="1" class="helios-api-template-section">
 
 ```text
-CX_EXTERN CXNetworkRef CXNetworkGenerateWaxman(CXSize nodeCount, double alpha, double beta, CXBool directed, uint32_t seed);
+CX_WASM_EXPORT CXNetworkRef CXNetworkGenerateWaxman(CXSize nodeCount, double alpha, double beta, CXBool directed, uint32_t seed);
 ```
 
 </div>

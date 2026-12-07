@@ -22,7 +22,7 @@ Reads a graph-tool `.gt` binary graph file. Supports the v1 graph-tool wire form
 <div markdown="1" class="helios-api-template-section">
 
 ```text
-CX_EXTERN struct CXNetwork* CXNetworkReadGT(const char *path);
+CX_WASM_EXPORT struct CXNetwork* CXNetworkReadGT(const char *path);
 ```
 
 </div>

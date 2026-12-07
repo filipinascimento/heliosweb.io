@@ -8,7 +8,7 @@
 <dt>Kind</dt>
 <dd>function</dd>
 <dt>Source</dt>
-<dd>src/native/include/helios/CXNetwork.h:836</dd>
+<dd>src/native/include/helios/CXNetwork.h:857</dd>
 </dl>
 
 ## Description
@@ -22,7 +22,7 @@ Creates a steppable connected-components session.
 <div markdown="1" class="helios-api-template-section">
 
 ```text
-CX_EXTERN CXConnectedComponentsSessionRef CXConnectedComponentsSessionCreate( CXNetworkRef network, CXConnectedComponentsMode mode );
+CX_WASM_EXPORT CXConnectedComponentsSessionRef CXConnectedComponentsSessionCreate( CXNetworkRef network, CXConnectedComponentsMode mode );
 ```
 
 </div>

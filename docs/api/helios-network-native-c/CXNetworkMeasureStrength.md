@@ -8,7 +8,7 @@
 <dt>Kind</dt>
 <dd>function</dd>
 <dt>Source</dt>
-<dd>src/native/include/helios/CXNetwork.h:662</dd>
+<dd>src/native/include/helios/CXNetwork.h:683</dd>
 </dl>
 
 ## Description
@@ -22,7 +22,7 @@ Measures node strength from an edge weight attribute (or unit weights when `edge
 <div markdown="1" class="helios-api-template-section">
 
 ```text
-CX_EXTERN CXBool CXNetworkMeasureStrength( CXNetworkRef network, const CXString edgeWeightAttribute, CXNeighborDirection direction, CXStrengthMeasure measure, float *outNodeStrength );
+CX_WASM_EXPORT CXBool CXNetworkMeasureStrength( CXNetworkRef network, const CXString edgeWeightAttribute, CXNeighborDirection direction, CXStrengthMeasure measure, float *outNodeStrength );
 ```
 
 </div>

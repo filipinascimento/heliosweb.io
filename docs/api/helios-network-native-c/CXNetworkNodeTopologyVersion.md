@@ -8,7 +8,7 @@
 <dt>Kind</dt>
 <dd>function</dd>
 <dt>Source</dt>
-<dd>src/native/include/helios/CXNetwork.h:1014</dd>
+<dd>src/native/include/helios/CXNetwork.h:1035</dd>
 </dl>
 
 ## Description
@@ -22,7 +22,7 @@ Returns the node topology version (increments on topology edits and repacks).
 <div markdown="1" class="helios-api-template-section">
 
 ```text
-CX_EXTERN uint64_t CXNetworkNodeTopologyVersion(CXNetworkRef network);
+CX_WASM_EXPORT uint64_t CXNetworkNodeTopologyVersion(CXNetworkRef network);
 ```
 
 </div>

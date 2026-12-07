@@ -22,7 +22,7 @@ Serializes an XNET file while allowing or ignoring selected attributes. Attribut
 <div markdown="1" class="helios-api-template-section">
 
 ```text
-CX_EXTERN CXBool CXNetworkWriteXNetFiltered(struct CXNetwork *network, const char *path, const char **nodeAllow, size_t nodeAllowCount, const char **nodeIgnore, size_t nodeIgnoreCount, const char **edgeAllow, size_t edgeAllowCount, const char **edgeIgnore, size_t edgeIgnoreCount, const char **graphAllow, size_t graphAllowCount, const char **graphIgnore, size_t graphIgnoreCount);
+CX_WASM_EXPORT CXBool CXNetworkWriteXNetFiltered(struct CXNetwork *network, const char *path, const char **nodeAllow, size_t nodeAllowCount, const char **nodeIgnore, size_t nodeIgnoreCount, const char **edgeAllow, size_t edgeAllowCount, const char **edgeIgnore, size_t edgeIgnoreCount, const char **graphAllow, size_t graphAllowCount, const char **graphIgnore, size_t graphIgnoreCount);
 ```
 
 </div>

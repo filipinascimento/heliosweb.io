@@ -8,7 +8,7 @@
 <dt>Kind</dt>
 <dd>function</dd>
 <dt>Source</dt>
-<dd>src/native/include/helios/CXNetwork.h:384</dd>
+<dd>src/native/include/helios/CXNetwork.h:405</dd>
 </dl>
 
 ## Description
@@ -22,7 +22,7 @@ Returns CXTrue if the edge index is active.
 <div markdown="1" class="helios-api-template-section">
 
 ```text
-CX_EXTERN CXBool CXNetworkIsEdgeActive(CXNetworkRef network, CXIndex edge);
+CX_WASM_EXPORT CXBool CXNetworkIsEdgeActive(CXNetworkRef network, CXIndex edge);
 ```
 
 </div>

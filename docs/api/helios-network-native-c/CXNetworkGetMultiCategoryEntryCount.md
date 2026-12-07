@@ -8,7 +8,7 @@
 <dt>Kind</dt>
 <dd>function</dd>
 <dt>Source</dt>
-<dd>src/native/include/helios/CXNetwork.h:593</dd>
+<dd>src/native/include/helios/CXNetwork.h:614</dd>
 </dl>
 
 ## Description
@@ -22,7 +22,7 @@ Returns the number of category entries stored for a multi-category attribute.
 <div markdown="1" class="helios-api-template-section">
 
 ```text
-CX_EXTERN CXSize CXNetworkGetMultiCategoryEntryCount(CXNetworkRef network, CXAttributeScope scope, const CXString name);
+CX_WASM_EXPORT CXSize CXNetworkGetMultiCategoryEntryCount(CXNetworkRef network, CXAttributeScope scope, const CXString name);
 ```
 
 </div>

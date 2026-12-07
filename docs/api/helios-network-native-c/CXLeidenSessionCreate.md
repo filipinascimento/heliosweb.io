@@ -8,7 +8,7 @@
 <dt>Kind</dt>
 <dd>function</dd>
 <dt>Source</dt>
-<dd>src/native/include/helios/CXNetwork.h:962</dd>
+<dd>src/native/include/helios/CXNetwork.h:983</dd>
 </dl>
 
 ## Description
@@ -22,7 +22,7 @@ Creates a steppable Leiden session. The network topology and relevant edge weigh
 <div markdown="1" class="helios-api-template-section">
 
 ```text
-CX_EXTERN CXLeidenSessionRef CXLeidenSessionCreate( CXNetworkRef network, const CXString edgeWeightAttribute, double resolution, uint32_t seed, CXSize maxLevels, CXSize maxPasses );
+CX_WASM_EXPORT CXLeidenSessionRef CXLeidenSessionCreate( CXNetworkRef network, const CXString edgeWeightAttribute, double resolution, uint32_t seed, CXSize maxLevels, CXSize maxPasses );
 ```
 
 </div>

@@ -8,7 +8,7 @@
 <dt>Kind</dt>
 <dd>function</dd>
 <dt>Source</dt>
-<dd>src/native/include/helios/CXNetwork.h:865</dd>
+<dd>src/native/include/helios/CXNetwork.h:886</dd>
 </dl>
 
 ## Description
@@ -22,7 +22,7 @@ Finalizes a completed session, copying per-node component ids into `outNodeCompo
 <div markdown="1" class="helios-api-template-section">
 
 ```text
-CX_EXTERN CXBool CXConnectedComponentsSessionFinalize( CXConnectedComponentsSessionRef session, uint32_t *outNodeComponent, CXSize outNodeComponentCount, uint32_t *outComponentCount, uint32_t *outLargestComponentSize );
+CX_WASM_EXPORT CXBool CXConnectedComponentsSessionFinalize( CXConnectedComponentsSessionRef session, uint32_t *outNodeComponent, CXSize outNodeComponentCount, uint32_t *outComponentCount, uint32_t *outLargestComponentSize );
 ```
 
 </div>

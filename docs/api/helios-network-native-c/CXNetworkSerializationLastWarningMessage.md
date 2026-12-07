@@ -8,7 +8,7 @@
 <dt>Kind</dt>
 <dd>function</dd>
 <dt>Source</dt>
-<dd>src/native/include/helios/CXNetwork.h:238</dd>
+<dd>src/native/include/helios/CXNetwork.h:259</dd>
 </dl>
 
 ## Description
@@ -22,7 +22,7 @@ Returns the last non-fatal serialization warning emitted by a save/load helper.
 <div markdown="1" class="helios-api-template-section">
 
 ```text
-CX_EXTERN const char* CXNetworkSerializationLastWarningMessage(void);
+CX_WASM_EXPORT const char* CXNetworkSerializationLastWarningMessage(void);
 ```
 
 </div>

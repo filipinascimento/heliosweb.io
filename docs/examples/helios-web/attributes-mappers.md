@@ -37,7 +37,7 @@ const helios = new Helios(network, {
   container,
   mode: '2d',
   behaviors: {
-    labels: { enabled: true, source: 'label', selectionMode: 'ranked' },
+    labels: { mode: 'auto', source: 'label' },
   },
 });
 

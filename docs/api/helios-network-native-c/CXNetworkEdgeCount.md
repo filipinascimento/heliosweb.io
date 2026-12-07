@@ -8,7 +8,7 @@
 <dt>Kind</dt>
 <dd>function</dd>
 <dt>Source</dt>
-<dd>src/native/include/helios/CXNetwork.h:256</dd>
+<dd>src/native/include/helios/CXNetwork.h:277</dd>
 </dl>
 
 ## Description
@@ -22,7 +22,7 @@ Returns the number of active edges currently stored.
 <div markdown="1" class="helios-api-template-section">
 
 ```text
-CX_EXTERN CXSize CXNetworkEdgeCount(CXNetworkRef network);
+CX_WASM_EXPORT CXSize CXNetworkEdgeCount(CXNetworkRef network);
 ```
 
 </div>

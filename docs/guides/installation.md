@@ -5,7 +5,7 @@ short version is: use ESM, keep the Helios Network and Helios Web packages on
 matching versions, and prefer Vite unless your application already has a
 bundler.
 
-Use the current 0.10 package train for `helios-network` and `helios-web`. The hosted
+Use the 0.11 releases for `helios-network` and `helios-web`. The hosted
 docs also stage browser bundles under
 `https://heliosweb.io/docs/assets/vendor/helios/` for direct ESM examples.
 
@@ -29,11 +29,11 @@ npm run dev
     "preview": "vite preview"
   },
   "dependencies": {
-    "helios-network": "^0.10.3",
-    "helios-web": "^0.10.9"
+    "helios-network": "^0.11.1",
+    "helios-web": "^0.11.0"
   },
   "devDependencies": {
-    "vite": "^5"
+    "vite": "^6.4.6"
   }
 }
 ```

@@ -8,7 +8,7 @@
 <dt>Kind</dt>
 <dd>function</dd>
 <dt>Source</dt>
-<dd>src/native/include/helios/CXNetwork.h:277</dd>
+<dd>src/native/include/helios/CXNetwork.h:298</dd>
 </dl>
 
 ## Description
@@ -22,7 +22,7 @@ Returns a stable buffer of active node indices in native active order.
 <div markdown="1" class="helios-api-template-section">
 
 ```text
-CX_EXTERN const CXIndex* CXNetworkActiveNodeIndices(CXNetworkRef network);
+CX_WASM_EXPORT const CXIndex* CXNetworkActiveNodeIndices(CXNetworkRef network);
 ```
 
 </div>

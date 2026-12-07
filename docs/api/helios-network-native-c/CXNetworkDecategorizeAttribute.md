@@ -8,7 +8,7 @@
 <dt>Kind</dt>
 <dd>function</dd>
 <dt>Source</dt>
-<dd>src/native/include/helios/CXNetwork.h:537</dd>
+<dd>src/native/include/helios/CXNetwork.h:558</dd>
 </dl>
 
 ## Description
@@ -22,7 +22,7 @@ Converts category ids back to string labels for the named attribute.
 <div markdown="1" class="helios-api-template-section">
 
 ```text
-CX_EXTERN CXBool CXNetworkDecategorizeAttribute(CXNetworkRef network, CXAttributeScope scope, const CXString name, const CXString missingLabel);
+CX_WASM_EXPORT CXBool CXNetworkDecategorizeAttribute(CXNetworkRef network, CXAttributeScope scope, const CXString name, const CXString missingLabel);
 ```
 
 </div>

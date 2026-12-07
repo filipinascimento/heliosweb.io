@@ -8,7 +8,7 @@
 <dt>Kind</dt>
 <dd>function</dd>
 <dt>Source</dt>
-<dd>src/native/include/helios/CXNetwork.h:423</dd>
+<dd>src/native/include/helios/CXNetwork.h:444</dd>
 </dl>
 
 ## Description
@@ -22,7 +22,7 @@ Creates a two-dimensional lattice graph.
 <div markdown="1" class="helios-api-template-section">
 
 ```text
-CX_EXTERN CXNetworkRef CXNetworkGenerateLattice2D(CXSize rows, CXSize columns, CXSize neighborLevel, CXBool periodic, CXBool directed);
+CX_WASM_EXPORT CXNetworkRef CXNetworkGenerateLattice2D(CXSize rows, CXSize columns, CXSize neighborLevel, CXBool periodic, CXBool directed);
 ```
 
 </div>

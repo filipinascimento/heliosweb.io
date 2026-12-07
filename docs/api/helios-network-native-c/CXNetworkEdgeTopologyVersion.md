@@ -8,7 +8,7 @@
 <dt>Kind</dt>
 <dd>function</dd>
 <dt>Source</dt>
-<dd>src/native/include/helios/CXNetwork.h:1016</dd>
+<dd>src/native/include/helios/CXNetwork.h:1037</dd>
 </dl>
 
 ## Description
@@ -22,7 +22,7 @@ Returns the edge topology version.
 <div markdown="1" class="helios-api-template-section">
 
 ```text
-CX_EXTERN uint64_t CXNetworkEdgeTopologyVersion(CXNetworkRef network);
+CX_WASM_EXPORT uint64_t CXNetworkEdgeTopologyVersion(CXNetworkRef network);
 ```
 
 </div>

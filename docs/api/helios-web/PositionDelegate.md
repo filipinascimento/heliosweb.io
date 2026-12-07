@@ -51,7 +51,7 @@ bump `version` whenever positions change.
 
 <div class="helios-api-member-detail">
 
-<p class="helios-api-source">Source: <code>src/delegates/PositionDelegate.js:183</code></p>
+<p class="helios-api-source">Source: <code>src/delegates/PositionDelegate.js:187</code></p>
 <p>Configures or reads capture network version snapshot.</p>
 <h4>Parameters</h4>
 <table class="helios-api-params">
@@ -278,7 +278,7 @@ bump `version` whenever positions change.
 
 <a id="method-ensuresynchronized" class="helios-api-member-anchor"></a>
 
-### `ensureSynchronized(context = {})`
+### `ensureSynchronized(context = {}, synchronizationOptions)`
 
 <div class="helios-api-member-detail">
 
@@ -289,6 +289,7 @@ bump `version` whenever positions change.
 <thead><tr><th>Name</th><th>Type</th><th>Attributes</th><th>Default</th><th>Description</th></tr></thead>
 <tbody>
 <tr><td class="helios-api-param-name"><code>context</code></td><td class="helios-api-param-type"></td><td class="helios-api-param-attributes">optional</td><td class="helios-api-param-default"><code>{}</code></td><td class="helios-api-param-description">Value passed to <code>ensureSynchronized</code>.</td></tr>
+<tr><td class="helios-api-param-name"><code>synchronizationOptions</code></td><td class="helios-api-param-type"></td><td class="helios-api-param-attributes"></td><td class="helios-api-param-default"></td><td class="helios-api-param-description">Value passed to <code>ensureSynchronized</code>.</td></tr>
 </tbody>
 </table>
 </div>
@@ -299,6 +300,6 @@ bump `version` whenever positions change.
 
 <div class="helios-api-member-detail">
 
-<p class="helios-api-source">Source: <code>src/delegates/PositionDelegate.js:202</code></p>
+<p class="helios-api-source">Source: <code>src/delegates/PositionDelegate.js:206</code></p>
 <p>Configures or reads synchronize topology.</p>
 </div>

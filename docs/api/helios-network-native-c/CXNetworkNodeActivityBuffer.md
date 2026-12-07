@@ -8,7 +8,7 @@
 <dt>Kind</dt>
 <dd>function</dd>
 <dt>Source</dt>
-<dd>src/native/include/helios/CXNetwork.h:373</dd>
+<dd>src/native/include/helios/CXNetwork.h:394</dd>
 </dl>
 
 ## Description
@@ -22,7 +22,7 @@ Provides a pointer to the node activity bitmap in linear memory.
 <div markdown="1" class="helios-api-template-section">
 
 ```text
-CX_EXTERN const CXBool* CXNetworkNodeActivityBuffer(CXNetworkRef network);
+CX_WASM_EXPORT const CXBool* CXNetworkNodeActivityBuffer(CXNetworkRef network);
 ```
 
 </div>

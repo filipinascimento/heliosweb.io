@@ -8,7 +8,7 @@
 <dt>Kind</dt>
 <dd>function</dd>
 <dt>Source</dt>
-<dd>src/native/include/helios/CXNetwork.h:360</dd>
+<dd>src/native/include/helios/CXNetwork.h:381</dd>
 </dl>
 
 ## Description
@@ -22,7 +22,7 @@ Copies node attributes into an edge attribute buffer using the network's topolog
 <div markdown="1" class="helios-api-template-section">
 
 ```text
-CX_EXTERN CXSize CXNetworkCopyNodeAttributesToEdgeAttributes( CXNetworkRef network, const uint8_t *nodeAttributes, CXSize nodeStrideBytes, uint8_t *edgeAttributes, CXSize edgeStrideBytes, int endpointMode, CXBool duplicateSingleEndpoint );
+CX_WASM_EXPORT CXSize CXNetworkCopyNodeAttributesToEdgeAttributes( CXNetworkRef network, const uint8_t *nodeAttributes, CXSize nodeStrideBytes, uint8_t *edgeAttributes, CXSize edgeStrideBytes, int endpointMode, CXBool duplicateSingleEndpoint );
 ```
 
 </div>

@@ -8,7 +8,7 @@
 <dt>Kind</dt>
 <dd>function</dd>
 <dt>Source</dt>
-<dd>src/native/include/helios/CXNetwork.h:490</dd>
+<dd>src/native/include/helios/CXNetwork.h:511</dd>
 </dl>
 
 ## Description
@@ -22,7 +22,7 @@ Fetches a node attribute descriptor by name.
 <div markdown="1" class="helios-api-template-section">
 
 ```text
-CX_EXTERN CXAttributeRef CXNetworkGetNodeAttribute(CXNetworkRef network, const CXString name);
+CX_WASM_EXPORT CXAttributeRef CXNetworkGetNodeAttribute(CXNetworkRef network, const CXString name);
 ```
 
 </div>

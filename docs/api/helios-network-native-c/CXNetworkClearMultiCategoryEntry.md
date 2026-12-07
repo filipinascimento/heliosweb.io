@@ -8,7 +8,7 @@
 <dt>Kind</dt>
 <dd>function</dd>
 <dt>Source</dt>
-<dd>src/native/include/helios/CXNetwork.h:563</dd>
+<dd>src/native/include/helios/CXNetwork.h:584</dd>
 </dl>
 
 ## Description
@@ -22,7 +22,7 @@ Clears all category ids and weights for one multi-category entry.
 <div markdown="1" class="helios-api-template-section">
 
 ```text
-CX_EXTERN CXBool CXNetworkClearMultiCategoryEntry(CXNetworkRef network, CXAttributeScope scope, const CXString name, CXIndex index);
+CX_WASM_EXPORT CXBool CXNetworkClearMultiCategoryEntry(CXNetworkRef network, CXAttributeScope scope, const CXString name, CXIndex index);
 ```
 
 </div>

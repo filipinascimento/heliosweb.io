@@ -8,7 +8,7 @@
 <dt>Kind</dt>
 <dd>function</dd>
 <dt>Source</dt>
-<dd>src/native/include/helios/CXNetwork.h:369</dd>
+<dd>src/native/include/helios/CXNetwork.h:390</dd>
 </dl>
 
 ## Description
@@ -22,7 +22,7 @@ Removes the supplied nodes, reclaiming their indices for future use.
 <div markdown="1" class="helios-api-template-section">
 
 ```text
-CX_EXTERN CXBool CXNetworkRemoveNodes(CXNetworkRef network, const CXIndex *indices, CXSize count);
+CX_WASM_EXPORT CXBool CXNetworkRemoveNodes(CXNetworkRef network, const CXIndex *indices, CXSize count);
 ```
 
 </div>

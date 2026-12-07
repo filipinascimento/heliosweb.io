@@ -22,7 +22,7 @@ Reads an uncompressed BXNet file from disk.
 <div markdown="1" class="helios-api-template-section">
 
 ```text
-CX_EXTERN struct CXNetwork* CXNetworkReadBXNet(const char *path);
+CX_WASM_EXPORT struct CXNetwork* CXNetworkReadBXNet(const char *path);
 ```
 
 </div>

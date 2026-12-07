@@ -8,7 +8,7 @@
 <dt>Kind</dt>
 <dd>function</dd>
 <dt>Source</dt>
-<dd>src/native/include/helios/CXNetwork.h:1081</dd>
+<dd>src/native/include/helios/CXNetwork.h:1102</dd>
 </dl>
 
 ## Description
@@ -22,7 +22,7 @@ Keeps only active edges whose endpoints are both present in `nodeSelector`.
 <div markdown="1" class="helios-api-template-section">
 
 ```text
-CX_EXTERN CXBool CXEdgeSelectorFilterByNodes(CXEdgeSelectorRef selector, CXNetworkRef network, CXNodeSelectorRef nodeSelector);
+CX_WASM_EXPORT CXBool CXEdgeSelectorFilterByNodes(CXEdgeSelectorRef selector, CXNetworkRef network, CXNodeSelectorRef nodeSelector);
 ```
 
 </div>

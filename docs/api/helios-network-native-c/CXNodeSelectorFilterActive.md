@@ -8,7 +8,7 @@
 <dt>Kind</dt>
 <dd>function</dd>
 <dt>Source</dt>
-<dd>src/native/include/helios/CXNetwork.h:1058</dd>
+<dd>src/native/include/helios/CXNetwork.h:1079</dd>
 </dl>
 
 ## Description
@@ -22,7 +22,7 @@ Removes invalid/inactive indices in-place from a node selector.
 <div markdown="1" class="helios-api-template-section">
 
 ```text
-CX_EXTERN CXBool CXNodeSelectorFilterActive(CXNodeSelectorRef selector, CXNetworkRef network);
+CX_WASM_EXPORT CXBool CXNodeSelectorFilterActive(CXNodeSelectorRef selector, CXNetworkRef network);
 ```
 
 </div>

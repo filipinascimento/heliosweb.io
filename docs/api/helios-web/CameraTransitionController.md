@@ -8,7 +8,7 @@
 <dt>Kind</dt>
 <dd>class</dd>
 <dt>Source</dt>
-<dd>src/rendering/CameraTransitionController.js:346</dd>
+<dd>src/rendering/CameraTransitionController.js:347</dd>
 </dl>
 
 ## Description
@@ -37,9 +37,34 @@ export class CameraTransitionController {
 <tr><td class="helios-api-param-name"><span class="helios-api-param-nested" title="options.camera"><span aria-hidden="true">|</span><code>camera</code></span></td><td class="helios-api-param-type"><code>Object</code></td><td class="helios-api-param-attributes"></td><td class="helios-api-param-default"></td><td class="helios-api-param-description">Renderer camera to animate.</td></tr>
 <tr><td class="helios-api-param-name"><span class="helios-api-param-nested" title="options.requestRender"><span aria-hidden="true">|</span><code>requestRender</code></span></td><td class="helios-api-param-type"><code>Function</code></td><td class="helios-api-param-attributes">optional</td><td class="helios-api-param-default"></td><td class="helios-api-param-description">Callback used to schedule a render.</td></tr>
 <tr><td class="helios-api-param-name"><span class="helios-api-param-nested" title="options.now"><span aria-hidden="true">|</span><code>now</code></span></td><td class="helios-api-param-type"><code>Function</code></td><td class="helios-api-param-attributes">optional</td><td class="helios-api-param-default"></td><td class="helios-api-param-description">Clock function returning milliseconds.</td></tr>
-<tr><td class="helios-api-param-name"><code>requestRender</code></td><td class="helios-api-param-type"></td><td class="helios-api-param-attributes">optional</td><td class="helios-api-param-default"><code>null } = {}</code></td><td class="helios-api-param-description">Value passed to <code>constructor</code>.</td></tr>
+<tr><td class="helios-api-param-name"><span class="helios-api-param-nested" title="options.scheduler"><span aria-hidden="true">|</span><code>scheduler</code></span></td><td class="helios-api-param-type"><code>Object</code></td><td class="helios-api-param-attributes">optional</td><td class="helios-api-param-default"></td><td class="helios-api-param-description">Helios scheduler used to own frame timing.</td></tr>
+<tr><td class="helios-api-param-name"><code>requestRender</code></td><td class="helios-api-param-type"></td><td class="helios-api-param-attributes">optional</td><td class="helios-api-param-default"><code>null</code></td><td class="helios-api-param-description">Value passed to <code>constructor</code>.</td></tr>
+<tr><td class="helios-api-param-name"><code>scheduler</code></td><td class="helios-api-param-type"></td><td class="helios-api-param-attributes">optional</td><td class="helios-api-param-default"><code>null</code></td><td class="helios-api-param-description">Value passed to <code>constructor</code>.</td></tr>
+<tr><td class="helios-api-param-name"><code>now</code></td><td class="helios-api-param-type"></td><td class="helios-api-param-attributes">optional</td><td class="helios-api-param-default"><code>null } = {}</code></td><td class="helios-api-param-description">Value passed to <code>constructor</code>.</td></tr>
 </tbody>
 </table>
+</div>
+
+## Instance Properties { #api-instance-properties .helios-api-section-title }
+
+<a id="property-active" class="helios-api-member-anchor"></a>
+
+### `active`
+
+<div class="helios-api-member-detail">
+
+<p class="helios-api-source">Source: <code>src/rendering/CameraTransitionController.js:357</code></p>
+<p>Active exposed by the class.</p>
+</div>
+
+<a id="property-version" class="helios-api-member-anchor"></a>
+
+### `version`
+
+<div class="helios-api-member-detail">
+
+<p class="helios-api-source">Source: <code>src/rendering/CameraTransitionController.js:361</code></p>
+<p>Version exposed by the class.</p>
 </div>
 
 ## Utilities { #api-utilities .helios-api-section-title }
@@ -52,7 +77,7 @@ export class CameraTransitionController {
 
 <div class="helios-api-member-detail">
 
-<p class="helios-api-source">Source: <code>src/rendering/CameraTransitionController.js:353</code></p>
+<p class="helios-api-source">Source: <code>src/rendering/CameraTransitionController.js:392</code></p>
 <p>Configures or reads stop.</p>
 </div>
 
@@ -62,7 +87,7 @@ export class CameraTransitionController {
 
 <div class="helios-api-member-detail">
 
-<p class="helios-api-source">Source: <code>src/rendering/CameraTransitionController.js:365</code></p>
+<p class="helios-api-source">Source: <code>src/rendering/CameraTransitionController.js:404</code></p>
 <p>Configures or reads transition.</p>
 <h4>Parameters</h4>
 <table class="helios-api-params">

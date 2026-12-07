@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import re
+from html import escape
 import shutil
 import subprocess
 import sys
@@ -127,8 +128,28 @@ def rewrite_main_app_source(source: str) -> str:
     return source.replace("'/assets/umap/", "'/docs/assets/vendor/helios/assets/umap/")
 
 
-def write_root_homepage() -> None:
-    site_dir = DOCS_SITE / "site"
+def on_post_build(config):
+    """Show the newest published Material blog posts on the public homepage."""
+    site_dir = Path(config.config_file_path).parent / "site"
+    if Path(config.site_dir) != site_dir / "docs":
+        return
+    blog = config.plugins["material/blog"].blog
+    posts = sorted(blog.posts, key=lambda post: post.config.date.created, reverse=True)
+    write_root_homepage(site_dir, posts[:3])
+
+
+def write_root_homepage(site_dir: Path, posts) -> None:
+    entries = []
+    for post in posts:
+        date = post.config.date.created.date()
+        url = "/docs/" + escape(post.url, quote=True)
+        cover = post.meta.get("cover")
+        thumbnail = f'<img src="{escape(cover, quote=True)}" alt="" loading="lazy">' if cover else ""
+        entries.append(
+            f'<article><a href="{url}">{thumbnail}<div><time datetime="{date.isoformat()}">'
+            f'{date.strftime("%B")} {date.day}, {date.year}</time><h3>{escape(post.title)}</h3>'
+            f'<p>{escape(post.meta.get("description", ""))}</p></div></a></article>'
+        )
     site_dir.mkdir(parents=True, exist_ok=True)
     (site_dir / "index.html").write_text("""<!doctype html>
 <html lang="en">
@@ -169,6 +190,16 @@ def write_root_homepage() -> None:
     .preview { aspect-ratio: 1; min-height: 430px; border: 1px solid #cbd5df; border-radius: 8px; overflow: hidden; background: #ffffff; position: relative; }
     #network-preview { position: absolute; inset: 0; }
     .preview-label { position: absolute; left: 14px; bottom: 12px; z-index: 2; color: #17212b; font-size: 0.78rem; letter-spacing: 0; background: rgba(255, 255, 255, 0.76); padding: 7px 9px; border-radius: 5px; }
+    .news { padding: 30px 0 42px; }
+    .news-heading { display: flex; align-items: baseline; justify-content: space-between; gap: 1em; }
+    .news-heading h2 { margin: 0 0 16px; }
+    .news article { border-top: 1px solid #8895a3; }
+    .news article a { display: flex; align-items: center; gap: 22px; padding: 16px 0; text-decoration: none; }
+    .news article a:hover h3 { text-decoration: underline; }
+    .news time { font-size: .85rem; }
+    .news h3 { font-size: 1.25rem; margin: 6px 0; }
+    .news p { margin: 0; max-width: 65ch; line-height: 1.5; }
+    .news img { width: clamp(96px, 20vw, 235px); aspect-ratio: 1.9; object-fit: cover; border-radius: 5px; }
     .below { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1px; border-top: 1px solid #d8e0e8; background: #d8e0e8; }
     .below section { background: #ffffff; padding: 28px; min-height: 190px; }
     .below h2 { font-size: 1.05rem; margin: 0 0 10px; letter-spacing: 0; }
@@ -205,6 +236,7 @@ def write_root_homepage() -> None:
         <a class="primary" href="/app/">App</a>
         <a href="/docs/">Docs</a>
         <a href="/docs/examples/">Examples</a>
+        <a href="/docs/blog/">Blog</a>
         <a href="https://github.com/filipinascimento/helios-web">GitHub</a>
       </div>
     </nav>
@@ -232,10 +264,14 @@ def write_root_homepage() -> None:
       </aside>
     </div>
   </header>
+  <section class="news shell" aria-labelledby="news-title">
+    <div class="news-heading"><h2 id="news-title">Latest from the blog</h2><a href="/docs/blog/">All posts</a></div>
+    <!-- BLOG_ENTRIES -->
+  </section>
   <div class="below">
     <section>
       <h2>Open The App</h2>
-      <p>Load the main Helios Web app with the standard panels and the 10k-node Watts-Strogatz default.</p>
+      <p>Explore a 10,000-node Watts-Strogatz graph in Helios Web 0.11. On a Mac trackpad, pinch or scroll over the graph to zoom.</p>
       <a href="/app/">Go to /app/</a>
     </section>
     <section>
@@ -309,7 +345,7 @@ def write_root_homepage() -> None:
   </script>
 </body>
 </html>
-""", encoding="utf-8")
+""".replace("<!-- BLOG_ENTRIES -->", "\n".join(entries)), encoding="utf-8")
     (site_dir / "CNAME").write_text("heliosweb.io\n", encoding="utf-8")
 
 
@@ -345,7 +381,6 @@ def main() -> int:
     stage_example_assets()
     run([sys.executable, "scripts/generate_api_reference.py"])
     run([sys.executable, "-m", "mkdocs", "build", "-f", "mkdocs.yml", "--strict"])
-    write_root_homepage()
     write_app_route()
     return 0
 

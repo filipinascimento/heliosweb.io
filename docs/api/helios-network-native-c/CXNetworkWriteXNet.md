@@ -22,7 +22,7 @@ Serializes a network using the XNET 1.0.0 human-readable container. Performs com
 <div markdown="1" class="helios-api-template-section">
 
 ```text
-CX_EXTERN CXBool CXNetworkWriteXNet(struct CXNetwork *network, const char *path);
+CX_WASM_EXPORT CXBool CXNetworkWriteXNet(struct CXNetwork *network, const char *path);
 ```
 
 </div>

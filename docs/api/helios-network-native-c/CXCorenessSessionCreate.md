@@ -8,7 +8,7 @@
 <dt>Kind</dt>
 <dd>function</dd>
 <dt>Source</dt>
-<dd>src/native/include/helios/CXNetwork.h:764</dd>
+<dd>src/native/include/helios/CXNetwork.h:785</dd>
 </dl>
 
 ## Description
@@ -22,7 +22,7 @@ Creates a steppable coreness session.
 <div markdown="1" class="helios-api-template-section">
 
 ```text
-CX_EXTERN CXCorenessSessionRef CXCorenessSessionCreate( CXNetworkRef network, CXNeighborDirection direction, CXMeasurementExecutionMode executionMode );
+CX_WASM_EXPORT CXCorenessSessionRef CXCorenessSessionCreate( CXNetworkRef network, CXNeighborDirection direction, CXMeasurementExecutionMode executionMode );
 ```
 
 </div>

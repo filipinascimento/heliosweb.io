@@ -22,7 +22,7 @@ Writes an uncompressed binary BXNet file to disk.
 <div markdown="1" class="helios-api-template-section">
 
 ```text
-CX_EXTERN CXBool CXNetworkWriteBXNet(struct CXNetwork *network, const char *path);
+CX_WASM_EXPORT CXBool CXNetworkWriteBXNet(struct CXNetwork *network, const char *path);
 ```
 
 </div>

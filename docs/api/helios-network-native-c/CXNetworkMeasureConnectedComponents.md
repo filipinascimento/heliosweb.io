@@ -8,7 +8,7 @@
 <dt>Kind</dt>
 <dd>function</dd>
 <dt>Source</dt>
-<dd>src/native/include/helios/CXNetwork.h:816</dd>
+<dd>src/native/include/helios/CXNetwork.h:837</dd>
 </dl>
 
 ## Description
@@ -22,7 +22,7 @@ Measures connected components. - Weak mode treats directed edges as undirected (
 <div markdown="1" class="helios-api-template-section">
 
 ```text
-CX_EXTERN CXSize CXNetworkMeasureConnectedComponents( CXNetworkRef network, CXConnectedComponentsMode mode, uint32_t *outNodeComponent, uint32_t *outLargestComponentSize );
+CX_WASM_EXPORT CXSize CXNetworkMeasureConnectedComponents( CXNetworkRef network, CXConnectedComponentsMode mode, uint32_t *outNodeComponent, uint32_t *outLargestComponentSize );
 ```
 
 </div>

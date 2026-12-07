@@ -601,7 +601,7 @@ def parse_c_headers(include_dir: Path) -> tuple[list[Symbol], list[str]]:
                         cleaned.append(item)
                 comment = " ".join(cleaned)
                 continue
-            if not stripped.startswith("CX_EXTERN "):
+            if not stripped.startswith(("CX_EXTERN ", "CX_WASM_EXPORT ")):
                 continue
             signature = stripped
             while not signature.endswith(";") and index < len(lines):
@@ -1989,7 +1989,7 @@ The C API is the native surface behind the WASM and Python bindings. Functions a
 
 ## Coverage Notes
 
-The extractor reads `CX_EXTERN` declarations and the nearest preceding Doxygen-style block comment. Internal bundled headers and uthash/utarray compatibility headers are intentionally excluded. For more precise grouping later, add a section annotation to the Doxygen block and wire it into `scripts/generate_api_reference.py`.
+The extractor reads `CX_EXTERN` and `CX_WASM_EXPORT` declarations and the nearest preceding Doxygen-style block comment. Internal bundled headers and uthash/utarray compatibility headers are intentionally excluded. For more precise grouping later, add a section annotation to the Doxygen block and wire it into `scripts/generate_api_reference.py`.
 
 {chr(10).join(f"- {item}" for item in missing[:80]) if missing else "- No missing C comment summaries detected for extracted declarations."}
 """

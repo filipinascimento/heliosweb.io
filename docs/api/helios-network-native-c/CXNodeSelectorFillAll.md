@@ -8,7 +8,7 @@
 <dt>Kind</dt>
 <dd>function</dd>
 <dt>Source</dt>
-<dd>src/native/include/helios/CXNetwork.h:1054</dd>
+<dd>src/native/include/helios/CXNetwork.h:1075</dd>
 </dl>
 
 ## Description
@@ -22,7 +22,7 @@ Populates the selector with every active node.
 <div markdown="1" class="helios-api-template-section">
 
 ```text
-CX_EXTERN CXBool CXNodeSelectorFillAll(CXNodeSelectorRef selector, CXNetworkRef network);
+CX_WASM_EXPORT CXBool CXNodeSelectorFillAll(CXNodeSelectorRef selector, CXNetworkRef network);
 ```
 
 </div>

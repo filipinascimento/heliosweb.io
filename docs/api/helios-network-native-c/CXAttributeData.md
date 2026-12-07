@@ -8,7 +8,7 @@
 <dt>Kind</dt>
 <dd>function</dd>
 <dt>Source</dt>
-<dd>src/native/include/helios/CXNetwork.h:607</dd>
+<dd>src/native/include/helios/CXNetwork.h:628</dd>
 </dl>
 
 ## Description
@@ -22,7 +22,7 @@ Returns a pointer to the raw backing buffer for an attribute (or NULL when missi
 <div markdown="1" class="helios-api-template-section">
 
 ```text
-CX_EXTERN void* CXAttributeData(CXAttributeRef attribute);
+CX_WASM_EXPORT void* CXAttributeData(CXAttributeRef attribute);
 ```
 
 </div>

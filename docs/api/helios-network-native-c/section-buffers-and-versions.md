@@ -43,6 +43,11 @@ Direct buffer access and version counters used by high-performance integrations.
 <strong>CXNetworkEdgeTopologyVersion</strong>
 <em>Returns the edge topology version.</em>
 </a>
+<a class="helios-api-directory-item" href="../CXNetworkForceTopologyBuffer/">
+<span>function</span>
+<strong>CXNetworkForceTopologyBuffer</strong>
+<em>Returns a borrowed packed buffer, valid until the next preparation or network destruction.</em>
+</a>
 <a class="helios-api-directory-item" href="../CXNetworkIsEdgeActive/">
 <span>function</span>
 <strong>CXNetworkIsEdgeActive</strong>

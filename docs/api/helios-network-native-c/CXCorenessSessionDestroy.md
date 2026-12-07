@@ -8,7 +8,7 @@
 <dt>Kind</dt>
 <dd>function</dd>
 <dt>Source</dt>
-<dd>src/native/include/helios/CXNetwork.h:766</dd>
+<dd>src/native/include/helios/CXNetwork.h:787</dd>
 </dl>
 
 ## Description
@@ -22,7 +22,7 @@ Releases all resources held by a coreness session.
 <div markdown="1" class="helios-api-template-section">
 
 ```text
-CX_EXTERN void CXCorenessSessionDestroy(CXCorenessSessionRef session);
+CX_WASM_EXPORT void CXCorenessSessionDestroy(CXCorenessSessionRef session);
 ```
 
 </div>

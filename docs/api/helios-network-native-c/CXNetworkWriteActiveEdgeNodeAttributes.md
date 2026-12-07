@@ -8,7 +8,7 @@
 <dt>Kind</dt>
 <dd>function</dd>
 <dt>Source</dt>
-<dd>src/native/include/helios/CXNetwork.h:344</dd>
+<dd>src/native/include/helios/CXNetwork.h:365</dd>
 </dl>
 
 ## Description
@@ -22,7 +22,7 @@ Writes `componentsPerNode` values for each endpoint of active edges from the pro
 <div markdown="1" class="helios-api-template-section">
 
 ```text
-CX_EXTERN CXSize CXNetworkWriteActiveEdgeNodeAttributes( CXNetworkRef network, const uint8_t *nodeAttributes, CXSize componentsPerNode, CXSize componentSizeBytes, uint8_t *dst, CXSize dstCapacityEdges );
+CX_WASM_EXPORT CXSize CXNetworkWriteActiveEdgeNodeAttributes( CXNetworkRef network, const uint8_t *nodeAttributes, CXSize componentsPerNode, CXSize componentSizeBytes, uint8_t *dst, CXSize dstCapacityEdges );
 ```
 
 </div>

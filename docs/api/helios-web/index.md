@@ -3,7 +3,7 @@
 
 <img class="helios-api-logo" src="../../assets/helios-logo.svg" alt="Helios Web logo">
 
-<p class="helios-api-version">Version 0.10.9</p>
+<p class="helios-api-version">Version 0.11.0</p>
 
 Helios Web is the browser visualization layer: renderer selection, camera and interaction state, behaviors, mappers, filters, layouts, persistence, and export. The reference below is grouped by the way users usually extend or configure a visualization.
 
@@ -93,7 +93,7 @@ Helios Web is the browser visualization layer: renderer selection, camera and in
 <a class="helios-api-directory-item" href="LabelsBehavior/">
 <span>class</span>
 <strong>LabelsBehavior</strong>
-<em>Built-in behavior for SVG label overlays.</em>
+<em>Public state and runtime owner for the modular label system. Helios retains only a small facade; this behavior constructs and destroys HeliosLabelHost + LabelSystem and owns every subscription.</em>
 </a>
 <a class="helios-api-directory-item" href="LayoutBehavior/">
 <span>class</span>

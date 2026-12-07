@@ -76,6 +76,21 @@ The C API is the native surface behind the WASM and Python bindings. Functions a
 
 <p class="helios-api-group-description">Node, edge, neighbor, compaction, and topology mutation APIs.</p>
 <div class="helios-api-directory">
+<a class="helios-api-directory-item" href="CXNeighborContainerCount/">
+<span>function</span>
+<strong>CXNeighborContainerCount</strong>
+<em>Returns the number of neighbours stored in the container.</em>
+</a>
+<a class="helios-api-directory-item" href="CXNeighborContainerGetEdges/">
+<span>function</span>
+<strong>CXNeighborContainerGetEdges</strong>
+<em>Copies neighbour edge ids into `outEdges`.</em>
+</a>
+<a class="helios-api-directory-item" href="CXNeighborContainerGetNodes/">
+<span>function</span>
+<strong>CXNeighborContainerGetNodes</strong>
+<em>Copies neighbour node ids into `outNodes`.</em>
+</a>
 <a class="helios-api-directory-item" href="CXNetworkAddEdges/">
 <span>function</span>
 <strong>CXNetworkAddEdges</strong>
@@ -126,6 +141,16 @@ The C API is the native surface behind the WASM and Python bindings. Functions a
 <strong>CXNetworkEdgeFreeListCount</strong>
 <em>Returns the current edge free-list size (recycled indices).</em>
 </a>
+<a class="helios-api-directory-item" href="CXNetworkForceTopologyAllocatedBytes/">
+<span>function</span>
+<strong>CXNetworkForceTopologyAllocatedBytes</strong>
+<em>Returns the total bytes allocated for the cached topology and its buffers.</em>
+</a>
+<a class="helios-api-directory-item" href="CXNetworkForceTopologyNeighborCount/">
+<span>function</span>
+<strong>CXNetworkForceTopologyNeighborCount</strong>
+<em>Returns the number of entries in the prepared neighbor array, or zero without a valid topology.</em>
+</a>
 <a class="helios-api-directory-item" href="CXNetworkGetEdgeValidRange/">
 <span>function</span>
 <strong>CXNetworkGetEdgeValidRange</strong>
@@ -165,6 +190,11 @@ The C API is the native surface behind the WASM and Python bindings. Functions a
 <span>function</span>
 <strong>CXNetworkOutNeighbors</strong>
 <em>Returns the outbound neighbor container for the given node.</em>
+</a>
+<a class="helios-api-directory-item" href="CXNetworkPrepareForceTopology/">
+<span>function</span>
+<strong>CXNetworkPrepareForceTopology</strong>
+<em>Packs bidirectional, non-self adjacency in active edge order. Null selectors use the current native active indices.</em>
 </a>
 <a class="helios-api-directory-item" href="CXNetworkRemoveEdges/">
 <span>function</span>
@@ -444,6 +474,11 @@ The C API is the native surface behind the WASM and Python bindings. Functions a
 <span>function</span>
 <strong>CXNetworkEdgeTopologyVersion</strong>
 <em>Returns the edge topology version.</em>
+</a>
+<a class="helios-api-directory-item" href="CXNetworkForceTopologyBuffer/">
+<span>function</span>
+<strong>CXNetworkForceTopologyBuffer</strong>
+<em>Returns a borrowed packed buffer, valid until the next preparation or network destruction.</em>
 </a>
 <a class="helios-api-directory-item" href="CXNetworkIsEdgeActive/">
 <span>function</span>
@@ -871,6 +906,6 @@ The C API is the native surface behind the WASM and Python bindings. Functions a
 
 ## Coverage Notes
 
-The extractor reads `CX_EXTERN` declarations and the nearest preceding Doxygen-style block comment. Internal bundled headers and uthash/utarray compatibility headers are intentionally excluded. For more precise grouping later, add a section annotation to the Doxygen block and wire it into `scripts/generate_api_reference.py`.
+The extractor reads `CX_EXTERN` and `CX_WASM_EXPORT` declarations and the nearest preceding Doxygen-style block comment. Internal bundled headers and uthash/utarray compatibility headers are intentionally excluded. For more precise grouping later, add a section annotation to the Doxygen block and wire it into `scripts/generate_api_reference.py`.
 
 - No missing C comment summaries detected for extracted declarations.
