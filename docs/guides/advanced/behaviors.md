@@ -90,7 +90,7 @@ Register a constructor or factory with `helios.registerBehavior(id, factory)`, t
 
 For a one-off response to a node click, subscribe with `helios.on(EVENTS.NODE_CLICK, handler)`. To give a feature its own attach/detach lifecycle, follow [Write a custom behavior](../developer/custom-behaviors.md). The example there lets you detach a click readout while the ordinary selection behavior keeps working.
 
-[Behavior manager source for 0.12.0](https://github.com/filipinascimento/helios-web/blob/v0.12.0/src/behaviors/BehaviorManager.js) · [Built-in registry](https://github.com/filipinascimento/helios-web/blob/v0.12.0/src/behaviors/index.js)
+[Behavior manager source for 0.12.1](https://github.com/filipinascimento/helios-web/blob/v0.12.1/src/behaviors/BehaviorManager.js) · [Built-in registry](https://github.com/filipinascimento/helios-web/blob/v0.12.1/src/behaviors/index.js)
 
 ## API reference
 

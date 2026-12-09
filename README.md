@@ -14,7 +14,7 @@ npm install
 python3 scripts/build_docs.py
 ```
 
-The release build installs `helios-network@0.12.1` and `helios-web@0.12.0`.
+The release build installs `helios-network@0.12.1` and `helios-web@0.12.1`.
 The current website runtime, examples, and `/app/` route are staged from the
 installed `helios-network` and `helios-web` npm packages. API reference
 generation reads Helios Web and Helios Network source checkouts so generated
@@ -50,10 +50,10 @@ Put lesson buttons, sliders, selectors, and download actions in a row below the 
 
 ## Versioned Docs
 
-The docs version follows Helios Web. The website has its own patch version. To publish a versioned snapshot of the 0.12.0 docs, run:
+The docs version follows Helios Web. The website has its own patch version. To publish a versioned snapshot of the 0.12.1 docs, run:
 
 ```sh
-mike deploy --push --update-aliases 0.12.0 latest
+mike deploy --push --update-aliases 0.12.1 latest
 ```
 
 ## Publishing a blog post

@@ -1,6 +1,6 @@
 {
   "name": "heliosweb.io",
-  "version": "0.12.0",
+  "version": "0.12.1",
   "private": true,
   "description": "Helios documentation and website source.",
   "type": "module",
@@ -10,11 +10,11 @@
     "test": "pytest tests",
     "test:examples": "node scripts/validate_visual_examples.mjs",
     "test:guides": "node scripts/validate_learning_site.mjs",
-    "version:docs": "mike deploy --push --update-aliases 0.12.0 latest"
+    "version:docs": "mike deploy --push --update-aliases 0.12.1 latest"
   },
   "dependencies": {
     "helios-network": "0.12.1",
-    "helios-web": "0.12.0"
+    "helios-web": "0.12.1"
   },
   "devDependencies": {
     "playwright": "^1.61.1",

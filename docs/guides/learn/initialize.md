@@ -127,4 +127,4 @@ await helios.ready;
 helios.destroy();
 ```
 
-For a persistent workspace, choose a stable session ID and decide whether to save the network or just its view settings. [Set up a browser session](../advanced/sessions.md). For the full constructor and lifecycle API, see the [Helios API reference](../../api/helios-web/Helios.md) and the [constructor source on GitHub](https://github.com/filipinascimento/helios-web/blob/v0.12.0/src/Helios.js#L2917).
+For a persistent workspace, choose a stable session ID and decide whether to save the network or just its view settings. [Set up a browser session](../advanced/sessions.md). For the full constructor and lifecycle API, see the [Helios API reference](../../api/helios-web/Helios.md) and the [constructor source on GitHub](https://github.com/filipinascimento/helios-web/blob/v0.12.1/src/Helios.js#L2917).

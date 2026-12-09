@@ -61,11 +61,11 @@ list.addEventListener('change', event => colorPages(event.target.value));
 - **How far above or below a reference?** Try `interpolateRdBu`. For a change in visits, a domain of `[-50, 50]` puts zero at the middle color.
 - **Which group?** Give each category its own swatch. For example, `colormapToScheme('schemeTableau10', 10)` supplies colors for a categorical mapper. See [map categories to colors and shapes](mapping-categories.md).
 
-Compare `interpolateBlues` and `schemeBlues`. The first gives each visit count a position along a blue ramp. The second assigns one blue to each section. In 0.12.0, passing a ColorBrewer scheme such as `schemeBlues` directly to a numeric `.colormap()` can yield invalid RGB values. Use its `interpolateBlues` counterpart for a continuous ramp.
+Compare `interpolateBlues` and `schemeBlues`. The first gives each visit count a position along a blue ramp. The second assigns one blue to each section.
 
 ## Find the names in JavaScript
 
-Helios Web 0.12.0 ships 150 continuous ramps and 40 discrete schemes. You can list the exact names from your installed version.
+Helios Web ships 150 continuous ramps and 40 discrete schemes. You can list the exact names from your installed version.
 
 | Collection | Ramps | Schemes | Example names |
 | --- | ---: | ---: | --- |
@@ -82,7 +82,7 @@ for (const [collection, palettes] of Object.entries(colormaps)) {
 }
 ```
 
-In Helios Web 0.12.0, use the registered name, including its prefix. For example, D3’s Viridis is `interpolateViridis`. The lookup ignores letter case.
+D3 palettes also accept short names. Try `.colormap('viridis')` for `interpolateViridis` or `colormapToScheme('tableau10', 10)` for `schemeTableau10`. Names ignore letter case. When a ramp and a scheme share a name, `blues` selects the ramp and `schemeBlues` selects the scheme.
 
 ## API reference
 

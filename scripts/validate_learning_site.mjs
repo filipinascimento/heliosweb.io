@@ -187,15 +187,23 @@ async function checkBehaviorLifecycle(page) {
   const panel = page.locator('.sidecode').filter({ hasText: 'Check cleanup by detaching and reattaching' });
   const readout = panel.locator('output');
   const toggle = panel.getByRole('button', { name: /^(Attach|Detach) readout$/ });
-  const nodeClick = () => page.evaluate(() => { window.__helios.emit('node:click', { index: 1 }); });
+  const canvas = panel.locator('[data-role="render"] canvas').first();
+  const east = panel.locator('.helios-label-layer text[data-node-id="1"]').first();
+  const nodeClick = async () => {
+    await east.waitFor({ state: 'visible' });
+    const position = await east.evaluate(label => ({
+      x: Number(label.dataset.anchorX), y: Number(label.dataset.anchorY),
+    }));
+    await canvas.click({ position });
+  };
   await nodeClick();
-  assert.equal(await readout.textContent(), 'Clicked East');
+  await readout.getByText('Clicked East', { exact: true }).waitFor();
   await toggle.click();
   await nodeClick();
   assert.equal(await readout.textContent(), 'Readout is inactive');
   await toggle.click();
   await nodeClick();
-  assert.equal(await readout.textContent(), 'Clicked East');
+  await readout.getByText('Clicked East', { exact: true }).waitFor();
 }
 
 async function checkLiveIris(page) {

@@ -34,7 +34,7 @@ def test_mkdocs_material_and_sidecode_are_configured():
     assert "assets/stylesheets/helios.css" in config["extra_css"]
     assert "assets/javascripts/api-search.js" in config["extra_javascript"]
     assert config["extra"]["homepage"] == "https://heliosweb.io/"
-    assert config["extra"]["version"]["default"] == "0.12.0"
+    assert config["extra"]["version"]["default"] == "0.12.1"
     sections = {name: pages for group in config["nav"] for name, pages in group.items()}
     assert list(sections) == ["Guides", "Examples", "Developer", "API Reference", "Blog"]
     guides = sections["Guides"]

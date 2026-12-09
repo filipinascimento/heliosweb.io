@@ -37,7 +37,7 @@ jobs:
       - name: Clone Helios source checkouts for API extraction
         run: |
           git clone --depth 1 --branch v0.12.1 https://github.com/filipinascimento/helios-network.git ../helios-network
-          test -d ../helios-web || git clone --depth 1 --branch v0.12.0 https://github.com/filipinascimento/helios-web.git ../helios-web
+          test -d ../helios-web || git clone --depth 1 --branch v0.12.1 https://github.com/filipinascimento/helios-web.git ../helios-web
 
       - name: Configure Pages
         uses: actions/configure-pages@v5

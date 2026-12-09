@@ -37,7 +37,7 @@ Keep the same **main.js**. In the project folder, initialize npm, install the tw
 ```sh
 npm init -y
 npm pkg set type=module scripts.dev=vite "scripts.build=vite build" "scripts.preview=vite preview"
-npm install --save-exact helios-network@0.12.1 helios-web@0.12.0
+npm install --save-exact helios-network@0.12.1 helios-web@0.12.1
 npm install --save-dev --save-exact vite@6.4.6
 ```
 

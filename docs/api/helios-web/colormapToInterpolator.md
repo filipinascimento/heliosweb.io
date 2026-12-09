@@ -8,7 +8,7 @@
 <dt>Kind</dt>
 <dd>function</dd>
 <dt>Source</dt>
-<dd>src/colors/colormaps.js:449</dd>
+<dd>src/colors/colormaps.js:451</dd>
 </dl>
 
 ## Description

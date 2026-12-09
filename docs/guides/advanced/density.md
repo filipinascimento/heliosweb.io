@@ -8,7 +8,7 @@ The Header tab builds a static 2D view and writes two numeric membership attribu
 
 ## Start with a count map
 
-With `property: 'Uniform'`, each node contributes equally. Edit `bandwidth` and run again. A smaller bandwidth exposes local pockets. A larger one merges nearby concentrations. A node attribute can also supply a nonnegative weight for each point.
+With `property: 'Uniform'`, each node contributes equally. The `weight` setting scales the intensity of the whole map. Edit `bandwidth` and run again. A smaller bandwidth exposes local pockets. A larger one merges nearby concentrations. A node attribute can also supply a nonnegative weight for each point.
 
 ```javascript sidecode title="Show concentrations of points" height=420
 //@HEADER density_points
@@ -61,7 +61,7 @@ helios.edgeOpacityScale(0);
 helios.nodeSizeScale(0.35).nodeOpacityScale(0.28);
 helios.frameNetwork({ animate: false });
 //@BODY density_count
-helios.density({ enabled: true, property: 'Uniform', bandwidth: 10, qualityScale: 0.45 }).densityWeight(25);
+helios.density({ enabled: true, property: 'Uniform', bandwidth: 10, weight: 25, qualityScale: 0.45 });
 ```
 
 ## Compare absolute concentration
