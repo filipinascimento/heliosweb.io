@@ -109,6 +109,7 @@ nav:
   - Guides:
       - First network: guides/index.md
       - Create a JavaScript project: guides/installation.md
+      - Initialize a Helios Web view: guides/learn/initialize.md
       - Network basics:
           - Using Helios: index.md
           - Open your own network: getting-started/open-a-network.md

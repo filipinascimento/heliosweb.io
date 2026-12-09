@@ -143,6 +143,23 @@ async function checkColormapExplorer(page) {
   assert.equal(await radios.count(), 0);
 }
 
+async function checkInitializationExample(panel, bodyName) {
+  const view = panel.locator('[data-role="render"]');
+  if (bodyName === 'init_bare') {
+    assert.equal(await view.locator('button:visible').count(), 0);
+  } else if (bodyName === 'init_zoom') {
+    const buttons = await view.locator('[data-helios-quick-control]').evaluateAll(
+      elements => elements.map(button => button.dataset.heliosQuickControl).sort());
+    assert.deepEqual(buttons, ['helios', 'zoom-in', 'zoom-out']);
+  } else if (bodyName === 'init_panels') {
+    const names = await view.locator('.helios-ui-panel[data-panel-id]').evaluateAll(
+      elements => elements.map(panel => panel.dataset.panelId).sort());
+    assert.deepEqual(names, ['helios-ui-layout', 'helios-ui-mappers']);
+  } else if (bodyName === 'init_webgl') {
+    assert.ok(await view.locator('canvas').first().evaluate(canvas => !!canvas.getContext('webgl2')));
+  }
+}
+
 async function checkBehaviorLifecycle(page) {
   // The second example adds the detach button to its own readout.
   const panel = page.locator('.sidecode').filter({ hasText: 'Check cleanup by detaching and reattaching' });
@@ -203,6 +220,7 @@ async function checkLesson(browser, path) {
         while (!visible && Date.now() - start < 8000) visible = hasDrawing(await canvas.screenshot());
         assert.ok(visible, path + ' has a blank canvas in ' + config.title);
         await checkPlotFooters(panel);
+        if (path === '/docs/guides/learn/initialize/') await checkInitializationExample(panel, config.bodyName);
       } else if (config.console) {
         await panel.locator('.sidecode__console-line').first().waitFor();
       }
