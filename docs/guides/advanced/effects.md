@@ -1,6 +1,6 @@
 # Add depth cues and blend overlapping edges
 
-In a crowded 3D view, nodes closer to the camera can overlap nodes farther away. Lighting shades each shape to suggest its surface. Ambient occlusion darkens areas near occluding geometry in the current view. Try them on the same fixed arrangement, then compare how translucent edges combine on a route map.
+In a crowded 3D view, nodes closer to the camera can overlap nodes farther away. Lighting shades each shape to suggest its surface. Ambient occlusion darkens areas near occluding geometry in the current view. Try lighting on a spherical mesh and occlusion on a close-packed stack, then compare how translucent edges combine on a route map.
 
 ## Setup
 
@@ -61,20 +61,83 @@ button('Toggle lighting', () => helios.shadedEnabled(!helios.shadedEnabled()));
 
 ## Bring out overlaps
 
-Click **Toggle occlusion** while looking at a region where several nodes overlap. Adjust the strength to choose how dark the cue is and the radius to choose the extent of the effect. Rotate to see how the result depends on the view.
+The four layers below fit together like stacked marbles. Look at the pockets between balls in the middle of the stack, then uncheck **Ambient occlusion**. The light and camera stay fixed so you can see where the extra shading was. Drag to inspect the pockets from another angle.
 
 ```javascript sidecode title="Compare ambient occlusion" height=420
-//@REF HEADER effects_graph
-//@REF BODY effects_lighting
+//@HEADER packed_occlusion_graph
+import HeliosNetwork from 'helios-network';
+import { Helios } from 'helios-web';
+
+const network = await HeliosNetwork.create();
+const diameter = 10;
+const positions = [];
+for (let layer = 0; layer < 4; layer++) {
+  const columns = 7 - layer;
+  const rows = 6 - layer;
+  for (let row = 0; row < rows; row++) {
+    for (let column = 0; column < columns; column++) {
+      // Each ball in an upper layer sits in the hollow between four below it.
+      positions.push([
+        (column - (columns - 1) / 2) * diameter,
+        (layer - 1.5) * diameter / Math.sqrt(2),
+        (row - (rows - 1) / 2) * diameter,
+      ]);
+    }
+  }
+}
+// Edges record contacts between balls; the preview only draws their surfaces.
+const ids = network.addNodes(positions.length);
+const contacts = [];
+for (let a = 0; a < positions.length; a++) {
+  const [x, y, z] = positions[a];
+  for (let b = 0; b < a; b++) {
+    const [u, v, w] = positions[b];
+    if (Math.hypot(x - u, y - v, z - w) < diameter * 1.001) contacts.push([ids[a], ids[b]]);
+  }
+}
+network.addEdges(contacts);
+network.nodeAttribute('_helios_visuals_position', positions, { type: 'float', dimension: 3 });
+
+const stage = document.createElement('div');
+stage.className = 'helios-layout-example';
+const viewport = document.createElement('div');
+const controls = document.createElement('label');
+const checkbox = document.createElement('input');
+checkbox.type = 'checkbox';
+checkbox.checked = true;
+controls.append(checkbox, ' Ambient occlusion');
+stage.append(viewport, controls);
+container.append(stage);
+
+const helios = new Helios(network, {
+  container: viewport, mode: '3d', layout: { type: 'static' }, ui: false, quickControls: false,
+});
+registerCleanup(() => helios.destroy());
+await helios.ready;
+helios.edgeOpacityScale(0);
+helios.background('#25313c');
+helios.nodeMapper.channel('color').constant('#b4c5cf').done();
+helios.nodeMapper.channel('size').constant(diameter).done();
+helios.legends(false);
+helios.shadedEnabled(true).shadedNodes(true).shadedLightDirection([0.5, 0.7, 1])
+  .shadedAmbientStrength(0.55).shadedDiffuseStrength(0.65).shadedSpecularStrength(0.12);
+helios.cameraControls({ autoFit: false, orbit: false });
+// Start above one corner so the rows on the top and sides are both visible.
+helios.setCameraPose({ rotation: [-0.22, -0.25, 0.06, 0.94] });
+helios.frameNetwork({ animate: false, resetOrientation: false, paddingRatio: 0.15 });
+
 //@BODY effects_occlusion
 helios.ambientOcclusionEnabled(true)
   .ambientOcclusionNodes(true)
-  .ambientOcclusionStrength(1.3)
-  .ambientOcclusionRadius(1);
-button('Toggle occlusion', () => {
-  helios.ambientOcclusionEnabled(!helios.ambientOcclusionEnabled());
+  .ambientOcclusionRadius(18)
+  .ambientOcclusionStrength(1.3);
+
+checkbox.addEventListener('change', () => {
+  helios.ambientOcclusionEnabled(checkbox.checked);
 });
 ```
+
+Change the radius to see how far the shading spreads around a contact. Change the strength to adjust how dark it gets.
 
 ## Compare how translucent edges overlap
 
