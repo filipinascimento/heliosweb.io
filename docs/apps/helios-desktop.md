@@ -84,3 +84,7 @@ helios state get <sessionId>
 helios state set <sessionId> scene.dimension '"3d"'
 helios call <sessionId> camera.frame --json '{"animate":true}'
 ```
+
+## API reference
+
+[Loading a network document](../api/helios-web/Helios.md#method-loadnetwork) · [Portable network export](../api/helios-web/Helios.md#method-saveportablenetwork)

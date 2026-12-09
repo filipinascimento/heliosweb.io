@@ -179,3 +179,7 @@ Record documentation-impacting changes in the package changelog when a public
 API, supported file format, import path, persistence envelope, or generated
 declaration surface changes. If the change only expands prose or examples, a
 changelog entry is usually unnecessary unless it corrects a published mistake.
+
+## API reference
+
+[Helios Web API](../api/helios-web/index.md) · [JavaScript graph API](../api/helios-network-js-wasm/index.md) · [Python graph API](../api/helios-network-python/index.md) · [Native C API](../api/helios-network-native-c/index.md)

@@ -86,3 +86,7 @@ downloadButton('Download ZXNet', 'trails.zxnet', () =>
 | Browser session | Resume work with saved positions and the associated session settings. |
 
 A figure captures the view for sharing. To reopen and continue working with the data, [save a network or session](../advanced/sessions.md).
+
+## API reference
+
+[Figure export](../../api/helios-web/Helios.md#api-figure-export) · [SVG modes](../../api/helios-web/FigureSvgMode.md) · [Saving a portable network](../../api/helios-web/Helios.md#method-saveportablenetwork)

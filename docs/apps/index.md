@@ -33,3 +33,7 @@ Use the returned session ID to [frame the network, export a figure, or stop the 
 A graph attribute such as `species` travels in the ZXNet file. A color palette or camera pose belongs to the visualization. When someone else should see the same view, [save a graph with its view settings](../guides/advanced/sessions.md). The CLI can keep local sessions on disk. In a notebook, the Python network remains available for analysis after you close the visualization.
 
 An agent can also [operate an existing CLI session](helios-cli.md#agentic-skill) or use the [Builder Skill](helios-web-builder-skill.md) to create an application someone else can run.
+
+## API reference
+
+[Web visualization](../api/helios-web/Helios.md) · [Python graph data](../api/helios-network-python/Network.md)

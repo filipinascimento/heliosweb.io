@@ -70,3 +70,7 @@ console.log(`Stops at or above 140 m: ${network.selectNodes('elevation >= 140').
 ```
 
 Next, [select and save a graph](selectors-serialization.md) or [map its attributes to visual styles](../helios-web/attributes-mappers.md).
+
+## API reference
+
+[Node attributes](../../api/helios-network-js-wasm/nodeAttribute.md) · [Edge attributes](../../api/helios-network-js-wasm/edgeAttribute.md) · [Attribute types](../../api/helios-network-js-wasm/AttributeType.md)

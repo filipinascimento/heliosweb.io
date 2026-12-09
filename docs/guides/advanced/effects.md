@@ -224,3 +224,7 @@ select.addEventListener('change', () => {
 Try the same modes in **Scene → Blend Mode**. The Smooth and additive variants that resolve an accumulation buffer require renderer support for that buffer. A renderer that lacks it uses Alpha for those choices. Fast edge rendering also draws with Alpha, so use full-quality edges when comparing modes. Blending applies to drawn pixels. The routes and their saved opacity attributes stay the same.
 
 Choose image output or **Image with vector overlays** for SVG export to preserve the GPU-rendered lighting, occlusion, and compositing. [Compare figure export modes](../../examples/helios-web/persistence-export.md#export-editable-svg).
+
+## API reference
+
+[Appearance settings](../../api/helios-web/Helios.md#api-appearance) · [Ambient occlusion modes](../../api/helios-web/AmbientOcclusionMode.md) · [Edge blending modes](../../api/helios-web/EdgeTransparencyMode.md)

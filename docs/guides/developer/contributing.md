@@ -18,3 +18,7 @@ Use [the build and test commands](../development.md) for local setup and package
 Include how to reproduce a bug or observe the new behavior, and point to the test or example that checks it. For a new public option, update the owning source annotation and add an example with the expected result. Follow [the API documentation pipeline](../api-docs-pipeline.md) to regenerate reference pages.
 
 When reviewing a runnable lesson, use its Header and Body tabs and run it from a fresh page. Perform the same interactions the lesson describes, then repeat after one edit. Check the Console and verify that a rerun replaces the previous view. Use the [visual example validator](../development.md#visual-example-qa) for the maintained browser checks.
+
+## API reference
+
+[Helios Web API](../../api/helios-web/index.md) · [Helios Network JS/WASM API](../../api/helios-network-js-wasm/index.md) · [Native C API](../../api/helios-network-native-c/index.md)

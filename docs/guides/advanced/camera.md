@@ -74,3 +74,7 @@ button('Stop following', () => helios.cameraFollowNodes([], { frame: false }));
 ```
 
 For a graph that changes size as it settles, `helios.cameraControls({ enabled: true, autoFit: true, autoFitIntervalMs: 1500 })` enables periodic fitting. Choose a slower interval if frequent reframing makes it hard to inspect the layout. Use [layout controls](layout.md) to pause movement at a useful position.
+
+## API reference
+
+[Camera and view](../../api/helios-web/Helios.md#api-camera-and-view) · [Framing a network](../../api/helios-web/Helios.md#method-framenetwork)

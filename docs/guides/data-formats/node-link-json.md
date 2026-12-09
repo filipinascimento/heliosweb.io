@@ -126,3 +126,7 @@ Run the script and open its output:
 node convert-node-link-to-zxnet.mjs
 helios session start --network ./graph.zxnet
 ```
+
+## API reference
+
+[Python read_node_link_json](../../api/helios-network-python/read_node_link_json.md) · [Native C writer](../../api/helios-network-native-c/CXNetworkWriteNodeLinkJSON.md)

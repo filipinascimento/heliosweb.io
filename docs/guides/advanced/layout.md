@@ -108,4 +108,4 @@ helios.nodeMapper.channel('color').from('ring')
   .categorical([0, 1], ['#5b50a5', '#bd5420']).done();
 ```
 
-The D3 worker supports 2D and 3D. Change the view mode above to `'3d'` and drag to rotate the network. Choose a [static layout](../learn/layout.md) for supplied coordinates, a GPU force layout for interactive force tuning, or the [D3 worker layout](../../api/helios-web/D3Force3DLayout.md) when you need its force model.
+The D3 worker supports 2D and 3D. Change the view mode above to `'3d'` and drag to rotate the network. Choose a [static layout](../learn/layout.md) for supplied coordinates, the [GPU force layout](../../api/helios-web/GpuForceLayout.md) for interactive force tuning, or the [D3 worker layout](../../api/helios-web/D3Force3DLayout.md) when you need its force model.

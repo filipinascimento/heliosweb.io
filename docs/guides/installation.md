@@ -147,3 +147,7 @@ those local package links before `npm run build`.
 A project's lockfile records the exact version its author used. Run `npm ci` to reinstall it. To reproduce a dashboard built against 0.10.9, use `npm install --save-exact helios-web@0.10.9` in that project. The [release archive](https://github.com/filipinascimento/helios-web/releases) lists the other tagged versions.
 
 Continue with [initializing a view with your choice of panels, buttons, and renderer](learn/initialize.md), [defining your own network](learn/network-data.md), [mapping categories](learn/mapping-categories.md), or [handling a click](learn/interactions.md).
+
+## API reference
+
+[Helios constructor](../api/helios-web/Helios.md) · [HeliosNetwork](../api/helios-network-js-wasm/HeliosNetwork.md)

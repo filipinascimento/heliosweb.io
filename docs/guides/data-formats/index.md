@@ -22,3 +22,7 @@ The app can open and save native Helios formats, GML, and plain GT, and it can o
 A graph file stores things such as your nodes, edges, labels, weights, and coordinates attached as graph attributes. A Helios view includes the camera, visual mappings, filters, and other settings you set while exploring. Helios Web can pack its portable view state into ZXNet, BXNet, or XNet. GML, GT, and Node-link JSON are for graph exchange.
 
 To save from an app you are building, see [Save a view and resume a session](../advanced/sessions.md). To write files in scripts, use each format's round-trip example, with JavaScript, Python, C, and CLI usage below it.
+
+## API reference
+
+[Supported network formats](../../api/helios-web/NetworkFormat.md) · [Loading a network](../../api/helios-web/Helios.md#method-loadnetwork) · [Graph serialization in C](../../api/helios-network-native-c/section-serialization.md)

@@ -90,3 +90,7 @@ helios call SESSION_ID network.save --json '{"format":"gml","outputPath":"./roun
 
 GML is graph-only. Use a Helios-native format such as ZXNet when the saved file
 must keep visualization state.
+
+## API reference
+
+[Python read_gml](../../api/helios-network-python/read_gml.md) · [Loading a network](../../api/helios-web/Helios.md#method-loadnetwork) · [Native C reader](../../api/helios-network-native-c/CXNetworkReadGML.md)

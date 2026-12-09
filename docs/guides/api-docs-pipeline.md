@@ -50,3 +50,7 @@ mkdocstrings for Python, and Doxygen XML ingestion for native C.
 The important release invariant is already in place: generated API pages are
 part of the docs build path and should be regenerated from the exact package or
 source checkout being documented.
+
+## API reference
+
+[Helios Web API](../api/helios-web/index.md) · [JavaScript graph API](../api/helios-network-js-wasm/index.md) · [Python graph API](../api/helios-network-python/index.md) · [Native C API](../api/helios-network-native-c/index.md)

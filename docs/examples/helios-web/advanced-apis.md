@@ -130,3 +130,7 @@ For persistence-aware controls, register the state path first and pass a
 matching accessor through `HeliosUI.bindHeliosAccessor(...)` or
 `HeliosUI.bindBehaviorAccessor(...)`. That lets the same control show dirty
 indicators and participate in session restore.
+
+## API reference
+
+[Behavior](../../api/helios-web/Behavior.md) · [HeliosUI](../../api/helios-web/HeliosUI.md) · [UIAttribute](../../api/helios-web/UIAttribute.md)

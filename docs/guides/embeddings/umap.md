@@ -110,3 +110,7 @@ Use [the Python recipe](../umap-python.md) with a numeric matrix containing one 
 For the examples above, the inputs were the corrected Iris measurements as distributed by scikit-learn. Both exports used two dimensions, 15 neighbors, minimum distance 0.1, and seed 42. [Download the fitted coordinates](../../assets/umap/iris-embedding.zxnet) or [download the neighborhood graph](../../assets/umap/iris-neighbors.zxnet). The graph-only export used Helios Network 0.12.1 with `compatibility_layout=True`. Change the distance metric or neighborhood size in Python to change which rows count as neighbors.
 
 For an example with text data, see the [Helios embedding example on GitHub](https://github.com/filipinascimento/helios-embedding-example). Its Python script turns sentence embeddings into a weighted neighborhood graph that Helios Web lays out in the browser.
+
+## API reference
+
+[Building UMAP networks in Python](../../api/helios-network-python/HeliosUMAP.md) · [Fixed coordinates](../../api/helios-web/StaticLayout.md) · [Live force layout](../../api/helios-web/GpuForceLayout.md)

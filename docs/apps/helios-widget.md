@@ -85,3 +85,7 @@ embedded, so opening the export later does not require a running Python kernel.
 For live notebook reloads, save Jupyter widget state with the notebook before
 closing. Without saved widget state, old outputs can show missing model errors
 and should be re-executed.
+
+## API reference
+
+[Python Network](../api/helios-network-python/Network.md) · [Web visualization behaviors](../api/helios-web/section-behaviors.md)

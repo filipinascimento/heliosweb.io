@@ -60,7 +60,7 @@ One weighted field answers where a single quantity concentrates. When you have t
 
 For example, compare weekday and weekend counts from the same set of stations. Use equivalent measurement windows if the size of the difference should represent a change in total activity. The [density comparison guide](../advanced/density.md) shows the same data as counts, differences and log ratios.
 
-Here the two attributes describe station membership. The log ratio compares each side with the groups’ overall mix. Swap the properties to flip the sign of the ratio. Areas with little support fade.
+Here the two attributes describe station membership. The log ratio compares each side with the groups’ overall mix. Swap the properties to flip the sign of the ratio. The color scale runs from −2 to +2, with zero where the two local densities are equal. Areas with little support fade.
 
 ```javascript sidecode title="Compare the eastern and western station fields" height=390
 //@REF HEADER learn_density_count_setup
@@ -69,7 +69,14 @@ helios.density({
   enabled: true, bandwidth: 28, weightScale: 5,
   property: 'west', compareProperty: 'east',
   comparisonMode: 'logRatio',
+  logRatioRange: 2,
+  epsilon: 0.0001,
+  logRatioSupportCorrection: true,
 });
 ```
 
 Density follows the current view. In the app, open **Mappers → Density** for the weight attribute and color scale. To preserve the rendered density in a figure, use [PNG or hybrid SVG](export.md).
+
+## API reference
+
+[Density options](../../api/helios-web/Helios.md#method-density) · [Comparison modes](../../api/helios-web/DensityComparisonMode.md)

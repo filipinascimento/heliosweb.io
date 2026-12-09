@@ -50,3 +50,7 @@ Gate —— Lake —— Ridge
 `addNodes` returns the indices you pass to `addEdges`. Keep a reference to each index whenever you need to attach another relationship to the same place. Two nodes can sit close together in a layout even when there is no trail between them.
 
 Continue with [creating a JavaScript project](installation.md), [choosing how to initialize the view](learn/initialize.md), or [adding attributes and importing a network](learn/network-data.md).
+
+## API reference
+
+[HeliosNetwork](../api/helios-network-js-wasm/HeliosNetwork.md) · [Helios](../api/helios-web/Helios.md)

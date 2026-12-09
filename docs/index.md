@@ -16,4 +16,4 @@ To explore an existing file without writing code, [launch the Helios app](https:
 
 ## Explore a worked example
 
-[Open the example gallery](examples/index.md) to see how these techniques work together on real networks. When you need an exact option name, method signature, or default value, use the [API reference](api/index.md).
+[Open the example gallery](examples/index.md) to see how these techniques work together on real networks. When you need an exact option name, method signature, or default value, see the [Helios Web API](api/helios-web/index.md) for visualization and the [Helios Network API](api/helios-network-js-wasm/index.md) for graph data.

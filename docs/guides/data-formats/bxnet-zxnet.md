@@ -146,3 +146,7 @@ The footer starts with `ZXFOOTER`, contains a chunk directory, mirrors graph and
 attribute counts, and stores a CRC32 over the header plus chunk stream. A
 compatible reader should validate magic strings, version, chunk order, lengths,
 and CRC before trusting offsets.
+
+## API reference
+
+[Python read_bxnet](../../api/helios-network-python/read_bxnet.md) · [Python read_zxnet](../../api/helios-network-python/read_zxnet.md) · [Portable network export](../../api/helios-web/Helios.md#method-saveportablenetwork)

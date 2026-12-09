@@ -75,3 +75,7 @@ helios.edgeDecoration('arrow').edgeRouting('curved').edgeSelfLoops(true);
 ```
 
 Next, [respond to actions in the view](interactions.md).
+
+## API reference
+
+[Mapper](../../api/helios-web/Mapper.md) · [Edge decorations](../../api/helios-web/EdgeDecoration.md) · [Edge routing](../../api/helios-web/EdgeRouting.md)

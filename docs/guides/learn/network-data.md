@@ -85,3 +85,7 @@ Use **ZXNet** when you want a compact snapshot of the graph and its typed attrib
 Call `await helios.loadNetwork(file, { format: 'zxnet' })` to replace the network in an existing view with a ZXNet file. For node-link JSON, use `HeliosNetwork.fromNodeLinkJSON` as above and pass its result to Helios Web. See [Data formats](../data-formats/index.md) for the complete format and API matrix.
 
 Next, [decide where to place the nodes](layout.md).
+
+## API reference
+
+[Node attributes](../../api/helios-network-js-wasm/nodeAttribute.md) · [Edge attributes](../../api/helios-network-js-wasm/edgeAttribute.md) · [Loading a network](../../api/helios-web/Helios.md#method-loadnetwork)

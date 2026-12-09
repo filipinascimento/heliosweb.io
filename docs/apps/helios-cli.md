@@ -132,3 +132,7 @@ Common RPC groups include:
 Helios Desktop uses CLI sessions as its document backend. A desktop window is
 therefore visible to CLI tooling through session list/info/state/call commands
 while the app is running.
+
+## API reference
+
+[CLI JSON-RPC methods](https://github.com/filipinascimento/helios-cli/blob/main/skills/helios-cli/references/rpc-methods.md) · [Visualization state](../api/helios-web/HeliosStateManager.md) · [Figure export](../api/helios-web/ExporterBehavior.md)

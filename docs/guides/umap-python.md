@@ -48,3 +48,7 @@ Put `neighbors.zxnet` in your web app’s public directory. In the [live layout 
 Keep an identifier for each row so you can look up a point after export. Build the matrix from measurement columns, and write labels and categories as separate node attributes in that same row order. Drop or impute missing values before fitting. Scale columns when different units would otherwise dominate the distance calculation.
 
 To change which samples count as neighbors, rebuild the graph with a different `n_neighbors` or metric in Python. Zooming and recoloring in the browser keep those neighborhoods intact.
+
+## API reference
+
+[HeliosUMAP](../api/helios-network-python/HeliosUMAP.md) · [Python Network](../api/helios-network-python/Network.md)

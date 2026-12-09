@@ -81,3 +81,7 @@ npm run build
 
 The generated app should be self-contained: it should not depend on parent
 directories from the original Helios workspace.
+
+## API reference
+
+[Helios constructor](../api/helios-web/Helios.md) · [Mappers](../api/helios-web/Mapper.md) · [Built-in behaviors](../api/helios-web/section-behaviors.md)

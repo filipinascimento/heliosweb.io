@@ -151,3 +151,7 @@ helios.frameNetwork({ animate: false });
 Provide one `[x, y, z]` triple per node. In 2D, use zero for `z`. This also works for a [saved embedding](../embeddings/umap.md). When comparing two versions of a graph, reuse the same coordinates and camera to make changes in the connections easier to spot.
 
 Next, [map a page attribute to node size or color](mapping-basics.md). To explore why a moving layout settles, continue with [forces, cooling, and reheating](../advanced/layout.md).
+
+## API reference
+
+[Layout controls](../../api/helios-web/LayoutBehavior.md) · [GPU force layout](../../api/helios-web/GpuForceLayout.md) · [Static layout](../../api/helios-web/StaticLayout.md)

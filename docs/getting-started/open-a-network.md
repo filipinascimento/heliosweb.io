@@ -8,3 +8,7 @@ Use your own graph file or [download the Iris embedding](../assets/umap/iris-emb
 4. Open **Mappers** to choose the attribute that supplies node color or size. To take the graph and its view settings with you, return to **Data**, choose **ZXNET**, and click **Save**.
 
 See [Choose a graph file format](../guides/data-formats/index.md) if you need to exchange files with another tool. To build the view into your own site, continue to [Build your first network](../guides/index.md).
+
+## API reference
+
+[Loading a network file](../api/helios-web/Helios.md#method-loadnetwork) · [Supported network formats](../api/helios-web/NetworkFormat.md)

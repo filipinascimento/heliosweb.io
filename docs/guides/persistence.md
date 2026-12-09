@@ -212,3 +212,6 @@ All hosts should write user-requested setting changes through `helios.states`
 and expose storage status through `helios.storage.status()` or host-specific
 wrappers around it.
 
+## API reference
+
+[Storage manager](../api/helios-web/HeliosStorageManager.md) · [State manager](../api/helios-web/HeliosStateManager.md) · [Remote storage](../api/helios-web/RemoteStorageManager.md)

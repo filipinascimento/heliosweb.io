@@ -87,3 +87,7 @@ helios session start --network ./graph.gt
 helios call SESSION_ID network.save --json '{"format":"zxnet","outputPath":"./graph.zxnet"}'
 helios call SESSION_ID network.save --json '{"format":"gt","outputPath":"./roundtrip.gt"}'
 ```
+
+## API reference
+
+[Python read_gt](../../api/helios-network-python/read_gt.md) · [Loading a network](../../api/helios-web/Helios.md#method-loadnetwork) · [Native C reader](../../api/helios-network-native-c/CXNetworkReadGT.md)

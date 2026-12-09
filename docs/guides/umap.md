@@ -25,3 +25,7 @@ Use a **fixed embedding** to show coordinates from an existing fit, for example 
 The Helios export sets the network-level `umap` flag and supplies an edge weight for each neighbor connection, normally in `umap_weight`. The GPU force layout uses these to choose the UMAP force model. If a file opens as an ordinary force layout, check that the export contains both the flag and the named edge attribute. To preserve coordinates from an existing fit, explicitly choose the static layout.
 
 For the effect of neighborhood size and minimum distance, see the [UMAP parameter guide](https://umap-learn.readthedocs.io/en/latest/parameters.html).
+
+## API reference
+
+[HeliosUMAP](../api/helios-network-python/HeliosUMAP.md) · [Live force layout](../api/helios-web/GpuForceLayout.md)

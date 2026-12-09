@@ -82,9 +82,9 @@ helios.density({
 
 ## Compare relative concentration with a log ratio
 
-Log ratio first normalizes each group's weights by its total. Then at each pixel it computes the natural log of the primary density divided by the comparison density, adding a small `epsilon` to both. With A as the primary density, the A-rich left cloud now falls on the positive side of the scale. Equal local densities yield zero, a 2-to-1 ratio yields about +0.69, and reversing the groups flips the signs.
+Log ratio first normalizes each group's weights by its total. Then at each pixel it computes the natural log of the primary density divided by the comparison density, adding `epsilon` (0.0001 here) to each density so the ratio stays finite when either group is absent. With A as the primary density, the A-rich left cloud now falls on the positive side of the scale. Equal local densities yield zero, a 2-to-1 ratio yields about +0.69, and reversing the groups flips the signs.
 
-With A and B as the two possible classes, the density ratio estimates how the local A-to-B odds compare with the overall A-to-B odds. The field is smoothed and regularized. An area can favor B relative to that baseline even if it has equal counts of A and B because A is more common overall in this example. The low-support correction fades areas with little combined density. Change `bandwidth` and compare how the boundaries move.
+With A and B as the two possible classes, the density ratio estimates how the local A-to-B odds compare with the overall A-to-B odds. The field is smoothed and regularized. An area can favor B relative to that baseline even if it has equal counts of A and B because A is more common overall in this example. The color scale runs from −2 to +2. The low-support correction fades areas with little combined density. Change `bandwidth` and compare how the boundaries move.
 
 ```javascript sidecode title="Compare against the overall group mix" height=420
 //@REF HEADER density_points
@@ -94,8 +94,13 @@ With A and B as the two possible classes, the density ratio estimates how the lo
 helios.density({
   comparisonMode: 'logRatio',
   logRatioRange: 2,
+  epsilon: 0.0001,
   logRatioSupportCorrection: true,
 });
 ```
 
 In the app, open **Mappers → Density** to choose the primary property, comparison property, and comparison mode. Compare at the same zoom when using screen-space bandwidth. A density contrast describes where groups fall in the displayed view. To assess a pattern quantitatively, go back to the underlying observations and sample sizes.
+
+## API reference
+
+[Density options](../../api/helios-web/Helios.md#method-density) · [Comparison modes](../../api/helios-web/DensityComparisonMode.md)

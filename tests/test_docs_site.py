@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import json
+import re
 import subprocess
 import sys
 from pathlib import Path
@@ -52,6 +53,27 @@ def test_mkdocs_material_and_sidecode_are_configured():
     build_script = (DOCS_SITE / "scripts/build_docs.py").read_text(encoding="utf-8")
     assert "vendor\" / \"mkdocs-sidecode\"" not in build_script
     assert "PYTHONPATH" not in build_script
+
+
+def test_guide_pages_link_to_the_api():
+    docs = DOCS_SITE / "docs"
+    config = yaml.safe_load((DOCS_SITE / "mkdocs.yml").read_text(encoding="utf-8"))
+
+    def pages(entries):
+        for entry in entries:
+            if isinstance(entry, str):
+                yield docs / entry
+            else:
+                for children in entry.values():
+                    yield from pages(children if isinstance(children, list) else [children])
+
+    guide_pages = set((docs / "guides").rglob("*.md"))
+    for group in config["nav"]:
+        for section in ("Guides", "Developer"):
+            guide_pages.update(pages(group.get(section, [])))
+    for page in sorted(guide_pages):
+        targets = re.findall(r"\]\(([^ )#]+\.md)(?:#[^ )]+)?\)", page.read_text(encoding="utf-8"))
+        assert any((page.parent / target).resolve().is_relative_to(docs / "api") for target in targets), page
 
 
 def test_api_generator_emits_public_reference_pages():

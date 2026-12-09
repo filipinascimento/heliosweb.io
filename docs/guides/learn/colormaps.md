@@ -83,3 +83,7 @@ for (const [collection, palettes] of Object.entries(colormaps)) {
 ```
 
 In Helios Web 0.12.0, use the registered name, including its prefix. For example, D3’s Viridis is `interpolateViridis`. The lookup ignores letter case.
+
+## API reference
+
+[Built-in colormaps](../../api/helios-web/colormaps.md) · [Continuous color scales](../../api/helios-web/createColormapScale.md) · [Categorical palettes](../../api/helios-web/colormapToScheme.md)

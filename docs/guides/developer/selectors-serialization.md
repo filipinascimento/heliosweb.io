@@ -50,3 +50,7 @@ console.log('Restored counts:', restored.nodeCount, restored.edgeCount);
 ```
 
 In a browser, use `format: 'blob'` to offer a download. In Node.js, pass a file path. To keep view settings such as the selection and styling alongside the graph, use Helios Web’s [portable network export](../advanced/sessions.md#send-a-network-with-its-view-settings). The [data formats guide](../data-formats/index.md) covers interoperability formats.
+
+## API reference
+
+[Node selectors](../../api/helios-network-js-wasm/NodeSelector.md) · [Edge selectors](../../api/helios-network-js-wasm/EdgeSelector.md) · [Graph serialization in C](../../api/helios-network-native-c/section-serialization.md)

@@ -70,3 +70,7 @@ The [native browser modules example](../guides/installation.md#cdn-or-static-esm
 Continue with the [first visual graph](interactive.md), then use the
 [Visual Examples](../examples/helios-web/index.md) for rendering/UI workflows or the
 [Data/API Examples](../examples/helios-network/index.md) for graph-data workflows.
+
+## API reference
+
+[Helios](../api/helios-web/Helios.md) · [HeliosNetwork](../api/helios-network-js-wasm/HeliosNetwork.md)

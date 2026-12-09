@@ -88,3 +88,7 @@ button('Download ZXNet', async () => {
 Open the downloaded network in the [standalone app](../../getting-started/open-a-network.md) and check that the network and its view are restored together. Use browser sessions when you need to pick up ongoing work in the same browser.
 
 For a figure that readers can place in a document, [export the current view as PNG or SVG](../../examples/helios-web/persistence-export.md#export-the-view-as-a-png).
+
+## API reference
+
+[Session storage](../../api/helios-web/HeliosStorageManager.md) · [Visualization state](../../api/helios-web/HeliosStateManager.md)

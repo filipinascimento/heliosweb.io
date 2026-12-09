@@ -124,3 +124,7 @@ Rules:
 Legacy XNet files may omit the version banner, include optional label lines
 after `#vertices`, and encode edge weights directly in the edge list. Helios
 readers normalize those payloads into regular attributes.
+
+## API reference
+
+[Python read_xnet](../../api/helios-network-python/read_xnet.md) · [Loading a network](../../api/helios-web/Helios.md#method-loadnetwork) · [Native C reader](../../api/helios-network-native-c/CXNetworkReadXNet.md)
