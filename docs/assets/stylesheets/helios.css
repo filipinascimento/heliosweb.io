@@ -726,3 +726,124 @@
     max-width: none;
   }
 }
+
+/* Keep the section links, theme switch and search in the same sticky row.
+   Material's navigation drawer handles narrower screens. */
+@media screen and (min-width: 76.25em) {
+  .md-header {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    min-height: 2.6rem;
+    padding-inline: 0.55rem;
+  }
+
+  .md-header__inner {
+    display: contents;
+  }
+
+  .md-header__inner > .md-logo {
+    order: -2;
+    margin-inline: 0 0.45rem;
+  }
+
+  .md-header__title {
+    display: none;
+  }
+
+  .md-header .md-tabs {
+    order: -1;
+    flex: 1 1 auto;
+    width: auto;
+    overflow: visible;
+    background: transparent;
+  }
+
+  .md-tabs__list {
+    display: flex;
+    align-items: center;
+    gap: 0.22rem;
+  }
+
+  .md-tabs__item {
+    display: flex;
+    align-items: center;
+    height: 2.6rem;
+    padding: 0;
+  }
+
+  .md-header .md-tabs__link {
+    margin: 0;
+    padding: 0.35rem 0.65rem;
+    border-radius: 0.25rem;
+    font-size: 0.73rem;
+  }
+
+  .md-tabs__item--active .md-tabs__link {
+    color: var(--helios-ink);
+    background: var(--helios-surface-strong);
+    font-weight: 650;
+  }
+
+  .md-header .md-tabs__link:focus-visible {
+    outline: 2px solid var(--helios-blue);
+  }
+}
+
+html {
+  scrollbar-gutter: stable;
+}
+
+/* Console output is ordinary text. Preserve formatting while allowing
+   JSON, long attribute values, and URLs to break inside a narrow pane. */
+.md-typeset .sidecode pre.sidecode__console {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  font: 0.7rem/1.5 var(--md-code-font-family);
+  padding: 0.65rem;
+  margin: 0;
+}
+
+/* The Header tab already displays every imported setup fragment. */
+.md-typeset .sidecode__refs:not(:has([data-ref-kind="body"])),
+.md-typeset .sidecode__ref-chip[data-ref-kind="header"],
+.md-typeset .sidecode__tab:disabled {
+  display: none;
+}
+
+.md-typeset .sidecode__toolbar {
+  min-height: 1.9rem;
+  padding: 0.18rem 0.42rem;
+}
+
+.md-typeset .sidecode__tab {
+  min-height: 1.4rem;
+  font-size: 0.68rem;
+}
+
+@media (max-width: 900px) {
+  .md-typeset .sidecode__grid {
+    grid-template-rows: auto auto;
+    min-height: 0;
+  }
+
+  .md-typeset .sidecode__pane--code {
+    height: clamp(10rem, 38vh, var(--sidecode-height));
+  }
+
+  .md-typeset .sidecode__pane--output {
+    height: min(17rem, var(--sidecode-height));
+  }
+
+  .md-typeset .sidecode__pane--output:has([data-role="render-tab"]:disabled) {
+    height: auto;
+  }
+  .md-typeset .sidecode__pane--output:has([data-role="render-tab"]:disabled) .sidecode__output-panels {
+    flex: 0 1 auto;
+  }
+
+  .md-typeset .sidecode__pane--output:has([data-role="render-tab"]:disabled) .sidecode__console {
+    height: auto;
+    max-height: 12rem;
+  }
+}

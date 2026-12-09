@@ -98,9 +98,9 @@ API reference pages are generated from source:
 Do not hand-edit generated API Markdown as the source of truth. Fix the source
 annotation or the generator, then rebuild heliosweb.io.
 
-`helios-web/src/index.d.ts` is a downstream declaration surface. It should
-be generated from source annotations; until that workflow is wired into the
-package scripts, do not patch the declaration file by hand to close docs gaps.
+`helios-web/src/index.d.ts` is a downstream declaration surface. Run
+`npm run types:generate` in the Helios Web checkout after changing the source
+annotations. Use `npm run types:check` to check the generated output and type tests.
 
 When adding public API, update the owning source annotation first:
 
@@ -166,12 +166,12 @@ or staged bundles, run:
 
 ```bash
 cd heliosweb.io
-node scripts/validate_visual_examples.mjs
+npx playwright install
+npm run test:examples
+npm run test:guides
 ```
 
-The validator loads the built site in Playwright, waits for each selected
-sidecode canvas, screenshots it, and fails if the canvas is blank or if the page
-reports browser console errors.
+The example checks render the showcase graphs in Chromium. The guide checks run the lesson panels, exercise the desktop and mobile navigation, and verify that long console values wrap in Chromium, Firefox, and WebKit.
 
 ## Versioning Notes
 

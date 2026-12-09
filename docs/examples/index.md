@@ -1,25 +1,31 @@
 # Examples
 
-## Helios Web
+Explore a network, then edit the code next to it to change what the view shows. Each example combines graph attributes with a different way to explore the data.
 
-[Start with four nodes](helios-web/basic.md) and follow the [Helios Web learning path](helios-web/index.md) through attributes, labels, selection, camera controls and filters. Try [arrows and dashed edges](helios-web/directed-edges.md), [parallel routes and loops](helios-web/parallel-edges-and-loops.md), [mapped label styles](helios-web/mapped-labels.md), or [editable SVG export](helios-web/persistence-export.md#export-editable-svg).
+<div class="grid cards" style="grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr))" markdown>
 
-## UMAP
+-   [![Les Misérables character network with Valjean labeled](../assets/showcases/character-network.png)](../showcases/character-network.md)
 
-[Display a fitted embedding](helios-web/umap.md) when you have coordinates. [Run a live UMAP layout](helios-web/live-umap.md) when you have a weighted neighborhood graph. To make either file from a feature matrix, use the [Python guide](../guides/umap-python.md).
+    **[Follow the characters in Les Misérables](../showcases/character-network.md)**
 
-## Advanced examples
+    Compare communities by color and spot central characters by size. Click a character to keep their name visible.
 
-Follow [incoming tributaries](advanced/river-network.md) on a fixed map or compare [communities and labels](../showcases/character-network.md) in a character network. The [advanced examples](advanced/index.md) also cover custom controls and behaviors.
+-   [![Karate club network colored by the two groups](../assets/showcases/karate-club.png)](../showcases/karate-club.md)
 
-## Data/API Examples
+    **[Find the ties across a karate club split](../showcases/karate-club.md)**
 
-Use these when working with graphs as data. They lead with the chainable
-attribute writers and keep the direct buffer API as an explicit fast path.
+    Keep the members in place and use an interactive filter to reveal which ties crossed the split.
 
-- [Graphs and attributes](helios-network/graphs-attributes.md)
-- [Selectors and serialization](helios-network/selectors-serialization.md)
-- [Low-level buffer access](helios-network/buffer-access.md)
-- [Language bindings](helios-network/language-bindings.md)
+-   [![Iris embedding with three species colored blue, yellow, and pink](../assets/showcases/iris-neighborhoods.png)](../showcases/iris-neighborhoods.md)
 
-Open the [data/API examples guide](helios-network/index.md).
+    **[Inspect neighborhoods in an Iris embedding](../showcases/iris-neighborhoods.md)**
+
+    Compare three species in a saved UMAP layout and uncover the edges used to fit it.
+
+</div>
+
+## Build your own
+
+[Build your first network](../guides/index.md), then [map data to visual styles](../guides/learn/mapping-basics.md). To extend the interface, [attach a behavior](../guides/advanced/behaviors.md).
+
+[Data/API examples](helios-network/index.md) use the graph store directly. Start by writing attributes, then query the graph and save a snapshot.

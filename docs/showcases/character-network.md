@@ -1,47 +1,52 @@
-# Character network
+# Follow the characters in Les Misérables
 
-In this network, two characters are connected if they appear together in *Les Misérables*. Larger nodes have more neighbors. Colors group characters whose parts of the story overlap. The layout is fixed so you can compare the same neighborhood at different zoom levels. [NetworkX dataset](https://networkx.org/documentation/stable/reference/generated/networkx.generators.social.les_miserables_graph.html)
+Two of the 77 characters are connected when they appear together in the story. Node size shows how many other characters each one meets. Color shows groups with many connections among themselves.
 
-Valjean starts selected. Hover over a small node to read its name, or zoom in on a cluster with the mouse wheel or a Mac trackpad pinch. Change the label mode below to `selected-only` and run the example to keep just the selected names in view. You can still hover to identify another character.
+Valjean starts selected. Click another character to keep their label visible, or hover over a small node to identify it. Change `selected-only` to `auto` to see more of the cast as you zoom in.
 
-```javascript sidecode title="Explore the characters in Les Misérables" console=true height=480
-//@BODY character_label_showcase
-import HeliosNetwork from "helios-network";
-import { Helios } from "helios-web";
+```javascript sidecode title="Color, size, and label the character network" height=460
+//@HEADER character_network_setup
+import HeliosNetwork from 'helios-network';
+import { Helios } from 'helios-web';
 
-const response = await fetch('/docs/assets/blog/les-miserables.json');
+const response = await fetch('/docs/assets/blog/les-miserables.json', { signal: context.signal });
 if (!response.ok) throw new Error('Could not load the character network');
-// Each record contains a name, a community, a degree, and a saved position.
 const { nodes, edges } = await response.json();
 const network = await HeliosNetwork.create({ directed: false });
-network.addNodes(nodes.length);
+const ids = network.addNodes(nodes.length);
 network.addEdges(edges);
-network.nodeAttribute('Name', nodes.map(n => n.name));
-network.nodeAttribute('degree', nodes.map(n => n.degree));
-network.nodeAttribute('group', nodes.map(n => n.group));
-network.nodeAttribute('_helios_visuals_position', nodes.map(n => n.position), {
-  type: 'float', dimension: 3,
-});
+network
+  .nodeAttribute('name', nodes.map(node => node.name))
+  .nodeAttribute('degree', nodes.map(node => node.degree))
+  .nodeAttribute('group', nodes.map(node => node.group))
+  .nodeAttribute('_helios_visuals_position', nodes.map(node => node.position), {
+    type: 'float', dimension: 3,
+  });
 
-// Keep the saved layout so zooming changes the view while characters stay in place.
-const helios = new Helios(network, {
-  container, ui: false, mode: '2d', layout: { type: 'static' },
-  labels: { mode: 'auto', source: 'Name', maxVisible: 12, minScreenRadiusPx: 0 },
-});
+const helios = new Helios(network, { container, ui: false, mode: '2d', layout: { type: 'static' } });
+registerCleanup(() => helios.destroy());
 await helios.ready;
 helios.background([0.035, 0.07, 0.12, 1]);
-// Color separates communities. Size shows how many other characters each one meets.
-helios.behavior.mappers.setChannelConfig('node', 'color', {
+helios.frameNetwork({ animate: false, paddingRatio: 0.1 });
+
+//@BODY character_label_showcase
+// Use one visual channel for each attribute.
+const mappers = helios.behavior.mappers;
+mappers.setChannelConfig('node', 'color', {
   type: 'colormap', attributes: 'group', colormap: 'interpolateSpectral', domain: [-1.5, 8.5],
 });
-helios.behavior.mappers.setChannelConfig('node', 'size', {
+mappers.setChannelConfig('node', 'size', {
   type: 'linear', attributes: 'degree', domain: [1, 36], range: [3, 10],
 });
 helios.legends(false);
-helios.nodeSizeScale(1.8);
-// Find Valjean by name so the selection works even if the rows are reordered.
-helios.behavior.selection.setNodeSelected(nodes.findIndex(n => n.name === 'Valjean'), true);
-helios.frameNetwork({ animate: false, paddingRatio: 0.08 });
+helios.nodeSizeScale(3);
+
+// Find Valjean by name and use the node ID to select him.
+const valjean = ids[nodes.findIndex(node => node.name === 'Valjean')];
+helios.behavior.selection.setNodeSelected(valjean, true);
+helios.labels({ source: 'name', mode: 'selected-only', minScreenRadiusPx: 0 });
 ```
 
-The selected-only mode keeps Valjean’s name on screen. In automatic mode, selected nodes get first choice of the available space, followed by highlighted nodes. Explicit selection colors persist when you change the canvas background.
+The saved positions stay fixed as you zoom, and the size and color mappings read directly from graph attributes. See [Color nodes by category](../guides/learn/mapping-categories.md) and [Map label styles](../guides/learn/labels.md) for single-feature lessons.
+
+The co-appearance data comes from Donald Knuth’s *The Stanford GraphBase*, via NetworkX. The demo adds community assignments and layout coordinates. [NetworkX dataset](https://networkx.org/documentation/stable/reference/generated/networkx.generators.social.les_miserables_graph.html)

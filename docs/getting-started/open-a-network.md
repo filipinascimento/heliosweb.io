@@ -1,8 +1,10 @@
 # Open your network
 
-1. [Launch Helios](https://heliosweb.io/app/). You can try the controls on the sample graph.
-2. Open the **Data** panel and choose **Load network…**. Select your file and confirm the replacement if prompted. See [supported graph formats](../guides/data-formats/index.md) for the file types and the attributes each preserves.
-3. Hover over a node to read its label. Select it to keep its label visible as you move away. Use the mouse wheel or pinch on a Mac trackpad to zoom. In **Labels**, choose **Auto** if you want nearby nodes labeled as well.
-4. Open **Mappers** to choose the node attribute that supplies color or size. For an embedding, follow [Explore a UMAP](../guides/umap.md).
+Use your own graph file or [download the Iris embedding](../assets/umap/iris-embedding.zxnet) to try the steps with 150 flowers.
 
-To build the same kind of view into your own site, continue to [Your first graph](interactive.md).
+1. [Launch Helios](https://heliosweb.io/app/).
+2. Open the **Data** panel and choose **Load**. Select the file and confirm the replacement if prompted. Helios accepts ZXNet, BXNet, XNet, GML, GT, and GT.ZST. For Node-link JSON, [convert the file first](../guides/data-formats/node-link-json.md#cli).
+3. Drag the background to pan or scroll to zoom. Hover over a node to read its label when one is configured. Use **Labels** to choose an attribute as the label source. In the Iris file, choose `species` to identify the flowers.
+4. Open **Mappers** to choose the attribute that supplies node color or size. To take the graph and its view settings with you, return to **Data**, choose **ZXNET**, and click **Save**.
+
+See [Choose a graph file format](../guides/data-formats/index.md) if you need to exchange files with another tool. To build the view into your own site, continue to [Build your first network](../guides/index.md).

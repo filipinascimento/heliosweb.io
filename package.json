@@ -8,6 +8,8 @@
     "build": "python3 scripts/build_docs.py",
     "link:local": "npm link helios-network helios-web",
     "test": "pytest tests",
+    "test:examples": "node scripts/validate_visual_examples.mjs",
+    "test:guides": "node scripts/validate_learning_site.mjs",
     "version:docs": "mike deploy --push --update-aliases 0.12.0 latest"
   },
   "dependencies": {

@@ -1,56 +1,24 @@
-# Data Formats
+# Choose a graph file format
 
-Helios supports two families of graph files:
+Start with what the recipient needs. Pick **ZXNet** to reopen the same graph in Helios, **XNet** to inspect it as text, or the format required by the other tool.
 
-- **Native Helios snapshots** preserve topology, directedness, active/inactive
-  rows, typed attributes, categorical dictionaries, and the details needed for
-  fast round trips between the WebAssembly, Python, native C, CLI, Widget, and
-  Desktop hosts.
-- **Interchange formats** make it easy to exchange graphs with other tools, at
-  the cost of some Helios-specific state or exact typed-buffer fidelity.
+| Format | Choose it when | What to check |
+| --- | --- | --- |
+| [ZXNet](bxnet-zxnet.md) · `.zxnet` | You want a compressed Helios snapshot | Graph IDs, typed attributes, and optional Helios view state |
+| [BXNet](bxnet-zxnet.md) · `.bxnet` | You want an uncompressed binary snapshot | Same graph representation as ZXNet |
+| [XNet](xnet.md) · `.xnet` | You want a readable, editable text fixture | Writing compacts node IDs. Use `_original_ids_` to trace them back |
+| [GML](gml.md) · `.gml` | Another graph tool expects GML | Key renaming and attributes that could not be converted |
+| [graph-tool GT](gt.md) · `.gt`, `.gt.zst` | You are exchanging a graph with graph-tool | Unsupported property maps. Helios reads both extensions and writes plain `.gt` |
+| [Node-link JSON](node-link-json.md) · `.json` | You are exchanging a graph with D3, NetworkX, or a web service | Inferred attribute types and stringified external node IDs. Convert before loading into Helios Web or CLI |
 
-Use `.zxnet` as the default application format. It is compact, portable, and
-preserves the native Helios graph model. Use `.bxnet` for uncompressed binary
-snapshots, `.xnet` for readable fixtures and examples, `.gml` for graph-tooling
-interchange, `.gt`/`.gt.zst` for graph-tool datasets, and node-link JSON for
-D3/NetworkX-style web and Python data exchange.
+## Open a file in the app
 
-Package imports in the examples use the public package names
-`helios-network` and `helios-web`.
+[Download the Iris embedding](../../assets/umap/iris-embedding.zxnet), then [open it in Helios](../../getting-started/open-a-network.md). The graph contains 150 flowers. Explore how its stored coordinates and species labels are used in the [Iris showcase](../../showcases/iris-neighborhoods.md).
 
-## Format Summary
+The app can open and save native Helios formats, GML, and plain GT, and it can open compressed GT. For Node-link JSON, use Helios Network to convert the graph to ZXNet or pass the imported network directly to a Helios Web view.
 
-| Format | Extensions | Fidelity | Read | Write | Best Use |
-| --- | --- | --- | --- | --- | --- |
-| BXNet | `.bxnet` | Full Helios typed graph, uncompressed | JS/WASM, Python, C, CLI, Web, Desktop, Widget | JS/WASM, Python, C, CLI, Web, Desktop, Widget | Fast local snapshots and binary debugging |
-| ZXNet | `.zxnet` | Full Helios typed graph, BGZF-compressed | JS/WASM, Python, C, CLI, Web, Desktop, Widget | JS/WASM, Python, C, CLI, Web, Desktop, Widget | Default durable/session/network payloads |
-| XNet | `.xnet` | Human-readable Helios text graph | JS/WASM, Python, C, CLI, Web, Desktop, Widget | JS/WASM, Python, C, CLI, Web, Desktop, Widget | Examples, fixtures, readable archives |
-| GML | `.gml` | Interchange graph plus simple attributes | JS/WASM, Python, C, CLI, Web, Desktop, Widget | JS/WASM, Python, C, CLI, Web, Desktop, Widget | External graph tools |
-| graph-tool GT | `.gt`, `.gt.zst` | graph-tool binary graph. `.gt.zst` is read-only in Helios. | JS/WASM, Python, C, CLI, Web, Desktop, Widget | Plain `.gt` in JS/WASM, Python, C, CLI, Web, Desktop, Widget | Exchange with graph-tool |
-| Node-link JSON | `.json` | D3/NetworkX-style object graph | JS/WASM, Python | JS/WASM, Python, C writer | Web/Python ecosystem handoff |
+## Save the graph or save the view with it
 
-Portable visualization state can be embedded in `.xnet`, `.zxnet`, and
-`.bxnet` outputs. GML, GT, and node-link JSON are graph interchange formats; if
-Desktop or CLI needs to preserve Helios view state alongside them, it should
-write a sidecar such as `.helios-state.json`.
+A graph file stores things such as your nodes, edges, labels, weights, and coordinates attached as graph attributes. A Helios view includes the camera, visual mappings, filters, and other settings you set while exploring. Helios Web can pack its portable view state into ZXNet, BXNet, or XNet. GML, GT, and Node-link JSON are for graph exchange.
 
-## Choose A Format
-
-- Pick **ZXNet** for application defaults, autosave, browser sessions, desktop
-  documents, and most saved Helios files.
-- Pick **BXNet** when compression is unnecessary and direct byte inspection or
-  fastest local write speed matters.
-- Pick **XNet** for small examples, fixtures, hand-authored graphs, and code
-  review diffs.
-- Pick **GML** only when another graph package explicitly wants GML.
-- Pick **GT/GT.ZST** when exchanging data with graph-tool.
-- Pick **node-link JSON** when a D3 or NetworkX shaped object is the easiest
-  producer or consumer.
-
-## Pages
-
-- [BXNet and ZXNet](bxnet-zxnet.md)
-- [XNet](xnet.md)
-- [GML](gml.md)
-- [graph-tool GT](gt.md)
-- [Node-link JSON](node-link-json.md)
+To save from an app you are building, see [Save a view and resume a session](../advanced/sessions.md). To write files in scripts, use each format's round-trip example, with JavaScript, Python, C, and CLI usage below it.

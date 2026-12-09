@@ -1,22 +1,21 @@
 # Explore networks with Helios
 
-[Open the app](https://heliosweb.io/app/){ .md-button .md-button--primary }
+Start with a question about a connection. In a citation network, for example, each paper is a node and each citation is a directed edge. The same paper can have a publication year, a subject, and a citation count. A layout places it on the screen. A mapping lets you use its attributes to choose its color, size, or label.
 
-Load a graph, select a node and follow its connections. If you already have a network file, start with [Open your network](getting-started/open-a-network.md). The app opens with a sample you can explore first.
+![Birch and Cedar both cite Ash. Mapping citation count to size makes Ash the largest node while preserving the positions and edges.](assets/network-and-view.svg)
 
-## Work with an embedding
+## Open a network
 
-[Explore a UMAP](guides/umap.md) to see which observations have similar neighbors. [Display fitted coordinates](examples/helios-web/umap.md), follow the [live layout tutorial](examples/helios-web/live-umap.md), or [prepare your own file in Python](guides/umap-python.md).
+[Launch the app](https://heliosweb.io/app/){ .md-button .md-button--primary }
 
-## Build a visualization
+Try the sample, or open your own file from the Data panel. Zoom in and select a node to see its label. For file types and the steps to replace the sample, see [Open your network](getting-started/open-a-network.md).
 
-1. [Draw your first graph](getting-started/interactive.md) with Helios Network and Helios Web.
-2. [Map visits to node size and clicks to edge width](examples/helios-web/attributes-mappers.md).
-3. [Color nodes by category](examples/helios-web/category-colors.md) and show the legend.
-4. [Select and label nodes](examples/helios-web/interaction-labels.md), then [find and frame a match](examples/helios-web/find-nodes.md).
+## Build your first view
 
-For a worked example that combines several features, [trace the tributaries of a river](examples/advanced/river-network.md) or browse the [advanced examples](examples/advanced/index.md).
+[Draw your first network](guides/index.md) in the live editor. From there, use the Guides menu to follow the same sequence you would use with your own data. Define nodes and edges, choose a layout, map attributes, and explore the result. Each lesson lets you edit the code and see what changes.
 
-## Find a tool or method
+If you already have a project, jump to [loading network data](guides/learn/network-data.md), [mapping a number](guides/learn/mapping-basics.md), or [saving a figure](guides/learn/export.md).
 
-[Apps and integrations](apps/index.md) covers the CLI, notebook widget and desktop tools. The [API reference](api/index.md) covers the browser renderer and the JavaScript, Python and native graph APIs.
+## Explore a worked example
+
+[Open the example gallery](examples/index.md) to see how these techniques work together on real networks. When you need an exact option name, method signature, or default value, use the [API reference](api/index.md).

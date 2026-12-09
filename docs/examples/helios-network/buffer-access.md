@@ -20,16 +20,18 @@ leave. Bump attribute versions once after the bulk write so downstream renderers
 and mappers know the data changed.
 
 ```javascript sidecode title="Use Direct WASM Buffer Views" console=true render=false height=470
-//@BODY helios_network_buffer_access
+//@HEADER buffer_example_graph
 import HeliosNetwork, { AttributeType } from "helios-network";
 
 const network = await HeliosNetwork.create({ directed: false });
+registerCleanup(() => network.dispose());
 const nodes = network.addNodes(10);
 const edges = network.addEdges(Array.from(nodes).map((node, index) => [
   node,
   nodes[(index + 1) % nodes.length],
 ]));
 
+//@BODY helios_network_buffer_access
 network.defineNodeAttribute('score', AttributeType.Float, 1);
 network.defineEdgeAttribute('weight', AttributeType.Float, 1);
 
@@ -48,10 +50,9 @@ network.withBufferAccess(() => {
 network.bumpNodeAttributeVersion('score');
 network.bumpEdgeAttributeVersion('weight');
 
-console.log({
-  score: network.getNodeAttributeInfo('score'),
-  weight: network.getEdgeAttributeInfo('weight'),
-});
+console.log(`Nodes written: ${nodes.length}`);
+console.log(`Edges written: ${edges.length}`);
+console.log(`Nodes scoring 0.5 or higher: ${network.selectNodes('score >= 0.5').length}`);
 ```
 
 ## When To Prefer Each API

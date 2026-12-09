@@ -1,30 +1,33 @@
 # graph-tool GT
 
-GT is graph-tool's binary graph format. Helios reads `.gt` and zstd-compressed
-`.gt.zst` payloads and writes plain `.gt` payloads. If you need `.gt.zst`, write
-`.gt` and compress it outside Helios.
+Use GT to exchange a graph with graph-tool. Helios reads plain `.gt` and detects Zstandard compression in `.gt.zst`. Helios writes plain `.gt`. Compress that file with a Zstandard tool if the recipient expects `.gt.zst`. [graph-tool documentation](https://graph-tool.skewed.de/static/docs/stable/quickstart.html#graph-io)
 
-For the authoritative format description, use graph-tool's own
-[Graph I/O documentation](https://graph-tool.skewed.de/doc/quickstart.html#graph-io).
-Helios maps graph-tool graph, vertex, and edge property maps to network, node,
-and edge attributes when their scalar/vector property-map types can be
-represented by Helios. Unsupported or lossy property maps are skipped with a
-warning.
+Helios imports compatible graph, vertex, and edge property maps as network, node, and edge attributes. Check import and export warnings for skipped or lossy property maps before relying on the converted data.
 
-## JavaScript
+## Round-trip a small graph in JavaScript { #javascript }
 
-```js
-import HeliosNetwork from "helios-network";
+Two stops share one directed trail. The example serializes the graph, reads the result, and checks the topology or labels in the console.
 
-const network = await HeliosNetwork.create({ directed: false });
-network.addNodes(2);
-network.addEdges([[0, 1]]);
+```javascript sidecode title="Write and read graph-tool GT" console=true render=false height=280
+//@HEADER gt_format_graph
+import HeliosNetwork from 'helios-network';
 
-await network.saveGT({ path: "./graph.gt" });
+const network = await HeliosNetwork.create({ directed: true });
+registerCleanup(() => network.dispose());
+const [start, finish] = network.addNodes(2);
+network.addEdges([[start, finish]]);
+network.nodeAttribute('label', ['Start', 'Finish']);
 
-const fromGt = await HeliosNetwork.fromGT("./graph.gt");
-const fromCompressedGt = await HeliosNetwork.fromGT("./graph.gt.zst");
+//@BODY gt_format_roundtrip
+const bytes = await network.saveGT({ format: 'uint8array' });
+const restored = await HeliosNetwork.fromGT(bytes);
+registerCleanup(() => restored.dispose());
+console.log(`Restored stops: ${restored.nodeCount}`);
+console.log(`Restored trails: ${restored.edgeCount}`);
+console.log(`First label: ${restored.getNodeStringAttribute('label', 0)}`);
 ```
+
+In a Node.js script, write the same graph to disk with `await network.saveGT({ path: './graph.gt' })`, then read it with `await HeliosNetwork.fromGT('./graph.gt')`. In a browser, pass your file input’s `File` or a fetch `Response` to the same reader. [Install Helios Network](../installation.md#nodejs-data-scripts)
 
 ## Helios Web
 
@@ -53,7 +56,7 @@ network.save_gt("graph.gt")
 payload = network.to_gt_bytes()
 
 from_gt = read_gt("graph.gt")
-from_gt_zst = read_gt("graph.gt.zst")
+print(from_gt.node_count(), from_gt.edge_count())  # 2 1
 ```
 
 ## Native C
@@ -63,21 +66,24 @@ from_gt_zst = read_gt("graph.gt.zst")
 #include <helios/CXNetworkGT.h>
 
 CXNetworkRef network = CXNewNetworkWithCapacity(CXFalse, 2, 1);
+CXIndex nodes[2];
+CXNetworkAddNodes(network, 2, nodes);
+CXEdge edge = { nodes[0], nodes[1] };
+CXNetworkAddEdges(network, &edge, 1, NULL);
 CXNetworkWriteGT(network, "graph.gt");
 
-CXNetworkRef restored = CXNetworkReadGT("graph.gt.zst");
+CXNetworkRef restored = CXNetworkReadGT("graph.gt");
 CXFreeNetwork(restored);
 CXFreeNetwork(network);
 ```
 
 ## CLI
 
+Use the session ID printed by `helios session start` in place of `SESSION_ID` below.
+
 ```bash
 helios inspect ./graph.gt --format gt --json
 helios session start --network ./graph.gt
-helios call <sessionId> network.save --json '{"format":"zxnet","outputPath":"./graph.zxnet"}'
-helios call <sessionId> network.save --json '{"format":"gt","outputPath":"./roundtrip.gt"}'
+helios call SESSION_ID network.save --json '{"format":"zxnet","outputPath":"./graph.zxnet"}'
+helios call SESSION_ID network.save --json '{"format":"gt","outputPath":"./roundtrip.gt"}'
 ```
-
-Helios writes plain `.gt`. Use an external zstd compressor when the destination
-must be `.gt.zst`.

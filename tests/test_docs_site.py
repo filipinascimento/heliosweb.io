@@ -34,13 +34,17 @@ def test_mkdocs_material_and_sidecode_are_configured():
     assert "assets/javascripts/api-search.js" in config["extra_javascript"]
     assert config["extra"]["homepage"] == "https://heliosweb.io/"
     assert config["extra"]["version"]["default"] == "0.12.0"
-    start_pages = next(item["Start here"] for item in config["nav"] if "Start here" in item)
-    assert {"Open your network": "getting-started/open-a-network.md"} in start_pages
-    assert {"Your first graph": "getting-started/interactive.md"} in start_pages
-    assert any("Examples" in item for item in config["nav"])
-    assert any("Apps And Integrations" in item for item in config["nav"])
-    apps_nav = next(item["Apps And Integrations"] for item in config["nav"] if "Apps And Integrations" in item)
-    assert any("Builder Skill" in item for item in apps_nav)
+    sections = {name: pages for group in config["nav"] for name, pages in group.items()}
+    assert list(sections) == ["Guides", "Examples", "Developer", "API Reference", "Blog"]
+    guides = sections["Guides"]
+    assert guides[0] == {"First network": "guides/index.md"}
+    names = [next(iter(item)) for item in guides]
+    assert names.index("Network basics") < names.index("Mapping") < names.index("Embeddings")
+    mapping = next(item["Mapping"] for item in guides if "Mapping" in item)
+    assert len(mapping) >= 3
+    integrations = next(item["Tools and integrations"] for item in guides if "Tools and integrations" in item)
+    assert {"Builder skill": "apps/helios-web-builder-skill.md"} in integrations
+    assert "navigation.tabs.sticky" in config["theme"]["features"]
     requirements = (DOCS_SITE / "requirements.txt").read_text(encoding="utf-8")
     assert "mkdocs-sidecode==0.1.7" in requirements
     assert "./vendor/mkdocs-sidecode" not in requirements
@@ -207,9 +211,10 @@ def test_examples_first_pages_use_real_sidecode_fences():
     assert "setTimeout(" not in basic_text
     config = yaml.safe_load((DOCS_SITE / "mkdocs.yml").read_text())
     examples = next(item["Examples"] for item in config["nav"] if "Examples" in item)
-    umap_pages = next(item["UMAP"] for item in examples if "UMAP" in item)
-    assert {"Display fitted coordinates": "examples/helios-web/umap.md"} in umap_pages
-    assert {"Run a live layout": "examples/helios-web/live-umap.md"} in umap_pages
+    networks = next(item["Exploring real networks"] for item in examples if "Exploring real networks" in item)
+    assert {next(iter(item.values())) for item in networks} == {
+        "showcases/character-network.md", "showcases/karate-club.md", "showcases/iris-neighborhoods.md"
+    }
 
 
 def test_docs_build_path_succeeds():
@@ -238,7 +243,7 @@ def test_docs_build_path_succeeds():
     assert "1M+ nodes with real-time GPU-based layout in 2D and 3D" in index_text
     assert "agentic skill integrations" in index_text
     assert "nav { position: relative; z-index: 5;" in index_text
-    assert 'href="/docs/getting-started/">Quickstart</a>' in index_text
+    assert 'href="/docs/guides/">First network</a>' in index_text
     assert 'href="/docs/apps/helios-cli/#agentic-skill">CLI & Skills</a>' in index_text
     assert 'aria-disabled="true" tabindex="0" data-tooltip="Coming soon..."' in index_text
     assert ">Desktop</span>" in index_text
@@ -315,7 +320,7 @@ def test_visual_validation_script_exists():
     text = script.read_text(encoding="utf-8")
     assert "umap_live_graph" in text
     assert "umap_live_pause" in text
-    assert "assertNonBlankPng" in text
+    assert "hasDrawing" in text
 
 
 def test_homepage_lists_three_newest_published_blog_posts(tmp_path):

@@ -30,6 +30,13 @@ const TARGETS = [
   { id: 'focus-match', path: '/docs/examples/helios-web/find-nodes/', bodyName: 'focus_match' },
   { id: 'click', path: '/docs/examples/helios-web/interaction-labels/', bodyName: 'node_click' },
   { id: 'character-showcase', path: '/docs/showcases/character-network/', bodyName: 'character_label_showcase' },
+  { id: 'karate-club-showcase', path: '/docs/showcases/karate-club/', bodyName: 'karate_club_filter' },
+  { id: 'iris-neighborhoods-showcase', path: '/docs/showcases/iris-neighborhoods/', bodyName: 'iris_neighborhood_showcase' },
+  { id: 'format-binary', path: '/docs/guides/data-formats/bxnet-zxnet/', bodyName: 'bxnet_zxnet_format_roundtrip', consoleLines: ['BXNet stops: 2', 'ZXNet stops: 2', 'ZXNet first label: Start'] },
+  { id: 'format-xnet', path: '/docs/guides/data-formats/xnet/', bodyName: 'xnet_format_roundtrip', consoleLines: ['Restored trails: 1', 'First label: Start'] },
+  { id: 'format-gml', path: '/docs/guides/data-formats/gml/', bodyName: 'gml_format_roundtrip', consoleLines: ['Restored trails: 1', 'First label: Start'] },
+  { id: 'format-gt', path: '/docs/guides/data-formats/gt/', bodyName: 'gt_format_roundtrip', consoleLines: ['Restored stops: 2', 'Restored trails: 1', 'First label: Start'] },
+  { id: 'format-node-link', path: '/docs/guides/data-formats/node-link-json/', bodyName: 'node_link_format_roundtrip', consoleLines: ['Imported stops: 2', 'First external ID: a', 'Links in exported JSON: 1'] },
   { id: 'basic-rendering', path: '/docs/examples/helios-web/basic/', bodyName: 'helios_web_basic_rendering' },
   { id: 'loading-building', path: '/docs/examples/helios-web/attributes-mappers/', bodyName: 'helios_web_loading_building' },
   { id: 'mappers-legends', path: '/docs/examples/helios-web/attributes-mappers/', bodyName: 'helios_web_mappers_legends' },
@@ -73,7 +80,7 @@ function resolveRequestPath(url) {
   return existsSync(asDirectoryIndex) ? asDirectoryIndex : null;
 }
 
-function createStaticServer() {
+export function createStaticServer() {
   return createServer((request, response) => {
     const filePath = resolveRequestPath(request.url ?? '/');
     if (!filePath) {
@@ -87,7 +94,7 @@ function createStaticServer() {
   });
 }
 
-function listen(server) {
+export function listen(server) {
   return new Promise((resolve) => {
     server.listen(0, '127.0.0.1', () => {
       const address = server.address();
@@ -96,14 +103,14 @@ function listen(server) {
   });
 }
 
-function closeServer(server) {
+export function closeServer(server) {
   return new Promise((resolve, reject) => {
     server.close((error) => (error ? reject(error) : resolve()));
   });
 }
 
-async function assertNonBlankPng(filePath, label) {
-  const png = PNG.sync.read(await readFile(filePath));
+export function hasDrawing(bytes) {
+  const png = PNG.sync.read(bytes);
   const corner = [
     png.data[0],
     png.data[1],
@@ -119,9 +126,7 @@ async function assertNonBlankPng(filePath, label) {
       + Math.abs(png.data[offset + 2] - corner[2]);
     if (alpha > 8 && delta > 30) variedPixels += 1;
   }
-  if (visiblePixels < 1000 || variedPixels < 80) {
-    throw new Error(`${label} screenshot appears blank: ${visiblePixels} visible pixels, ${variedPixels} varied pixels`);
-  }
+  return visiblePixels >= 1000 && variedPixels >= 80;
 }
 
 async function main() {
@@ -165,6 +170,15 @@ async function main() {
       if (!exampleId) {
         throw new Error(`Could not find sidecode example bodyName "${target.bodyName}" on ${target.path}.`);
       }
+      if (target.consoleLines) {
+        const consolePane = page.locator(`[data-sidecode-example="${exampleId}"] [data-role="console"]`);
+        await consolePane.scrollIntoViewIfNeeded();
+        for (const line of target.consoleLines) {
+          await consolePane.getByText(line, { exact: true }).waitFor({ timeout: 15000 });
+        }
+        console.log(`validated ${target.id}`);
+        continue;
+      }
       const stageSelector = `[data-sidecode-example="${exampleId}"] [data-role="render"]`;
       const stage = page.locator(stageSelector).first();
       await stage.waitFor({ state: 'visible', timeout: 45000 });
@@ -180,7 +194,7 @@ async function main() {
         throw new Error(`Could not resolve canvas bounds for ${target.id}.`);
       }
       await page.screenshot({ path: screenshot, clip: bounds });
-      await assertNonBlankPng(screenshot, target.id);
+      if (!hasDrawing(await readFile(screenshot))) throw new Error(target.id + ' screenshot appears blank');
       if (target.id === 'river') {
         // The first confluence joins Pine and Alder. A real click on Mill
         // should replace that selection with Fork, Birch, and Mill.
@@ -192,6 +206,27 @@ async function main() {
         }));
         await canvas.click({ position: point });
         await page.waitForFunction(() => [...window.__helios.behavior.selection.state.selectedNodes].sort().join() === '2,3,4');
+      }
+      if (target.id === 'character-showcase') {
+        const selectedLabel = stage.locator('.helios-label-layer text').filter({ hasText: 'Valjean' });
+        await selectedLabel.waitFor({ state: 'visible' });
+      }
+      if (target.id === 'karate-club-showcase') {
+        const toggle = stage.getByRole('checkbox', { name: 'Cross-group ties only' });
+        await toggle.check();
+        await page.waitForFunction(() => {
+          const filter = window.__helios.getGraphFilter();
+          return filter.enabled && filter.nodeCount === 34 && filter.edgeCount === 11;
+        });
+        await toggle.uncheck();
+        await page.waitForFunction(() => window.__helios.getGraphFilter().edgeCount === 78);
+      }
+      if (target.id === 'iris-neighborhoods-showcase') {
+        const toggle = stage.getByRole('checkbox', { name: 'Show neighborhood edges' });
+        await toggle.check();
+        await page.waitForFunction(() => window.__helios.edgeOpacityScale() === 0.4);
+        await toggle.uncheck();
+        await page.waitForFunction(() => window.__helios.edgeOpacityScale() === 0);
       }
       if (target.id === 'umap-pause') {
         await canvas.click({ position: { x: 100, y: 100 } });
@@ -247,7 +282,9 @@ async function main() {
   }
 }
 
-main().catch((error) => {
-  console.error(error);
-  process.exitCode = 1;
-});
+if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
+  main().catch((error) => {
+    console.error(error);
+    process.exitCode = 1;
+  });
+}

@@ -2,7 +2,9 @@
 
 Install Helios Web 0.12.0 and Helios Network 0.12.1 for a browser app. You can also import the hosted ESM bundles directly from a static page.
 
-## Browser With Vite
+If you want to see the result before setting up a project, [run the first network in your browser](index.md). The Vite app below draws two nodes joined by an edge.
+
+## Create a browser app with Vite { #browser-with-vite }
 
 ```bash
 npm create vite@6 helios-app -- --template vanilla
@@ -106,9 +108,7 @@ A static page can import prebuilt ESM bundles:
 </script>
 ```
 
-For local docs and demos inside this checkout, `scripts/build_docs.py` stages
-bundles under `docs/assets/vendor/helios/`. That keeps examples runnable without
-depending on a public CDN while package names are finalized.
+Serve the static page over HTTP so the browser can load the modules and workers. The hosted bundle URLs above track the Helios website. Use the npm packages and a lockfile to keep an application on a specific release.
 
 ## Local Checkout Development
 
@@ -157,4 +157,4 @@ those local package links before `npm run build`.
 
 A project's lockfile records the exact version its author used. Run `npm ci` to reinstall it. To reproduce a dashboard built against 0.10.9, use `npm install --save-exact helios-web@0.10.9` in that project. The [release archive](https://github.com/filipinascimento/helios-web/releases) lists the other tagged versions.
 
-Try the editable examples for [category colors](../examples/helios-web/category-colors.md), [click events](../examples/helios-web/interaction-labels.md#read-a-node-click), and [camera focus](../examples/helios-web/find-nodes.md).
+Continue with [defining your own network](learn/network-data.md), [mapping categories](learn/mapping-categories.md), or [handling a click](learn/interactions.md).

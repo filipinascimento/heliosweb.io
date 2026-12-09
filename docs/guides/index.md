@@ -1,34 +1,51 @@
-# Guides
+# Build your first network
 
-## Visualize a feature matrix
+A network describes things and the relationships between them. In a trail network, each **node** is a place and each **edge** is a trail joining two places. Helios Network stores those connections. Helios Web draws them and lets you explore the result.
 
-[Explore a UMAP](umap.md) in the browser or [prepare your own embedding in Python](umap-python.md). The [live UMAP tutorial](../examples/helios-web/live-umap.md) shows how to run the layout, label points and compare groups in code.
+## Setup
 
-## Application Setup
+The examples run here in the browser. The **Header** contains the package imports, and the **Body** is where you build and draw the network. Edit the Body and use **Run** to rerun the example.
 
-- [Installation and bundling](installation.md) covers package installation,
-  `package.json`, Vite, ESM imports, CDN-style imports, local checkout bundles,
-  and common asset/runtime mistakes.
-- [Development and contributing](development.md) covers local builds, heliosweb.io
-  generation, generated API pages, versioning notes, and how to keep package
-  artifacts synchronized.
+## Connect four places
 
-## Helios Web Concepts
+Create the network, add four nodes, and use the returned node indices as the endpoints of three edges. All three trails meet at Lake. The `name` attribute gives each node a label. Drag the background to move the view and scroll to zoom.
 
-- [Behaviors](behaviors.md) covers reusable application logic for selection,
-  hover, labels, legends, mappers, filters, layout, export, and interface state.
-- [Persistence](persistence.md) covers `helios.states`, `helios.storage`,
-  sessions, portable network state, and host storage integration.
+```javascript sidecode title="Connect four places" height=390
+//@HEADER first_network_imports
+import HeliosNetwork from 'helios-network';
+import { Helios } from 'helios-web';
 
-## Graph Data
+//@BODY learn_first_network
+const network = await HeliosNetwork.create();
+const [gate, lake, ridge, camp] = network.addNodes(4);
+network.addEdges([[gate, lake], [lake, ridge], [lake, camp]]);
+network.nodeAttribute('name', ['Gate', 'Lake', 'Ridge', 'Camp']);
 
-- [Data formats](data-formats/index.md) explains BXNet, ZXNet, XNet, GML, graph-tool
-  GT/GT.ZST, node-link JSON, and load/save examples across JS/WASM, Helios Web,
-  Python, native C, and CLI.
+const helios = new Helios(network, { container, mode: '2d' });
+registerCleanup(() => helios.destroy());
+await helios.ready;
+helios.legends({ enabled: false });
+helios.labels({ mode: 'auto', source: 'name', minScreenRadiusPx: 0 });
+```
 
-## Documentation And API Surface
+## Change a connection
 
-- [API documentation pipeline](api-docs-pipeline.md) defines the source-first
-  contract for generated reference pages and future declaration generation.
-- [Apps and integrations](../apps/index.md) covers Helios CLI, Widget, and
-  Desktop host surfaces.
+Replace `[lake, camp]` with `[ridge, camp]` and run the example. Camp is now one trail away from Ridge and two trails away from Lake. The layout can move the nodes when you change a connection. Follow the edges to check which places are linked.
+
+### Read the topology
+
+This diagram shows which trails exist in the starting network. The preview may arrange the places differently on screen.
+
+```text
+Gate —— Lake —— Ridge
+         │
+        Camp
+```
+
+`addNodes` returns the indices you pass to `addEdges`. Keep a reference to each index whenever you need to attach another relationship to the same place. Two nodes can sit close together in a layout even when there is no trail between them.
+
+## Put the example in your own page
+
+Open the example’s **Header** tab for both imports. Install [Helios Network and Helios Web](installation.md) and add an element with a height, such as `<div id="network" style="height: 400px"></div>`. Define `container` as `document.querySelector('#network')` before creating the view. Sidecode provides `container` and `registerCleanup` in these examples. In your application, call `helios.destroy()` when you remove the view. By default, this also disposes of its network.
+
+Next, [add attributes and import a network](learn/network-data.md).

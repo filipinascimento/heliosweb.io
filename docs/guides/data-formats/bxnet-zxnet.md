@@ -1,10 +1,103 @@
-# BXNet And ZXNet
+# BXNet and ZXNet
 
-BXNet and ZXNet are the native binary Helios graph formats. They share the same
-logical container. BXNet writes the byte stream directly; ZXNet writes the same
-stream through BGZF compression. Use ZXNet as the default persisted graph file,
-and BXNet when uncompressed speed or low-level inspection is more useful than a
-smaller file.
+Save a graph you plan to open in Helios again. BXNet stores Helios’s binary graph directly. ZXNet compresses the same graph with BGZF, making it the default choice for sharing and archiving. Both preserve node and edge IDs, including gaps from deleted rows, and the graph’s typed attributes.
+
+## Round-trip a small graph in JavaScript { #javascript }
+
+Two stops share one directed trail. The example serializes the graph, reads the result, and checks the topology or labels in the console.
+
+```javascript sidecode title="Write and read BXNet and ZXNet" console=true render=false height=280
+//@HEADER bxnet_zxnet_format_graph
+import HeliosNetwork from 'helios-network';
+
+const network = await HeliosNetwork.create({ directed: true });
+registerCleanup(() => network.dispose());
+const [start, finish] = network.addNodes(2);
+network.addEdges([[start, finish]]);
+network.nodeAttribute('label', ['Start', 'Finish']);
+
+//@BODY bxnet_zxnet_format_roundtrip
+const bxnet = await network.saveBXNet({ format: 'uint8array' });
+const zxnet = await network.saveZXNet({ format: 'uint8array' });
+const fromBXNet = await HeliosNetwork.fromBXNet(bxnet);
+const fromZXNet = await HeliosNetwork.fromZXNet(zxnet);
+registerCleanup(() => { fromBXNet.dispose(); fromZXNet.dispose(); });
+
+console.log(`BXNet stops: ${fromBXNet.nodeCount}`);
+console.log(`ZXNet stops: ${fromZXNet.nodeCount}`);
+console.log(`ZXNet first label: ${fromZXNet.getNodeStringAttribute('label', start)}`);
+```
+
+In Node.js, use `await network.saveZXNet({ path: './graph.zxnet' })` and `await HeliosNetwork.fromZXNet('./graph.zxnet')`. Use the corresponding BXNet methods for `.bxnet`. In a browser, pass your file input’s `File` or a fetch `Response` to the same reader. [Install Helios Network](../installation.md#nodejs-data-scripts)
+
+## Helios Web
+
+```js
+import { Helios } from "helios-web";
+
+const helios = new Helios(network, { container: "#app", fileDrop: true });
+await helios.ready;
+
+await helios.loadNetwork(file, { format: "zxnet" });
+
+const blob = await helios.savePortableNetwork("zxnet", {
+  output: "blob",
+  includeVisualization: true,
+});
+```
+
+`includeVisualization: true` stores Helios visualization state in the portable
+network payload. Use it for user-facing documents; omit it for graph-only data
+exchange.
+
+## Python
+
+```python
+from helios_network import AttributeScope, AttributeType, Network, read_bxnet, read_zxnet
+
+network = Network(directed=True, node_capacity=3, edge_capacity=2)
+nodes = network.add_nodes(3)
+network.add_edges([(nodes[0], nodes[1]), (nodes[1], nodes[2])])
+network.define_attribute(AttributeScope.Node, "label", AttributeType.String, 1)
+network.nodes["label"] = ["left", "middle", "right"]
+
+network.save_zxnet("graph.zxnet", 6)
+network.save_bxnet("graph.bxnet")
+
+from_zx = read_zxnet("graph.zxnet")
+from_bx = read_bxnet("graph.bxnet")
+print(from_zx.node_count(), from_bx.node_count())  # 3 3
+```
+
+## Native C
+
+```c
+#include <helios/CXNetwork.h>
+#include <helios/CXNetworkBXNet.h>
+
+CXNetworkRef network = CXNewNetworkWithCapacity(CXTrue, 3, 2);
+CXIndex nodes[3];
+CXNetworkAddNodes(network, 3, nodes);
+CXEdge edges[2] = {{ nodes[0], nodes[1] }, { nodes[1], nodes[2] }};
+CXNetworkAddEdges(network, edges, 2, NULL);
+
+CXNetworkWriteZXNet(network, "graph.zxnet", 6);
+CXNetworkWriteBXNet(network, "graph.bxnet");
+
+CXNetworkRef restored = CXNetworkReadZXNet("graph.zxnet");
+CXFreeNetwork(restored);
+CXFreeNetwork(network);
+```
+
+## CLI
+
+Use the session ID printed by `helios session start` in place of `SESSION_ID` below.
+
+```sh
+helios inspect ./graph.zxnet --json
+helios session start --network ./graph.zxnet
+helios call SESSION_ID network.save --json '{"outputPath":"./graph.zxnet","includeVisualization":true}'
+```
 
 ## Format Layout
 
@@ -53,91 +146,3 @@ The footer starts with `ZXFOOTER`, contains a chunk directory, mirrors graph and
 attribute counts, and stores a CRC32 over the header plus chunk stream. A
 compatible reader should validate magic strings, version, chunk order, lengths,
 and CRC before trusting offsets.
-
-## JavaScript
-
-```js
-import HeliosNetwork from "helios-network";
-
-const network = await HeliosNetwork.create({ directed: true });
-const nodes = network.addNodes(3);
-network.addEdges([[nodes[0], nodes[1]], [nodes[1], nodes[2]]]);
-network.nodeAttribute("label", ["left", "middle", "right"]);
-
-await network.saveZXNet({ path: "./graph.zxnet", compressionLevel: 6 });
-await network.saveBXNet({ path: "./graph.bxnet" });
-
-const fromZx = await HeliosNetwork.fromZXNet("./graph.zxnet");
-const fromBx = await HeliosNetwork.fromBXNet("./graph.bxnet");
-```
-
-In a browser, use bytes or blobs instead of file paths:
-
-```js
-const bytes = await network.saveZXNet({ format: "uint8array" });
-const restored = await HeliosNetwork.fromZXNet(bytes);
-```
-
-## Helios Web
-
-```js
-import { Helios } from "helios-web";
-
-const helios = new Helios(network, { container: "#app", fileDrop: true });
-await helios.ready;
-
-await helios.loadNetwork(file, { format: "zxnet" });
-
-const blob = await helios.savePortableNetwork("zxnet", {
-  output: "blob",
-  includeVisualization: true,
-});
-```
-
-`includeVisualization: true` stores Helios visualization state in the portable
-network payload. Use it for user-facing documents; omit it for graph-only data
-exchange.
-
-## Python
-
-```python
-from helios_network import Network, read_bxnet, read_zxnet
-
-network = Network(directed=True, node_capacity=3, edge_capacity=2)
-nodes = network.add_nodes(3)
-network.add_edges([(nodes[0], nodes[1]), (nodes[1], nodes[2])])
-network.nodes["label"] = ["left", "middle", "right"]
-
-network.save_zxnet("graph.zxnet", compression=6)
-network.save_bxnet("graph.bxnet")
-
-from_zx = read_zxnet("graph.zxnet")
-from_bx = read_bxnet("graph.bxnet")
-```
-
-## Native C
-
-```c
-#include <helios/CXNetwork.h>
-#include <helios/CXNetworkBXNet.h>
-
-CXNetworkRef network = CXNewNetworkWithCapacity(CXTrue, 3, 2);
-CXIndex nodes[3];
-CXNetworkAddNodes(network, 3, nodes);
-
-CXNetworkWriteZXNet(network, "graph.zxnet", 6);
-CXNetworkWriteBXNet(network, "graph.bxnet");
-
-CXNetworkRef restored = CXNetworkReadZXNet("graph.zxnet");
-CXFreeNetwork(restored);
-CXFreeNetwork(network);
-```
-
-## CLI
-
-```sh
-helios inspect ./graph.zxnet --json
-helios session start --network ./graph.zxnet
-helios call <sessionId> network.save --json '{"outputPath":"./graph.zxnet","includeVisualization":true}'
-```
-

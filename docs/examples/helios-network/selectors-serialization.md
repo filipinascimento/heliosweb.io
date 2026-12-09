@@ -15,35 +15,31 @@ This example writes a numeric `score` attribute with the chainable writer API,
 then selects nodes and edges with query expressions. Query expressions can refer
 to node attributes, edge attributes, and endpoint attributes.
 
-```javascript sidecode title="Select Nodes And Edges With Queries" console=true render=false height=440
-//@BODY helios_network_selectors
-import HeliosNetwork from "helios-network";
+```javascript sidecode title="Select Nodes And Edges With Queries" console=true render=false height=345
+//@HEADER selector_example_graph
+import HeliosNetwork from 'helios-network';
 
 const network = await HeliosNetwork.create({ directed: true });
-const nodes = network.addNodes(5);
+registerCleanup(() => network.dispose());
+const [a, b, c, d] = network.addNodes(4);
+network.addEdges([[a, b], [b, c], [c, d]]);
+network
+  .nodeAttribute('label', ['Start', 'North', 'South', 'Finish'])
+  .nodeAttribute('score', [0.1, 0.4, 0.8, 0.7]);
 
-network.addEdges([
-  [nodes[0], nodes[1]],
-  [nodes[1], nodes[2]],
-  [nodes[2], nodes[3]],
-  [nodes[3], nodes[4]],
-  [nodes[0], nodes[4]],
-]);
-
-network.nodeAttribute('score', [0.1, 0.4, 0.8, 0.7, 0.2]);
-
+//@BODY helios_network_selectors
+// Match scores on nodes, then use the source score to match an edge.
 const highScoreNodes = network.selectNodes('score >= 0.5');
 const outgoingFromHighScore = network.selectEdges('$src.score >= 0.5');
-const seed = network.createNodeSelector([nodes[1]]);
-const neighbors = seed.neighbors({ mode: 'out', includeEdges: true });
+const labelOf = id => network.getNodeStringAttribute('label', id);
+console.log(`Stops scoring 0.5 or higher: ${Array.from(highScoreNodes, labelOf).join(', ')}`);
+console.log(`Trails leaving those stops: ${outgoingFromHighScore.length}`);
 
-console.log('score >= 0.5', Array.from(highScoreNodes));
-console.log('$src.score >= 0.5', Array.from(outgoingFromHighScore));
-console.log('neighbors from node 1', {
-  nodes: Array.from(neighbors.nodes),
-  edges: Array.from(neighbors.edges),
-});
-seed.dispose();
+// Start at North and follow one outgoing trail.
+const north = network.createNodeSelector([b]);
+const next = north.neighbors({ mode: 'out', includeEdges: true });
+console.log(`Next stop from North: ${Array.from(next.nodes, labelOf).join(', ')}`);
+north.dispose();
 ```
 
 ## Round Trip A Network Snapshot
@@ -51,31 +47,19 @@ seed.dispose();
 ZXNet is the compact Helios network format. This example saves a graph to a
 byte array, restores it, and then exports Node-Link JSON for interoperability.
 
-```javascript sidecode title="Round Trip A Network Snapshot" console=true render=false height=420
+```javascript sidecode title="Round Trip A Network Snapshot" console=true render=false height=315
+//@REF HEADER selector_example_graph
 //@BODY helios_network_serialization
-import HeliosNetwork from "helios-network";
-
-const network = await HeliosNetwork.create({ directed: false });
-const nodes = network.addNodes(6);
-
-network.addEdges([
-  [nodes[0], nodes[1]], [nodes[1], nodes[2]], [nodes[2], nodes[3]],
-  [nodes[3], nodes[4]], [nodes[4], nodes[5]], [nodes[5], nodes[0]],
-]);
-network.nodeAttribute('label', (_current, _id, ordinal) => `node-${ordinal}`);
-
+// Save the graph to bytes and load a fresh copy.
 const bytes = await network.saveZXNet({ format: 'uint8array', compressionLevel: 3 });
 const restored = await HeliosNetwork.fromZXNet(bytes);
-const nodeLink = await restored.saveNodeLinkJSON({ format: 'string' });
-const parsed = JSON.parse(nodeLink);
+registerCleanup(() => restored.dispose());
+console.log(`Restored: ${restored.nodeCount} stops and ${restored.edgeCount} trails`);
+console.log(`Restored label at node ${c}: ${restored.getNodeStringAttribute('label', c)}`);
 
-console.log(`zxnet bytes: ${bytes.byteLength}`);
-console.log({
-  restoredNodes: restored.nodeCount,
-  restoredEdges: restored.edgeCount,
-  nodeLinkNodes: parsed.nodes.length,
-  nodeLinkLinks: parsed.links.length,
-});
+// Node-Link JSON exposes the same trails in its links array.
+const nodeLink = await restored.saveNodeLinkJSON({ format: 'string' });
+console.log(`Trails in Node-Link JSON: ${JSON.parse(nodeLink).links.length}`);
 ```
 
 ## Handoff Into Helios Web

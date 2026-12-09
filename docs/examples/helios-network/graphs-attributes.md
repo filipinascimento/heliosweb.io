@@ -1,113 +1,72 @@
-# Graphs And Attributes
+# Graphs and attributes
 
-Helios Network is a WebAssembly-backed graph store. The graph topology lives in
-the WASM core, while the JavaScript wrapper provides ergonomic methods for
-building graphs, attaching attributes, querying data, and serializing snapshots.
+Create a graph, attach data to its nodes and edges, then read one value back. These examples run against the same WebAssembly-backed store Helios Web uses to draw a network.
 
-The examples on this page use the chainable attribute writer API. These helpers
-are the recommended default for application code because they define missing
-attributes, infer practical schemas, write values, and bump versions in one
-place.
+## Create a graph { #create-a-wasm-backed-graph }
 
-## Create A WASM-Backed Graph
+Four nodes form a directed chain. `addNodes` gives you the IDs to pass to `addEdges`. Use these IDs to refer to individual nodes even if you later delete some nodes.
 
-This first data example creates a directed graph, adds nodes and edges, and logs
-the allocated ids. Node and edge ids are stable integer identifiers; they are
-not necessarily the same thing as ordinal position in an active subset.
+```javascript sidecode title="Create a directed graph" console=true render=false height=260
+//@HEADER import_network
+import HeliosNetwork from 'helios-network';
 
-```javascript sidecode title="Create A WASM-Backed Graph" console=true render=false height=360
 //@BODY helios_network_js_creation
-import HeliosNetwork from "helios-network";
+const network = await HeliosNetwork.create({ directed: true });
+registerCleanup(() => network.dispose());
+const [a, b, c, d] = network.addNodes(4);
+network.addEdges([[a, b], [b, c], [c, d]]);
 
-const network = await HeliosNetwork.create({ directed: true, initialEdges: 5 });
-
-const nodes = network.addNodes(5);
-const edges = network.addEdges([
-  [nodes[0], nodes[1]],
-  [nodes[1], nodes[2]],
-  [nodes[2], nodes[3]],
-  [nodes[3], nodes[4]],
-  [nodes[0], nodes[4]],
-]);
-
-console.log({
-  directed: network.directed,
-  nodes: network.nodeCount,
-  edges: network.edgeCount,
-  nodeIds: Array.from(nodes),
-  edgeIds: Array.from(edges),
-});
+console.log('Graph: directed');
+console.log(`Nodes: ${network.nodeCount}`);
+console.log(`Edges: ${network.edgeCount}`);
 ```
 
-## Write Attributes With Chainable Helpers
+## Write attributes with chainable helpers
 
-The chainable writers accept scalars, arrays, typed arrays, callbacks, and
-multi-attribute records. By default, array-like values are indexed by active
-ordinal, which is the right behavior for most imported row data. Pass
-`{ indexBy: 'id' }` when your data array is keyed by graph id.
+Give the four nodes scores and labels and the three edges weights. An array supplies values in active-node order by default. Use `{ indexBy: 'id' }` for an array keyed by node ID. A callback receives the current value, entity ID, and active ordinal.
 
-```javascript sidecode title="Use Chainable Attributes" console=true render=false height=430
-//@BODY helios_network_attributes
-import HeliosNetwork from "helios-network";
-
+```javascript sidecode title="Use chainable attributes" console=true render=false height=345
+//@REF HEADER import_network
+//@HEADER chain_setup
 const network = await HeliosNetwork.create({ directed: true });
-const nodes = network.addNodes(4);
-const edges = network.addEdges([
-  [nodes[0], nodes[1]],
-  [nodes[1], nodes[2]],
-  [nodes[2], nodes[3]],
-]);
+registerCleanup(() => network.dispose());
+const [a, b, c, d] = network.addNodes(4);
+network.addEdges([[a, b], [b, c], [c, d]]);
 
+//@BODY helios_network_attributes
 network
   .nodeAttribute('score', [0.1, 0.4, 0.8, 0.7])
-  .nodeAttribute('label', (_current, _id, ordinal) => `node-${ordinal}`)
-  .edgeAttribute('weight', (_current, _id, ordinal) => 0.25 + ordinal * 0.25)
-  .networkAttribute('title', 'Attribute example');
+  .nodeAttribute('label', ['Start', 'North', 'South', 'Finish'])
+  .edgeAttribute('weight', (_current, _id, row) => 0.25 * (row + 1))
+  .networkAttribute('title', 'Trail network');
 
-console.log({
-  label: network.getNodeStringAttribute('label', nodes[2]),
-  scoreInfo: network.getNodeAttributeInfo('score'),
-  weightInfo: network.getEdgeAttributeInfo('weight'),
-  title: network.getNetworkStringAttribute('title'),
-});
+// A string getter reads the label for one node by ID.
+console.log(network.getNetworkStringAttribute('title'));
+console.log(`Third stop: ${network.getNodeStringAttribute('label', c)}`);
+console.log(`Stops scoring 0.5 or higher: ${network.selectNodes('score >= 0.5').length}`);
 ```
 
-## Write Multiple Attributes Together
+Give North a score of `0.6` to include it in the last count. The helper defines each missing attribute, infers its type from the values, and marks the attribute as updated.
 
-Use `nodeAttributes(...)` and `edgeAttributes(...)` when several attributes come
-from the same row. The callback receives the current value record, entity id,
-active ordinal, and the network instance. It can return an array aligned with
-the requested names or an object keyed by attribute name.
+## Write multiple attributes together
 
-```javascript sidecode title="Write Multiple Attributes" console=true render=false height=420
+When two values come from the same row, write them in one callback. Return an object keyed by attribute name or an array in the order you listed the names.
+
+```javascript sidecode title="Write attributes from each row" console=true render=false height=315
+//@REF HEADER import_network
+//@REF HEADER chain_setup
 //@BODY helios_network_multi_attributes
-import HeliosNetwork from "helios-network";
+const stops = [
+  { name: 'Start', elevation: 110 },
+  { name: 'North', elevation: 140 },
+  { name: 'South', elevation: 150 },
+  { name: 'Finish', elevation: 130 },
+];
 
-const network = await HeliosNetwork.create({ directed: false });
-const nodes = network.addNodes(6);
-const edges = network.addEdges([
-  [nodes[0], nodes[1]], [nodes[1], nodes[2]], [nodes[2], nodes[3]],
-  [nodes[3], nodes[4]], [nodes[4], nodes[5]], [nodes[5], nodes[0]],
-]);
+network.nodeAttributes(['name', 'elevation'], (_current, _id, row) => stops[row]);
 
-network
-  .nodeAttributes(['x', 'y'], (_current, _id, ordinal) => [
-    Math.cos(ordinal / nodes.length * Math.PI * 2),
-    Math.sin(ordinal / nodes.length * Math.PI * 2),
-  ])
-  .edgeAttributes(['capacity', 'visible'], (_current, _id, ordinal) => ({
-    capacity: 10 + ordinal,
-    visible: true,
-  }));
-
-console.log({
-  nodeAttributes: network.getNodeAttributeNames(),
-  edgeAttributes: network.getEdgeAttributeNames(),
-  xInfo: network.getNodeAttributeInfo('x'),
-  capacityInfo: network.getEdgeAttributeInfo('capacity'),
-  edgeCount: edges.length,
-});
+console.log(`Third stop: ${network.getNodeStringAttribute('name', c)}`);
+console.log(`Stops at or above 140 m: ${network.selectNodes('elevation >= 140').length}`);
 ```
 
-When writing a graph for visualization, these attributes can be used directly by
-Helios Web mappers, filters, labels, and selectors.
+Next, [select and save a graph](selectors-serialization.md) or [map its attributes to visual styles](../helios-web/attributes-mappers.md).

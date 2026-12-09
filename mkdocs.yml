@@ -6,10 +6,17 @@ docs_dir: docs
 site_dir: site/docs
 strict: true
 not_in_nav: |
-  examples/helios-web/transit-legend.md
-  examples/helios-web/build-dependencies.md
   examples/behaviors.md
   examples/persistence-save-restore.md
+  # Preserve published lesson URLs referenced by older examples and release notes.
+  examples/helios-web/*.md
+  examples/helios-network/*.md
+  examples/advanced/index.md
+  getting-started/index.md
+  getting-started/interactive.md
+  guides/behaviors.md
+  guides/persistence.md
+  guides/umap.md
   api/helios-web/*.md
   api/helios-network-js-wasm/*.md
   api/helios-network-python/*.md
@@ -37,8 +44,9 @@ theme:
         name: Switch to light mode
   features:
     - navigation.instant
-    - navigation.sections
     - navigation.tabs
+    - navigation.tabs.sticky
+    - navigation.footer
     - navigation.top
     - search.suggest
     - search.highlight
@@ -95,63 +103,72 @@ extra:
       link: https://github.com/filipinascimento/heliosweb.io
 
 nav:
-  - Start here:
-      - Welcome: index.md
-      - Open your network: getting-started/open-a-network.md
-      - Build a visualization: getting-started/index.md
-      - Installation: guides/installation.md
-      - Your first graph: getting-started/interactive.md
-  - Examples:
-      - Start Here: examples/index.md
-      - Helios Web:
-          - Learning path: examples/helios-web/index.md
-          - Draw a graph: examples/helios-web/basic.md
-          - Name and size nodes: examples/helios-web/attributes-mappers.md
-          - Color by category: examples/helios-web/category-colors.md
-          - Show direction and edge types: examples/helios-web/directed-edges.md
-          - Separate parallel edges and show loops: examples/helios-web/parallel-edges-and-loops.md
-          - Label selected nodes: examples/helios-web/interaction-labels.md
-          - Map label appearance: examples/helios-web/mapped-labels.md
-          - Find and frame nodes: examples/helios-web/find-nodes.md
-          - Layouts and filters: examples/helios-web/layouts-filters.md
-          - Save and export: examples/helios-web/persistence-export.md
-      - UMAP:
-          - Display fitted coordinates: examples/helios-web/umap.md
-          - Run a live layout: examples/helios-web/live-umap.md
-      - Advanced examples:
-          - Overview: examples/advanced/index.md
-          - Trace tributaries: examples/advanced/river-network.md
-          - Character network: showcases/character-network.md
-          - Touch controls and behaviors: examples/helios-web/mobile-custom.md
-          - Extension patterns: examples/helios-web/advanced-apis.md
-      - Data/API Examples:
-          - Guide: examples/helios-network/index.md
-          - Graphs And Attributes: examples/helios-network/graphs-attributes.md
-          - Selectors And Serialization: examples/helios-network/selectors-serialization.md
-          - Low-Level Buffer Access: examples/helios-network/buffer-access.md
-          - Language Bindings: examples/helios-network/language-bindings.md
   - Guides:
-      - Overview: guides/index.md
-      - UMAP embeddings:
-          - Explore and interpret a map: guides/umap.md
-          - Prepare your own data in Python: guides/umap-python.md
-      - Behaviors: guides/behaviors.md
-      - Data Formats:
-          - Overview: guides/data-formats/index.md
-          - BXNet And ZXNet: guides/data-formats/bxnet-zxnet.md
+      - First network: guides/index.md
+      - Network basics:
+          - Using Helios: index.md
+          - Open your own network: getting-started/open-a-network.md
+          - Define or import a network: guides/learn/network-data.md
+          - Install Helios in an app: guides/installation.md
+      - Layout: guides/learn/layout.md
+      - Mapping:
+          - Map numeric values: guides/learn/mapping-basics.md
+          - Categories, shapes and legends: guides/learn/mapping-categories.md
+          - Style edges and show direction: guides/learn/mapping-edges.md
+      - Explore the graph:
+          - Interactions: guides/learn/interactions.md
+          - Selection: guides/learn/selection.md
+          - Filters: guides/learn/filters.md
+          - Labels: guides/learn/labels.md
+          - Density: guides/learn/density.md
+          - Measure connections: guides/learn/metrics.md
+      - Save and export: guides/learn/export.md
+      - File formats:
+          - Choose a format: guides/data-formats/index.md
+          - BXNet and ZXNet: guides/data-formats/bxnet-zxnet.md
           - XNet: guides/data-formats/xnet.md
           - GML: guides/data-formats/gml.md
-          - graph-tool GT: guides/data-formats/gt.md
-          - Node-Link JSON: guides/data-formats/node-link-json.md
-      - Persistence: guides/persistence.md
-      - API Documentation Pipeline: guides/api-docs-pipeline.md
-      - Development And Contributing: guides/development.md
-  - Apps And Integrations:
-      - Overview: apps/index.md
-      - Helios CLI: apps/helios-cli.md
-      - Builder Skill: apps/helios-web-builder-skill.md
-      - Helios Widget: apps/helios-widget.md
-      - Helios Desktop: apps/helios-desktop.md
+          - Graph-tool GT: guides/data-formats/gt.md
+          - Node-link JSON: guides/data-formats/node-link-json.md
+      - Advanced features:
+          - Camera: guides/advanced/camera.md
+          - Behaviors: guides/advanced/behaviors.md
+          - Sessions and persistence: guides/advanced/sessions.md
+          - Rendering and effects: guides/advanced/effects.md
+          - Compare density fields: guides/advanced/density.md
+          - Tune a force layout: guides/advanced/layout.md
+      - Embeddings:
+          - Explore UMAP: guides/embeddings/umap.md
+          - Prepare a dataset in Python: guides/umap-python.md
+      - Tools and integrations:
+          - Choose a tool: apps/index.md
+          - Command line: apps/helios-cli.md
+          - Notebook widget: apps/helios-widget.md
+          - Desktop: apps/helios-desktop.md
+          - Builder skill: apps/helios-web-builder-skill.md
+  - Examples:
+      - Network gallery: examples/index.md
+      - Exploring real networks:
+          - Character communities: showcases/character-network.md
+          - Ties across a club split: showcases/karate-club.md
+          - Neighborhoods in Iris: showcases/iris-neighborhoods.md
+      - Build an exploration tool:
+          - Trace upstream connections: examples/advanced/river-network.md
+          - Touch controls and behaviors: examples/helios-web/mobile-custom.md
+  - Developer:
+      - The Helios Network library: guides/developer/graphs-attributes.md
+      - Working with graph data:
+          - Inspect and update attributes: examples/helios-network/graphs-attributes.md
+          - Selectors and serialization: guides/developer/selectors-serialization.md
+          - Low-level buffer access: guides/developer/buffer-access.md
+          - Language bindings: guides/developer/language-bindings.md
+      - Extend Helios:
+          - Custom behaviors: guides/developer/custom-behaviors.md
+          - Extension APIs: examples/helios-web/advanced-apis.md
+      - Contribute:
+          - Contributing: guides/developer/contributing.md
+          - Build and test the projects: guides/development.md
+          - Generate API documentation: guides/api-docs-pipeline.md
   - API Reference:
       - Overview: api/index.md
       - Helios Web:

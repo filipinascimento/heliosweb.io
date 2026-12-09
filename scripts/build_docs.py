@@ -248,7 +248,7 @@ def write_root_homepage(site_dir: Path, posts) -> None:
         <div class="actions">
           <a class="button primary" href="/app/">Launch app</a>
           <a class="button" href="/docs/">Read docs</a>
-          <a class="button" href="/docs/getting-started/">Quickstart</a>
+          <a class="button" href="/docs/guides/">First network</a>
           <a class="button" href="/docs/apps/helios-cli/#agentic-skill">CLI & Skills</a>
           <span class="button disabled" role="button" aria-disabled="true" tabindex="0" data-tooltip="Coming soon...">Desktop</span>
         </div>
@@ -277,7 +277,7 @@ def write_root_homepage(site_dir: Path, posts) -> None:
     <section>
       <h2>Build With Helios</h2>
       <p>Install `helios-network` and `helios-web`, then compose the renderer into your own application.</p>
-      <a href="/docs/getting-started/">Start the quickstart</a>
+      <a href="/docs/guides/">Build your first network</a>
     </section>
     <section>
       <h2>Use Other Hosts</h2>

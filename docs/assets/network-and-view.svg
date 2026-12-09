@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="228" viewBox="0 0 640 228" role="img" aria-labelledby="title desc">
+  <title id="title">The same citation network before and after mapping citation count to size</title>
+  <desc id="desc">In both views, Birch and Cedar each cite Ash. All papers begin the same size. In the second view Ash is larger because it receives two citations.</desc>
+  <rect width="640" height="228" rx="10" fill="#f2f6f8"/>
+  <path d="M320 16v196" stroke="#b6c9d1"/>
+  <defs>
+    <marker id="arrow" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M0 0 7 3.5 0 7" fill="#435663"/>
+    </marker>
+  </defs>
+  <g font-family="system-ui, sans-serif" text-anchor="middle" fill="#233642">
+    <g font-size="17" font-weight="600"><text x="160" y="32">One node per paper</text><text x="480" y="32">Size by incoming citations</text></g>
+    <g fill="none" stroke="#435663" stroke-width="2" marker-end="url(#arrow)">
+      <path d="M85 151 146 89"/><path d="M235 151 174 89"/>
+      <path d="M404 152 458 99"/><path d="M556 152 502 99"/>
+    </g>
+    <g fill="#358092" stroke="#204a56" stroke-width="2">
+      <circle cx="160" cy="76" r="14"/><circle cx="75" cy="162" r="14"/><circle cx="245" cy="162" r="14"/>
+      <circle cx="480" cy="76" r="27"/><circle cx="395" cy="162" r="9"/><circle cx="565" cy="162" r="9"/>
+    </g>
+    <g font-size="16">
+      <text x="160" y="114">Ash</text><text x="75" y="199">Birch</text><text x="245" y="199">Cedar</text>
+      <text x="480" y="124">Ash</text><text x="395" y="199">Birch</text><text x="565" y="199">Cedar</text>
+    </g>
+  </g>
+</svg>
