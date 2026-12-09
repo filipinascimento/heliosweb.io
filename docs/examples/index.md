@@ -20,7 +20,7 @@ Explore a network, then edit the code next to it to change what the view shows. 
 
     **[Inspect neighborhoods in an Iris embedding](../showcases/iris-neighborhoods.md)**
 
-    Compare three species in a saved UMAP layout and uncover the edges used to fit it.
+    Compare three species in a saved embedding, or [run the live UMAP](../guides/embeddings/umap.md) and watch the neighborhoods form.
 
 </div>
 

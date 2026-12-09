@@ -2,6 +2,8 @@
 
 ## Documentation for Helios Web 0.12
 
+- The UMAP guide opens with a live Iris embedding. Readers can refit the layout, inspect a flower, and reveal its neighborhood links.
+
 - The guides now begin with a working network and build from graph data and layouts to mapping, exploration, export, and advanced features. The Developer section covers graph storage, bindings, and extending Helios.
 - The UMAP, layout cooling, and citation diagrams adapt to narrow screens and the reader’s color theme.
 - The mapping guide introduces attributes and visual channels and includes a live, searchable gallery of the built-in colormaps.

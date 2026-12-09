@@ -1,6 +1,14 @@
 # Explore a UMAP embedding
 
-Can you identify the neighboring flowers from four measurements? Each point below is one of 150 iris specimens, with sepal length, sepal width, petal length, and petal width. The measurements were standardized before computing neighborhoods so that each feature had the same variance. Species names were kept for interpretation and left out of the fit. [Fisher’s Iris dataset, UCI Machine Learning Repository](https://doi.org/10.24432/C56C76). [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+Watch 150 iris flowers settle into a two-dimensional layout. Each point is one specimen. Its position comes from four measurements, and its color identifies the species. Click a flower to see its name, or turn on **Show neighbor links** to inspect its neighborhood. Choose **Refit layout** to start the same graph from fresh positions.
+
+<iframe class="iris-live-example" src="/docs/assets/umap/live.html" title="Live UMAP of 150 iris specimens"></iframe>
+
+[Open the live example on its own](../../assets/umap/live.html)
+
+## From measurements to neighbors
+
+The four inputs are sepal length, sepal width, petal length, and petal width. Each column was standardized before computing neighborhoods. Species names were left out of the fit. Look for the setosa group, then inspect the area where versicolor and virginica meet. [Fisher’s Iris dataset, UCI Machine Learning Repository](https://doi.org/10.24432/C56C76). [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
 
 UMAP first builds a weighted neighborhood graph from the feature matrix. An edge weight expresses how strongly the two rows are connected in that graph. A layout then gives each point coordinates in two dimensions. Start with close neighbors when interpreting the picture. The distances between separated clusters depend heavily on the layout.
 

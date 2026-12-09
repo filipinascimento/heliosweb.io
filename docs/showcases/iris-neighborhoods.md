@@ -47,6 +47,6 @@ showEdges.addEventListener('change', () => {
 
 Setosa sits apart from the other species in this view. A visible edge identifies a connection in the input graph. Pairs that are close on screen can also appear close because the embedding compresses four measurements into two coordinates.
 
-See [Display a fitted embedding](../guides/embeddings/umap.md) for the minimal viewer and the [Python UMAP guide](../guides/umap-python.md) to build a ZXNet file from your own feature matrix.
+To watch the same flowers arrange themselves from neighborhood weights, try the [live Iris UMAP](../guides/embeddings/umap.md). To build a ZXNet file from your own feature matrix, follow the [Python UMAP guide](../guides/umap-python.md).
 
 Data from R. A. Fisher (1936), via scikit-learn. Helios fits the embedding, exports its weighted neighborhood graph, and adds the species labels to ZXNet. [Iris dataset](https://doi.org/10.24432/C56C76) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)

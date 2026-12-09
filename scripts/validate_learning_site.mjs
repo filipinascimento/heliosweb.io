@@ -108,6 +108,24 @@ async function checkColormapExplorer(page) {
   assert.equal(await radios.count(), 0);
 }
 
+async function checkLiveIris(page) {
+  const demo = page.frameLocator('iframe[title="Live UMAP of 150 iris specimens"]');
+  const refit = demo.getByRole('button', { name: 'Refit layout' });
+  const edges = demo.getByRole('checkbox', { name: 'Show neighbor links' });
+  await refit.click();
+  await demo.getByRole('button', { name: 'Pause layout' }).click();
+  await demo.getByRole('button', { name: 'Run layout' }).waitFor();
+  const canvas = demo.locator('#view canvas').first();
+  const nodes = await canvas.screenshot();
+  assert.ok(hasDrawing(nodes), 'Live UMAP should draw the specimens');
+  await edges.check();
+  await page.waitForFunction(() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(() => resolve(true)))));
+  assert.notDeepEqual(await canvas.screenshot(), nodes, 'Showing neighbor links should change the drawing');
+  await edges.uncheck();
+  await refit.click();
+  await demo.getByRole('button', { name: 'Pause layout' }).waitFor();
+}
+
 async function checkLesson(browser, path) {
   const page = await browser.newPage({ viewport: { width: 1360, height: 860 } });
   const failures = [];
@@ -120,6 +138,7 @@ async function checkLesson(browser, path) {
   });
   try {
     await page.goto(base + path);
+    if (path === '/docs/guides/embeddings/umap/') await checkLiveIris(page);
     const panels = await page.locator('.sidecode[data-config]').all();
     for (const panel of panels) {
       const config = JSON.parse(await panel.getAttribute('data-config'));

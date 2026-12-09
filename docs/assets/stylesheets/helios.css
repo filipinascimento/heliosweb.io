@@ -972,3 +972,12 @@ html {
   border-top: 1px solid var(--helios-line);
 }
 .md-typeset .umap-layouts :is(dd, dt) { margin: 0; }
+
+.iris-live-example {
+  display: block;
+  width: 100%;
+  height: clamp(21rem, 55vh, 30rem);
+  border: 0;
+  color-scheme: light;
+}
+[data-md-color-scheme="slate"] .iris-live-example { color-scheme: dark; }
