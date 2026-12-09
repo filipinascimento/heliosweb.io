@@ -1,6 +1,8 @@
 # Build your first network
 
-A network describes things and the relationships between them. In a trail network, each **node** is a place and each **edge** is a trail joining two places. Helios Network stores those connections. Helios Web draws them and lets you explore the result.
+Helios Web is a JavaScript framework for building interactive network visualizations. You can embed a network in a web page or build your own exploration tool. If you already have a network file and want to explore it without writing code, [launch the Helios app](https://heliosweb.io/app/).
+
+In this guide you’ll build a trail map. Each **node** is a place and each **edge** is a trail joining two places. You’ll use Helios Network to store those connections and Helios Web to draw a map you can pan and zoom.
 
 ## Setup
 
