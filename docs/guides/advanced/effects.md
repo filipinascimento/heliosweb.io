@@ -152,14 +152,15 @@ const network = await HeliosNetwork.create();
 const positions = [];
 const routes = [];
 const edges = [];
+const halfSpan = 84;
 for (const [corridor, angle] of [0, Math.PI / 3, 2 * Math.PI / 3].entries()) {
   const tangent = [Math.cos(angle), Math.sin(angle)];
   const normal = [-tangent[1], tangent[0]];
   for (let lane = -3; lane <= 3; lane++) {
     const first = positions.length;
     positions.push(
-      [-110 * tangent[0] + lane * 9 * normal[0], -110 * tangent[1] + lane * 9 * normal[1], 0],
-      [110 * tangent[0] - lane * 5 * normal[0], 110 * tangent[1] - lane * 5 * normal[1], 0],
+      [-halfSpan * tangent[0] + lane * 9 * normal[0], -halfSpan * tangent[1] + lane * 9 * normal[1], 0],
+      [halfSpan * tangent[0] - lane * 6 * normal[0], halfSpan * tangent[1] - lane * 6 * normal[1], 0],
     );
     edges.push([first, first + 1]);
     routes.push(corridor);
@@ -170,7 +171,22 @@ network.addEdges(edges);
 network.nodeAttribute('_helios_visuals_position', positions, { type: 'float', dimension: 3 });
 network.edgeAttribute('corridor', routes);
 
-const helios = new Helios(network, { container, mode: '2d', layout: { type: 'static' } });
+const stage = document.createElement('div');
+stage.className = 'helios-layout-example';
+const viewport = document.createElement('div');
+const controls = document.createElement('label');
+controls.textContent = 'Blend mode ';
+const select = document.createElement('select');
+controls.append(select);
+const status = document.createElement('output');
+status.setAttribute('aria-live', 'polite');
+controls.append(status);
+stage.append(viewport, controls);
+container.append(stage);
+
+const helios = new Helios(network, {
+  container: viewport, mode: '2d', layout: { type: 'static' }, ui: false, quickControls: false,
+});
 registerCleanup(() => helios.destroy());
 await helios.ready;
 helios.background('#111b2e');
@@ -178,21 +194,11 @@ helios.legends({ enabled: false });
 helios.edgeAdaptiveQuality({ enabled: false });
 helios.edgeMapper.channel('color').from('corridor')
   .categorical([0, 1, 2], ['#ea6795', '#64cfeb', '#f8bb63']).done();
-helios.edgeMapper.channel('width').constant(4).done();
+helios.edgeMapper.channel('width').constant(10).done();
 helios.edgeMapper.channel('opacity').constant(0.36).done();
-helios.nodeSizeScale(0.26);
-helios.frameNetwork({ animate: false });
+helios.nodeSizeScale(0.9);
+helios.frameNetwork({ animate: false, paddingRatio: 0.12 });
 
-container.style.position = 'relative';
-const controls = document.createElement('label');
-controls.style.cssText = 'position:absolute; top:12px; left:48px; z-index:10; display:flex; gap:6px; flex-wrap:wrap; background:#fff; color:#222; padding:6px';
-controls.textContent = 'Blend mode';
-const select = document.createElement('select');
-controls.append(select);
-const status = document.createElement('output');
-status.setAttribute('aria-live', 'polite');
-controls.append(status);
-container.append(controls);
 //@BODY effects_edge_blending
 const modes = [
   ['Alpha', EdgeTransparencyMode.Alpha],
