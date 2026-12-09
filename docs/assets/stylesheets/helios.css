@@ -847,3 +847,38 @@ html {
     max-height: 12rem;
   }
 }
+
+.helios-layout-example {
+  display: grid;
+  grid-template-rows: minmax(0, 1fr) auto;
+  height: 100%;
+}
+
+.helios-layout-controls {
+  display: grid;
+  grid-auto-flow: row;
+  gap: 0.25rem;
+  padding: 0.35rem 0.6rem;
+  background: var(--md-default-bg-color);
+  color: var(--md-default-fg-color);
+  font-size: 0.7rem;
+}
+.helios-layout-controls:empty { display: none; }
+.helios-layout-controls:has(button) { display: flex; }
+
+.helios-layout-controls label {
+  display: grid;
+  grid-template-columns: 5em minmax(0, 1fr) 3em;
+  align-items: center;
+  gap: 0.4rem;
+}
+.helios-layout-controls output {
+  text-align: end;
+  font-variant-numeric: tabular-nums;
+}
+.helios-layout-controls button {
+  padding: 0.15rem 0.5rem;
+  border: 1px solid var(--helios-line);
+  border-radius: 0.2rem;
+  cursor: pointer;
+}

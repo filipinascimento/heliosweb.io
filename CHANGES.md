@@ -3,5 +3,6 @@
 ## Documentation for Helios Web 0.12
 
 - The guides now begin with a working network and build from graph data and layouts to mapping, exploration, export, and advanced features. The Developer section covers graph storage, bindings, and extending Helios.
+- The basic layout guide lets readers vary gravity, repulsion, attraction, and link distance on a six-page network, then reuse those settings in a JavaScript tool.
 - The examples gallery includes interactive views of character co-appearances, a karate club, and Iris neighborhoods.
 - Desktop documentation navigation stays in one row. The live editor stacks on small screens and wraps long console values.

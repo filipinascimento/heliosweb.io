@@ -1,105 +1,164 @@
 # Position nodes with a layout
 
-A layout assigns coordinates to nodes. It determines where you see each node, while edges still join the same endpoints. Use a force layout to explore relationships when you only have topology. Supply coordinates when position represents something specific, such as geography or a fitted embedding.
+A layout decides where each node sits. On a map of a website, two pages might appear close together because they link to each other, because they share neighbors, or because you gave them nearby coordinates. The line between the pages tells you whether a link exists.
 
-## Setup
+## Set up the network
 
-The examples draw the same four-page website as a directed network. **Header** supplies the data and the preview controls. You can compare a force layout and fixed coordinates while keeping the links the same.
+Each example uses the same six pages. **Guide** links to **API** and **FAQ**. **News** and **Archive** link to each other and form a separate pair. With no link joining the two groups, you can see which settings act along an edge and which act across the whole drawing.
 
-## Pause and resume a force layout
+The **Header** tab contains the network, labels, and preview controls. The **Body** tab contains the layout code. Drag a slider or focus it and use the arrow keys. Run the example again to restore its starting settings.
 
-A force layout updates positions as it runs. Use **Pause force layout** to hold the current positions, then use **Resume force layout** to let the nodes move again. You can still pan and zoom with the layout paused.
+## Pause the layout and inspect a link { #pause-and-resume-a-force-layout }
 
-```javascript sidecode title="Pause a running layout" height=390
-//@HEADER learn_layout_pause_setup
+Follow Guide’s three incident edges as the layout moves. Choose **Pause** and zoom in to read the labels. Choose **Resume** to let the pages move again. Zoom changes your view of those positions. Pausing holds the positions themselves.
+
+```javascript sidecode title="Pause and resume the website network" height=380
+//@HEADER learn_layout_graph
 import HeliosNetwork from 'helios-network';
 import { Helios } from 'helios-web';
 
 const network = await HeliosNetwork.create({ directed: true });
-const [home, guide, api, faq] = network.addNodes(4);
-network.addEdges([[home, guide], [guide, api], [guide, faq], [faq, home]]);
-network.nodeAttribute('name', ['Home', 'Guide', 'API', 'FAQ']);
+const [home, guide, api, faq, news, archive] = network.addNodes(6);
+network.addEdges([
+  [home, guide], [guide, api], [guide, faq], [faq, home],
+  [news, archive], [archive, news],
+]);
+network.nodeAttribute('name', ['Home', 'Guide', 'API', 'FAQ', 'News', 'Archive']);
 
-const helios = new Helios(network, { container, mode: '2d', quickControls: false });
-registerCleanup(() => helios.destroy());
-await helios.ready;
-helios.legends({ enabled: false });
-helios.labels({ mode: 'auto', source: 'name', minScreenRadiusPx: 0 });
+const stage = document.createElement('div');
+stage.className = 'helios-layout-example';
+const viewport = document.createElement('div');
+const controls = document.createElement('div');
+controls.className = 'helios-layout-controls';
+stage.append(viewport, controls);
+container.append(stage);
 
-container.style.position = 'relative';
-const toggle = document.createElement('button');
-toggle.className = 'helios-export-download';
-toggle.textContent = 'Pause force layout';
-container.append(toggle);
-
-//@BODY learn_layout_pause
-let running = true;
-toggle.addEventListener('click', () => {
-  if (running) helios.stopLayout();
-  else helios.startLayout();
-  running = !running;
-  toggle.textContent = running ? 'Pause force layout' : 'Resume force layout';
-});
-```
-
-## Preserve coordinates with a static layout
-
-A static layout uses the coordinates supplied on the network. The example starts from the same web-page links. Change API's vertical coordinate from `48` to `85` and run again. The API node moves farther from FAQ, and its link to Guide remains.
-
-```javascript sidecode title="Draw at supplied coordinates" height=390
-//@HEADER learn_layout_static_setup
-import HeliosNetwork from 'helios-network';
-import { Helios } from 'helios-web';
-
-const network = await HeliosNetwork.create({ directed: true });
-const [home, guide, api, faq] = network.addNodes(4);
-network.addEdges([[home, guide], [guide, api], [guide, faq], [faq, home]]);
-network.nodeAttribute('name', ['Home', 'Guide', 'API', 'FAQ']);
-
-async function prepareView(helios) {
-  registerCleanup(() => helios.destroy());
-  await helios.ready;
-  helios.legends({ enabled: false });
-  helios.frameNetwork({ animate: false });
-  helios.labels({ mode: 'auto', source: 'name', minScreenRadiusPx: 0 });
+async function openView(layout) {
+  const view = new Helios(network, { container: viewport, mode: '2d', layout, ui: false, quickControls: false });
+  registerCleanup(() => view.destroy());
+  await view.ready;
+  view.legends(false);
+  view.labels({ mode: 'auto', source: 'name', minScreenRadiusPx: 0 });
+  return view;
 }
 
+function button(name, action) {
+  const button = document.createElement('button');
+  button.textContent = name;
+  button.addEventListener('click', action);
+  controls.append(button);
+}
+
+//@BODY learn_layout_pause
+const helios = await openView({ type: 'gpu-force' });
+button('Pause', () => helios.stopLayout());
+button('Resume', () => helios.startLayout());
+```
+
+In your own tool, pass the layout when you create the view, for example `new Helios(network, { container, mode: '2d', layout: { type: 'gpu-force' } })`. Once the view is ready, `helios.behavior.layout` lets you change the forces in place. The following examples keep the zoom fixed as you adjust a force so you can see how far the nodes move.
+
+## Give neighboring pages more room { #tune-spacing-in-a-live-layout }
+
+Find **API** and **FAQ**. Guide links to both of them. There is no edge from API to FAQ. Raise **Repulsion** and watch the space between those two labels. Nearby nodes push apart even when they have no direct link. The links back to Guide keep the group together.
+
+```javascript sidecode title="Spread nearby pages apart" height=380
+//@REF HEADER learn_layout_graph
+//@HEADER learn_layout_sliders
+const helios = await openView({ type: 'gpu-force' });
+const layout = helios.behavior.layout;
+
+function slider(name, key, { min, max, step }, change) {
+  const label = document.createElement('label');
+  const input = document.createElement('input');
+  input.type = 'range';
+  input.setAttribute('aria-label', name);
+  Object.assign(input, { min, max, step, value: layout.parameter(key) });
+  const output = document.createElement('output');
+  output.value = input.value;
+  input.addEventListener('input', () => {
+    helios.cameraControls({ autoFit: false });
+    output.value = input.value;
+    change(input.valueAsNumber);
+  });
+  label.append(name, input, output);
+  controls.append(label);
+}
+//@BODY learn_layout_repulsion
+slider('Repulsion', 'kRepulsion', { min: 1, max: 12, step: 0.5 }, value => {
+  layout.parameter('kRepulsion', value);
+  layout.start();
+});
+```
+
+Try moving from 1 to 8 and back to 1. The same links remain, but the pages can settle in a different arrangement. In a larger network, try increasing repulsion when several neighbors around a hub are hard to distinguish.
+
+## Set the preferred length of a link
+
+Now follow the single connection from **Guide** to **API**. Think of it as a spring. **Link distance** changes the length the spring tries to reach. Increase the distance from 1 to 6, leaving **Attraction** alone. Then keep that distance and change attraction. Attraction controls how strongly linked pages pull toward their preferred separation. A third page pulling on Guide can keep the link from settling at that exact length.
+
+```javascript sidecode title="Compare link distance and attraction" height=410
+//@REF HEADER learn_layout_graph
+//@REF HEADER learn_layout_sliders
+//@BODY learn_layout_springs
+slider('Link distance', 'linkDistance', { min: 1, max: 8, step: 0.5 }, value => {
+  layout.parameter('linkDistance', value);
+  layout.start();
+});
+slider('Attraction', 'kAttraction', { min: 0.02, max: 2.02, step: 0.02 }, value => {
+  layout.parameter('kAttraction', value);
+  layout.start();
+});
+```
+
+Try a low attraction while the pages are crowded. Repulsion can now push linked pages farther apart. Return link distance to 1, then turn attraction back up and watch the stretched links shorten. These distances are in layout units. Zooming in makes the links look longer without changing their preferred length.
+
+## Bring separate groups closer with gravity
+
+Find **News** and **Archive**. Attraction can bring those two pages together, but there is no spring connecting them to Guide’s group. **Gravity** pulls nodes toward the layout center. Increase it from 0.001 to 0.08 and watch the gap between the groups. Their separation can shrink without adding a link. Lower gravity again to give the groups more room.
+
+```javascript sidecode title="Pull both groups toward the center" height=380
+//@REF HEADER learn_layout_graph
+//@REF HEADER learn_layout_sliders
+//@BODY learn_layout_gravity
+slider('Gravity', 'kGravity', { min: 0.001, max: 0.1, step: 0.001 }, value => {
+  layout.parameter('kGravity', value);
+  layout.start();
+});
+```
+
+On your own graph, start with the problem you can see. If neighbors pile up around a hub, try **repulsion**. If connected pairs need longer edges, try **link distance**. If whole groups spread too far across the canvas, try **gravity**. Change one setting at a time and give the layout a moment to respond.
+
+## Use the settings in your own tool
+
+Suppose the two groups are too far apart, but their labels crowd together when you turn up gravity. Try a little more repulsion as well. Pass the values you want to keep in the constructor so each new view starts with them.
+
+```javascript
+const helios = new Helios(network, {
+  container,
+  mode: '2d',
+  layout: { type: 'gpu-force', options: { kGravity: 0.02, kRepulsion: 4 } },
+});
+await helios.ready;
+```
+
+For an existing view, apply the same settings together with `helios.behavior.layout.parameters({ kGravity: 0.02, kRepulsion: 4 })`. Call `helios.startLayout()` if the view is paused. You can keep using the same network and camera.
+
+## Keep supplied coordinates fixed { #preserve-coordinates-with-a-static-layout }
+
+Sometimes a position is part of the data. Here the four documentation pages occupy the left side of a hand-drawn diagram and News and Archive occupy the right. Choose a static layout to preserve that arrangement. In the Body, change API’s vertical coordinate from 48 to 85 and run again. Only its supplied position changes. Its link to Guide follows it.
+
+```javascript sidecode title="Draw the same pages at chosen coordinates" height=380
+//@REF HEADER learn_layout_graph
 //@BODY learn_layout_static
 network.nodeAttribute('_helios_visuals_position', [
-  [-85, 0, 0], [0, 0, 0], [80, 48, 0], [80, -48, 0],
+  [-100, 0, 0], [-55, 0, 0], [-10, 48, 0], [-10, -48, 0],
+  [75, 20, 0], [110, -20, 0],
 ], { type: 'float', dimension: 3 });
 
-const helios = new Helios(network, { container, mode: '2d', layout: { type: 'static' } });
-await prepareView(helios);
+const helios = await openView({ type: 'static' });
+helios.frameNetwork({ animate: false });
 ```
 
-The position attribute has three components per node. In 2D, use `0` for the third component. Call `frameNetwork` to fit the resulting arrangement into the view.
+Provide one `[x, y, z]` triple per node. In 2D, use zero for `z`. This also works for a [saved embedding](../embeddings/umap.md). When comparing two versions of a graph, reuse the same coordinates and camera to make changes in the connections easier to spot.
 
-## Choose how position should behave
-
-| Use case | Layout choice |
-| --- | --- |
-| Explore a network where only links are known | Start with a force layout. Pause it before inspecting a dense junction. |
-| Reproduce a diagram exactly | Use a static layout with the diagram coordinates. Frame the result once. |
-| Compare two variants of the same graph | Use fixed coordinates if you need to separate changes in edges from movement. |
-| Visualize coordinates calculated from measurements | Load the fitted positions, then use a static layout. |
-
-### Tune spacing in a live layout
-
-In the GPU force layout, `kAttraction` draws linked nodes together and `kRepulsion` spreads nearby nodes apart. Start with the defaults and change one at a time. If the layout has settled, reheat it to see how the new forces behave from the current positions. The [force tuning guide](../advanced/layout.md) has a live comparison and shows how to configure cooling.
-
-Pan, zoom and `frameNetwork` adjust the camera. They leave the layout coordinates available for export and later use.
-
-Try changing the repulsion from 2.5 to 1 in this example. The simulation starts from the same website network. Inspect the gap between the two pages connected to Guide.
-
-```javascript sidecode title="Spread pages with stronger repulsion" height=390
-//@REF HEADER learn_layout_static_setup
-//@BODY learn_layout_repulsion
-const helios = new Helios(network, {
-  container, mode: '2d',
-  layout: { type: 'gpu-force', options: { kAttraction: 0.62, kRepulsion: 2.5 } },
-});
-await prepareView(helios);
-```
-
-For coordinates computed from a dataset, continue with [UMAP embeddings](../embeddings/umap.md). Next in this guide, [map data to size](mapping-basics.md).
+Next, [map a page attribute to node size or color](mapping-basics.md). To explore why a moving layout settles, continue with [forces, cooling, and reheating](../advanced/layout.md).

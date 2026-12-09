@@ -69,6 +69,21 @@ async function checkConsole(page) {
   assert.ok(await wrapped(), 'The desktop console should wrap a long unbroken value');
 }
 
+async function checkLayoutControls(page) {
+  await page.getByRole('button', { name: 'Pause', exact: true }).click();
+  await page.getByRole('button', { name: 'Resume', exact: true }).click();
+  for (const name of ['Repulsion', 'Link distance', 'Attraction', 'Gravity']) {
+    const slider = page.getByRole('slider', { name, exact: true });
+    const initial = await slider.inputValue();
+    await slider.press('ArrowRight');
+    const updated = await slider.inputValue();
+    assert.ok(Number(updated) > Number(initial), name + ' slider did not advance');
+    assert.equal(await slider.locator('..').locator('output').innerText(), updated);
+    await slider.press('ArrowLeft');
+    assert.equal(await slider.inputValue(), initial);
+  }
+}
+
 async function checkLesson(browser, path) {
   const page = await browser.newPage({ viewport: { width: 1360, height: 860 } });
   const failures = [];
@@ -97,6 +112,7 @@ async function checkLesson(browser, path) {
         await panel.locator('.sidecode__console-line').first().waitFor();
       }
     }
+    if (path === '/docs/guides/learn/layout/') await checkLayoutControls(page);
     failures.push(...await page.locator('.sidecode__console-line--error').allTextContents());
     assert.deepEqual(failures, [], path + ' reported runtime or asset errors');
     return panels.length;
