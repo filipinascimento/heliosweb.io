@@ -78,7 +78,7 @@ For a graph with hubs, use **Normalize by** to see how rescaling attraction by d
 
 Temperature, called **alpha** in code, controls the size of updates. It changes as the layout runs. Each step moves alpha toward `alphaTarget`. A higher `alphaDecay` gets there faster. With target zero and **Stop at min temp** enabled, the GPU force layout stops at the minimum temperature. A target above the minimum lets it keep making adjustments.
 
-![Two cooling curves start at alpha 1. The 0.07 curve reaches 0.02 in 54 updates and the 0.025 curve in 155 updates.](../../assets/guides/layout-cooling.png)
+--8<-- "cooling.html"
 
 The horizontal axis counts layout updates. How that translates into elapsed time depends on the renderer and the graph. The dots mark where cooling reaches the minimum and auto-stop takes effect.
 

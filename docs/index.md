@@ -2,7 +2,7 @@
 
 Use the Helios Web JavaScript framework to add an interactive network view to your own tools. In a citation network, for example, each paper is a node and each citation is a directed edge. The same paper can have a publication year, a subject, and a citation count. A layout places it on the screen. A mapping lets you use its attributes to choose its color, size, or label.
 
-![Birch and Cedar both cite Ash. Mapping citation count to size makes Ash the largest node while preserving the positions and edges.](assets/network-and-view.svg)
+--8<-- "citations.html"
 
 ## Build your first view
 

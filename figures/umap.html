@@ -1,0 +1,37 @@
+<figure class="guide-figure umap-method" aria-label="From iris measurements to a UMAP layout">
+  <div class="umap-stages">
+    <div>
+      <h3>Measure each flower</h3>
+      <svg viewBox="0 0 220 88" role="img" aria-label="First three iris specimens, with sepal and petal measurements in centimetres">
+        <g fill="currentColor" text-anchor="middle" font-family="inherit" font-size="13">
+          <text x="54" y="14">Sepal (L, W)</text><text x="162" y="14">Petal (L, W)</text>
+          <path d="M4 22h99m10 0h99" stroke="currentColor" opacity=".4"/>
+          <g font-variant-numeric="tabular-nums">
+            <text x="32" y="41">5.1</text><text x="76" y="41">3.5</text><text x="140" y="41">1.4</text><text x="184" y="41">0.2</text>
+            <text x="32" y="60">4.9</text><text x="76" y="60">3.0</text><text x="140" y="60">1.4</text><text x="184" y="60">0.2</text>
+            <text x="32" y="79">4.7</text><text x="76" y="79">3.2</text><text x="140" y="79">1.3</text><text x="184" y="79">0.2</text>
+          </g>
+        </g>
+      </svg>
+      <p>Each row gives sepal and petal length and width in centimetres. Standardize the columns before fitting UMAP.</p>
+    </div>
+    <div>
+      <h3>Connect nearby flowers</h3>
+      <svg viewBox="0 0 220 88" role="img" aria-label="A schematic neighborhood. Thicker lines indicate stronger connections.">
+        <g stroke="currentColor" fill="none" stroke-linecap="round">
+          <path d="M23 47 47 23 74 39 54 68 23 47 M134 53 159 24 188 38 170 68 134 53" stroke-width="2.5"/>
+          <path d="m47 23 7 45m105-44 11 44M74 39l60 14" stroke-width="1"/>
+        </g>
+        <g class="guide-figure-accent">
+          <circle cx="23" cy="47" r="5"/><circle cx="47" cy="23" r="5"/><circle cx="74" cy="39" r="5"/><circle cx="54" cy="68" r="5"/>
+          <circle cx="134" cy="53" r="5"/><circle cx="159" cy="24" r="5"/><circle cx="188" cy="38" r="5"/><circle cx="170" cy="68" r="5"/>
+        </g>
+      </svg>
+      <p>Each node represents a specimen. A larger edge weight means a stronger neighborhood connection.</p>
+    </div>
+  </div>
+  <dl class="umap-layouts">
+    <dt>Fixed layout</dt><dd>Fit positions in Python. Give Helios the resulting coordinates.</dd>
+    <dt>Live layout</dt><dd>Give Helios the weighted graph. It computes the positions as you watch.</dd>
+  </dl>
+</figure>

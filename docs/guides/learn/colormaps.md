@@ -82,4 +82,4 @@ for (const [collection, palettes] of Object.entries(colormaps)) {
 }
 ```
 
-The lookup ignores letter case but uses the registered name, including its prefix. For D3’s Viridis, use `interpolateViridis`. Passing `viridis` alone produces an unknown-colormap error.
+In Helios Web 0.12.0, use the registered name, including its prefix. For example, D3’s Viridis is `interpolateViridis`. The lookup ignores letter case.

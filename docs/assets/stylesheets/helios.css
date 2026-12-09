@@ -933,3 +933,42 @@ html {
     height: 24rem;
   }
 }
+
+.md-typeset .guide-figure {
+  color: var(--helios-ink);
+  margin: 1.5rem 0;
+  max-width: 38rem;
+  text-align: start;
+}
+.guide-figure svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.guide-figure-accent { fill: var(--helios-teal); }
+.umap-stages,
+.md-typeset .citation-comparison {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr));
+  gap: 1.25rem;
+}
+.md-typeset .guide-figure h3 {
+  margin: 0 0 .6rem;
+  font-size: .86rem;
+  font-weight: 600;
+}
+.citation-comparison svg { max-width: 14rem; }
+.umap-stages svg { max-width: 12rem; }
+.md-typeset .umap-stages p {
+  margin: .6rem 0 0;
+  color: var(--helios-muted);
+}
+.md-typeset .umap-layouts {
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  gap: .3rem .9rem;
+  margin: .85rem 0 0;
+  padding-top: .7rem;
+  border-top: 1px solid var(--helios-line);
+}
+.md-typeset .umap-layouts :is(dd, dt) { margin: 0; }

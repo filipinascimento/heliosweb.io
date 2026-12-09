@@ -8,7 +8,7 @@ UMAP first builds a weighted neighborhood graph from the feature matrix. An edge
 
 The examples are ready to run. To use an export locally, [set up Helios Web](../installation.md), serve the ZXNet file alongside your page, and load it with Helios Network. The Header tab contains the shared file loader. The first few bodies run a fresh layout or add one way to read it.
 
-![A feature matrix produces a weighted UMAP graph, which can be laid out in Python and displayed with fixed coordinates or laid out live in Helios.](../../assets/guides/umap-pipeline.png)
+--8<-- "umap.html"
 
 ## Run the weighted graph in the browser
 

@@ -77,6 +77,9 @@ markdown_extensions:
   - pymdownx.highlight:
       anchor_linenums: true
   - pymdownx.inlinehilite
+  - pymdownx.snippets:
+      base_path: [figures]
+      check_paths: true
   - pymdownx.details
   - pymdownx.superfences
   - pymdownx.tabbed:
