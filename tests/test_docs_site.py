@@ -38,6 +38,7 @@ def test_mkdocs_material_and_sidecode_are_configured():
     assert list(sections) == ["Guides", "Examples", "Developer", "API Reference", "Blog"]
     guides = sections["Guides"]
     assert guides[0] == {"First network": "guides/index.md"}
+    assert guides[1] == {"Create a JavaScript project": "guides/installation.md"}
     names = [next(iter(item)) for item in guides]
     assert names.index("Network basics") < names.index("Mapping") < names.index("Embeddings")
     mapping = next(item["Mapping"] for item in guides if "Mapping" in item)

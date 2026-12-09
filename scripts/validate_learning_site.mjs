@@ -108,6 +108,22 @@ async function checkColormapExplorer(page) {
   assert.equal(await radios.count(), 0);
 }
 
+async function checkBehaviorLifecycle(page) {
+  // The second example adds the detach button to its own readout.
+  const panel = page.locator('.sidecode').filter({ hasText: 'Check cleanup by detaching and reattaching' });
+  const readout = panel.locator('output');
+  const toggle = panel.getByRole('button', { name: /^(Attach|Detach) readout$/ });
+  const nodeClick = () => page.evaluate(() => { window.__helios.emit('node:click', { index: 1 }); });
+  await nodeClick();
+  assert.equal(await readout.textContent(), 'Clicked East');
+  await toggle.click();
+  await nodeClick();
+  assert.equal(await readout.textContent(), 'Readout is inactive');
+  await toggle.click();
+  await nodeClick();
+  assert.equal(await readout.textContent(), 'Clicked East');
+}
+
 async function checkLiveIris(page) {
   const demo = page.frameLocator('iframe[title="Live UMAP of 150 iris specimens"]');
   const refit = demo.getByRole('button', { name: 'Refit layout' });
@@ -155,6 +171,7 @@ async function checkLesson(browser, path) {
         await panel.locator('.sidecode__console-line').first().waitFor();
       }
     }
+    if (path === '/docs/guides/developer/custom-behaviors/') await checkBehaviorLifecycle(page);
     if (path === '/docs/guides/learn/colormaps/') await checkColormapExplorer(page);
     if (path === '/docs/guides/learn/layout/') await checkLayoutControls(page);
     failures.push(...await page.locator('.sidecode__console-line--error').allTextContents());

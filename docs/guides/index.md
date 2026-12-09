@@ -4,20 +4,21 @@ Helios Web is a JavaScript framework for building interactive network visualizat
 
 In this guide you’ll build a trail map. Each **node** is a place and each **edge** is a trail joining two places. You’ll use Helios Network to store those connections and Helios Web to draw a map you can pan and zoom.
 
-## Setup
+## Import Helios and choose where to run it
 
-The examples run here in the browser. The **Header** contains the package imports, and the **Body** is where you build and draw the network. Edit the Body and use **Run** to rerun the example.
+The first two lines in the editor below import the graph store and the renderer. `HeliosNetwork` is a default import. `Helios` is a named import, so it uses braces.
+
+The example runs here as written. For your own page, follow [Create a JavaScript project](installation.md). Choose [native browser modules](installation.md#cdn-or-static-esm) for a two-file page or [Vite](installation.md#browser-with-vite) to install the packages and build a deployable app.
 
 ## Connect four places
 
 Create the network, add four nodes, and use the returned node indices as the endpoints of three edges. All three trails meet at Lake. The `name` attribute gives each node a label. Drag the background to move the view and scroll to zoom.
 
 ```javascript sidecode title="Connect four places" height=390
-//@HEADER first_network_imports
+//@BODY learn_first_network
 import HeliosNetwork from 'helios-network';
 import { Helios } from 'helios-web';
 
-//@BODY learn_first_network
 const network = await HeliosNetwork.create();
 const [gate, lake, ridge, camp] = network.addNodes(4);
 network.addEdges([[gate, lake], [lake, ridge], [lake, camp]]);
@@ -29,6 +30,8 @@ await helios.ready;
 helios.legends({ enabled: false });
 helios.labels({ mode: 'auto', source: 'name', minScreenRadiusPx: 0 });
 ```
+
+`await HeliosNetwork.create()` gives you the graph to populate. `new Helios(network, { container })` mounts its view. Wait for `helios.ready` before configuring labels. The editor provides `container` and calls your registered cleanup when you rerun it. In a standalone page you supply the element with `document.querySelector`.
 
 ## Change a connection
 
@@ -46,8 +49,4 @@ Gate —— Lake —— Ridge
 
 `addNodes` returns the indices you pass to `addEdges`. Keep a reference to each index whenever you need to attach another relationship to the same place. Two nodes can sit close together in a layout even when there is no trail between them.
 
-## Put the example in your own page
-
-Open the example’s **Header** tab for both imports. Install [Helios Network and Helios Web](installation.md) and add an element with a height, such as `<div id="network" style="height: 400px"></div>`. Define `container` as `document.querySelector('#network')` before creating the view. Sidecode provides `container` and `registerCleanup` in these examples. In your application, call `helios.destroy()` when you remove the view. By default, this also disposes of its network.
-
-Next, [add attributes and import a network](learn/network-data.md).
+Continue with [creating a JavaScript project](installation.md) or [adding attributes and importing a network](learn/network-data.md).

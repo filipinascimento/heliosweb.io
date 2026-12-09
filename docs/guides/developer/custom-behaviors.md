@@ -1,6 +1,6 @@
 # Write a custom behavior
 
-A custom behavior packages something your application does across views. Attach it when the view is ready and register cleanup with the same object. This example puts a node’s name in a readout when clicked. Selection and labels still use their built-in behaviors.
+A custom behavior packages something your application does across views. Give the behavior an ID, register its type on each view that uses it, and let the view’s behavior manager own the active instance. This example puts a node’s name in a readout when clicked. Selection and labels still use their built-in behaviors.
 
 ## Setup
 
@@ -22,24 +22,34 @@ network.nodeAttribute('name', ['Source', 'East', 'West']);
 network.nodeAttribute('_helios_visuals_position', [
   [-60, 0, 0], [45, 35, 0], [45, -35, 0],
 ], { type: 'float', dimension: 3 });
-const helios = new Helios(network, { container, mode: '2d', layout: { type: 'static' } });
+const stage = document.createElement('div');
+stage.className = 'helios-layout-example';
+const viewport = document.createElement('div');
+const controls = document.createElement('div');
+controls.className = 'helios-layout-controls';
+stage.append(viewport, controls);
+container.append(stage);
+const helios = new Helios(network, { container: viewport, mode: '2d', layout: { type: 'static' } });
 registerCleanup(() => helios.destroy());
 await helios.ready;
 helios.frameNetwork({ animate: false });
 helios.labels({ source: 'name', mode: 'auto', minScreenRadiusPx: 0 });
-container.style.position = 'relative';
 const readout = document.createElement('output');
-readout.style.cssText = 'position:absolute; top:12px; left:48px; right:12px; z-index:10; background:white; color:#222; padding:6px';
 readout.textContent = 'Click a node';
-container.append(readout);
+controls.append(readout);
 //@BODY custom_click_listener
 class NodeReadout extends Behavior {
   static id = 'node-readout';
 
+  constructor(readout, options) {
+    super(options);
+    this.readout = readout;
+  }
+
   attach(context) {
     super.attach(context);
     const { helios } = context;
-    const { readout } = this.options;
+    const readout = this.readout;
     this.addCleanup(helios.on(EVENTS.NODE_CLICK, event => {
       const name = helios.network.getNodeStringAttribute('name', event.detail.index);
       readout.textContent = 'Clicked ' + name;
@@ -50,8 +60,9 @@ class NodeReadout extends Behavior {
     return this;
   }
 }
-helios.registerBehavior(NodeReadout.id, NodeReadout);
-helios.useBehavior(NodeReadout.id, { readout });
+// Each attachment gets a fresh instance bound to this view’s output element.
+helios.registerBehavior(NodeReadout.id, options => new NodeReadout(readout, options));
+helios.useBehavior(NodeReadout.id);
 ```
 
 ## Detach and reattach the listener
@@ -63,17 +74,16 @@ Click **Detach readout**, then click a node. Helios still selects the node and r
 //@REF BODY custom_click_listener
 //@HEADER custom_detach_button
 const toggle = document.createElement('button');
-toggle.style.cssText = 'position:absolute; bottom:12px; left:48px; z-index:10; background:white; color:#222; padding:6px';
 toggle.textContent = 'Detach readout';
 //@BODY custom_click_detach
-container.append(toggle);
+controls.append(toggle);
 toggle.addEventListener('click', () => {
   if (helios.behaviors.has(NodeReadout.id)) {
     helios.behaviors.detach(NodeReadout.id);
     readout.textContent = 'Readout is inactive';
     toggle.textContent = 'Attach readout';
   } else {
-    helios.useBehavior(NodeReadout.id, { readout });
+    helios.useBehavior(NodeReadout.id);
     readout.textContent = 'Click a node';
     toggle.textContent = 'Detach readout';
   }
@@ -82,6 +92,8 @@ toggle.addEventListener('click', () => {
 
 ## Keep options and application state scoped
 
-Give the behavior a stable ID. Pass instance-specific dependencies such as a readout element through its constructor options. If the behavior participates in persistence, override `serialize()` and `restore(snapshot)` to keep only the settings that can be expressed as data. The base implementation serializes its options, so a behavior with DOM references should return a snapshot that omits those references.
+The registry factory closes over the output element for this view. `NodeReadout` keeps the element as an instance field. The base class serializes `this.options`, so its snapshot contains ordinary configuration data and you can detach and reattach the readout without saving a DOM object.
 
-Use the existing selection behavior for selection changes and keep the readout focused on displaying the event. See the [Behavior API](../../api/helios-web/Behavior.md) and the guide to [composing built-in behaviors](../advanced/behaviors.md).
+If your behavior owns additional state, implement `serialize()` and `restore(snapshot)` as a pair. To expose individual settings to Helios’s state manager, implement `stateEntries()` with the defaults, getters, and setters for those settings. At attachment the behavior manager registers them under `behaviors.<id>`. At detachment it unregisters them and calls `detach()`. Destroying the view detaches all active behaviors.
+
+See the [Behavior base class](../../api/helios-web/Behavior.md), [BehaviorManager](../../api/helios-web/BehaviorManager.md), and [working with built-in behaviors](../advanced/behaviors.md).

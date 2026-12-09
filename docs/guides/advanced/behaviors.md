@@ -1,10 +1,29 @@
-# Compose interaction behaviors
+# Work with Helios behaviors
 
-Use [events](../../api/helios-web/Helios.md) to react to a click or a hover. Use a built-in behavior to change the interaction state. This lets a click, a search result, and a session restore all update the same selection and labels.
+In Helios Web, a behavior owns the state and operations for one feature of a view. App code and built-in panels can call the same behavior, including in an embed where the panels are hidden. For example, the selection behavior keeps track of the selected node and edge IDs. The labels behavior reads those states and draws the names. A toolbar button and a search box can both use the same selection instance.
 
-## Setup
+## How a view gets its behaviors
 
-The Header tab defines a four-node directed pipeline and initializes Helios. Use the matching [setup in your own page](../index.md), then apply each behavior after the view is ready.
+When you call `new Helios(network, options)`, Helios creates a **registry** of behavior types and a **manager** for that view’s active instances. By default it attaches these ten built-ins:
+
+| Area | Behavior IDs | What they manage |
+| --- | --- | --- |
+| Drawing and movement | `appearance`, `layout` | Rendering settings and the active layout |
+| Visual encodings | `mappers`, `labels`, `legends` | Attribute mappings, node labels, and their legends |
+| Exploration | `selection`, `hover`, `filters` | Selected elements, the current pointer target, and graph filters |
+| Application tools | `interface`, `exporter` | Controls and panels, and figure export |
+
+To set initial options for a built-in, pass them under its ID. This example starts with labels for selected nodes:
+
+```js
+const helios = new Helios(network, {
+  container,
+  behaviors: { labels: { mode: 'selected-only', source: 'name' } },
+});
+await helios.ready;
+```
+
+`helios.behavior.labels` and `helios.getBehavior('labels')` resolve the registered behavior and attach it if necessary. Use `helios.behaviors.get('labels')` when you only want to inspect what is attached. It returns the active instance or `null`. `helios.behaviors.entries()` lists the attached IDs and instances. To skip eager attachment at construction, pass `behaviors: false` for the default set or `behaviors: { hover: false }` for a single behavior. Its type stays registered and later code can still resolve it.
 
 ## Keep a selected label visible
 
@@ -13,7 +32,7 @@ Click Build or Test. Hover describes where the pointer is right now. Selection g
 ```javascript sidecode title="Label nodes through selection" height=420
 //@HEADER behavior_graph
 import HeliosNetwork from 'helios-network';
-import { EVENTS, Helios, SelectedEdgeDirection } from 'helios-web';
+import { Helios, SelectedEdgeDirection } from 'helios-web';
 
 const network = await HeliosNetwork.create({ directed: true });
 const [build, test, pack, deploy] = network.addNodes(4);
@@ -29,7 +48,8 @@ await helios.ready;
 helios.edgeDecoration('arrow');
 helios.frameNetwork({ animate: false });
 //@BODY behavior_labels
-helios.labels({ source: 'name', mode: 'selected-only', minScreenRadiusPx: 0 });
+const labels = helios.behavior.labels;
+labels.update({ source: 'name', mode: 'selected-only', minScreenRadiusPx: 0 });
 helios.behavior.selection.setNodeSelected(test, true);
 ```
 
@@ -49,36 +69,25 @@ helios.behavior.selection.update({
 
 In the app, use **Selection → Interaction → Connected Edges** and change **Edge direction**. Use a render filter when you want to hide other nodes and edges. See [layout and filtering](../../examples/helios-web/layouts-filters.md).
 
-## React to a hover without changing the selection
+## Save and restore one behavior’s settings
 
-Hover a node while Test stays selected. The status shows where the pointer is now. When the pointer leaves the node, the status clears and Test remains selected. This pattern also works for a sidebar that looks up additional details by node ID.
+Select a node so you can see its label. The example saves the labels behavior’s settings, switches to automatic labels, then restores the saved settings. Comment out the final line and run the example again to see the automatic mode. The graph and its selection are shared across these changes.
 
-```javascript sidecode title="Show hover details beside a selected node" height=420
+```javascript sidecode title="Restore the labels behavior’s settings" height=420
 //@REF HEADER behavior_graph
 //@REF BODY behavior_labels
-//@HEADER behavior_hover_output
-function makeReadout() {
-  container.style.position = 'relative';
-  const output = document.createElement('output');
-  output.style.cssText = 'position:absolute; top:12px; left:48px; z-index:10; background:white; color:#222; padding:6px';
-  output.textContent = 'Hover a node';
-  container.append(output);
-  return output;
-}
-//@BODY behavior_hover_details
-const status = makeReadout();
-
-registerCleanup(helios.on(EVENTS.NODE_HOVER_IN, event => {
-  const node = event.detail.index;
-  status.textContent = network.getNodeStringAttribute('name', node);
-}));
-registerCleanup(helios.on(EVENTS.NODE_HOVER_OUT, () => {
-  status.textContent = 'Hover a node';
-}));
+//@BODY behavior_restore
+const saved = labels.serialize();
+labels.update({ mode: 'auto' });
+labels.restore(saved);
 ```
 
-## Choose where to put an interaction
+For several behaviors, `helios.behaviors.serialize()` returns an object keyed by ID. `helios.behaviors.restore(snapshot)` passes each entry to the matching behavior, attaching a registered type if needed. These snapshots hold behavior state. To save the network and reopen a whole view, see [sessions and persistence](sessions.md).
 
-- A details panel that changes on hover can subscribe to `EVENTS.NODE_HOVER_IN` and `EVENTS.NODE_HOVER_OUT`. Hover updates as moving nodes pass under a stationary pointer.
-- A search result should call the selection behavior so it gets the same labels and styles as a clicked node. [Find and select nodes](../../examples/helios-web/find-nodes.md).
-- An interaction shared by several embeds can attach and clean up its own handlers in a [custom behavior](../developer/custom-behaviors.md).
+## Attach an application-specific behavior
+
+Register a constructor or factory with `helios.registerBehavior(id, factory)`, then call `helios.useBehavior(id, options)` to create and attach its instance. Calling `useBehavior` again with options updates the active instance. `helios.behaviors.detach(id)` runs its cleanup and removes that instance. Its registered type remains available for the next attachment.
+
+For a one-off response to a node click, subscribe with `helios.on(EVENTS.NODE_CLICK, handler)`. To give a feature its own attach/detach lifecycle, follow [Write a custom behavior](../developer/custom-behaviors.md). The example there lets you detach a click readout while the ordinary selection behavior keeps working.
+
+[Behavior manager source for 0.12.0](https://github.com/filipinascimento/helios-web/blob/v0.12.0/src/behaviors/BehaviorManager.js) · [Built-in registry](https://github.com/filipinascimento/helios-web/blob/v0.12.0/src/behaviors/index.js)

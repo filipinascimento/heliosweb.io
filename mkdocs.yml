@@ -78,7 +78,7 @@ markdown_extensions:
       anchor_linenums: true
   - pymdownx.inlinehilite
   - pymdownx.snippets:
-      base_path: [figures]
+      base_path: [figures, docs/assets]
       check_paths: true
   - pymdownx.details
   - pymdownx.superfences
@@ -108,11 +108,11 @@ extra:
 nav:
   - Guides:
       - First network: guides/index.md
+      - Create a JavaScript project: guides/installation.md
       - Network basics:
           - Using Helios: index.md
           - Open your own network: getting-started/open-a-network.md
           - Define or import a network: guides/learn/network-data.md
-          - Install Helios in an app: guides/installation.md
       - Layout: guides/learn/layout.md
       - Mapping:
           - Introduction and numeric mappings: guides/learn/mapping-basics.md

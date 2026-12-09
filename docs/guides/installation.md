@@ -1,40 +1,66 @@
-# Installation And Bundling
+# Create a JavaScript project
 
-Install Helios Web 0.12.0 and Helios Network 0.12.1 for a browser app. You can also import the hosted ESM bundles directly from a static page.
+Start with an empty folder. You’ll draw four places joined by three trails. Both versions use the same `main.js`. On a static page the browser looks up the imports in an **import map**. In a Vite project, Vite resolves those imports from **node_modules**. [Open the finished page](../assets/first-network/index.html).
 
-If you want to see the result before setting up a project, [run the first network in your browser](index.md). The Vite app below draws two nodes joined by an edge.
+## Write the graph and initialize the view
 
-## Create a browser app with Vite { #browser-with-vite }
+Save this file as **main.js** in your project folder. [Open the JavaScript source](../assets/first-network/main.js).
 
-```bash
-npm create vite@6 helios-app -- --template vanilla
-cd helios-app
-npm install helios-network helios-web
+```javascript
+--8<-- "first-network/main.js"
 ```
 
-`package.json` should be ESM:
+`HeliosNetwork` is the default export of the graph package. `await HeliosNetwork.create()` initializes the WebAssembly graph store. Use the indices returned by `addNodes` when adding edges. Here, the place named Lake is the common endpoint of three trails.
 
-```json
-{
-  "type": "module",
-  "scripts": {
-    "dev": "vite",
-    "build": "vite build",
-    "preview": "vite preview"
-  },
-  "dependencies": {
-    "helios-network": "^0.12.1",
-    "helios-web": "^0.12.0"
-  },
-  "devDependencies": {
-    "vite": "^6.4.6"
-  }
-}
+`Helios` is a named export of the visualization package. Its constructor takes the network and a DOM element with a height. `await helios.ready` waits for the view to initialize before you configure its labels and frame the network. In a component-based app, keep the instance and call `helios.destroy()` when you remove the component. By default this also disposes of its network. If your application owns and reuses that network, pass `disposeNetworkOnDestroy: false` when constructing the view.
+
+## Run it with native browser modules { #cdn-or-static-esm }
+
+Save **index.html** next to `main.js`. The import map gives the browser the URLs for the two package names used in your JavaScript. Put it before the module script. The graph element takes up 70% of the viewport height.
+
+```html
+--8<-- "first-network/index.html"
 ```
 
-In `vite.config.js`, keep the two packages out of Vite's development prebundler so their module workers resolve beside the installed bundles.
+Serve the folder over HTTP. For example, with Python installed, run this in the folder:
 
-```js
+```sh
+python3 -m http.server 8000
+```
+
+Open `http://localhost:8000/`. You should see Gate, Lake, Ridge, and Camp. Drag the background to pan and scroll to zoom. This two-file project uses the hosted Helios modules, which follow the website release. For worker-based layouts, serve worker assets from your application's origin. The Vite setup below bundles them with your app.
+
+## Run it with Vite { #browser-with-vite }
+
+Keep the same **main.js**. In the project folder, initialize npm, install the two Helios packages, and add Vite as a development dependency. These versions reproduce this guide.
+
+```sh
+npm init -y
+npm pkg set type=module scripts.dev=vite "scripts.build=vite build" "scripts.preview=vite preview"
+npm install --save-exact helios-network@0.12.1 helios-web@0.12.0
+npm install --save-dev --save-exact vite@6.4.6
+```
+
+Use this **index.html**. Vite resolves the bare imports in `main.js`, so the HTML only needs the graph container and a module entry.
+
+```html
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>My first Helios network</title>
+</head>
+<body>
+  <div id="network" style="height: 70vh"></div>
+  <script type="module" src="./main.js"></script>
+</body>
+</html>
+```
+
+Save **vite.config.js** alongside it. Excluding the two packages from development prebundling keeps their module-relative worker URLs pointed at the installed package assets.
+
+```javascript
 import { defineConfig } from 'vite';
 
 export default defineConfig({
@@ -42,36 +68,18 @@ export default defineConfig({
 });
 ```
 
-Replace the generated `index.html` with a container and module entry:
+Run `npm run dev` and open the local URL Vite prints. To check what you’ll deploy, stop the development server and run:
 
-```html
-<div id="app" style="width: 100vw; height: 100vh"></div>
-<script type="module" src="/src/main.js"></script>
+```sh
+npm run build
+npm run preview
 ```
 
-Replace `src/main.js`:
-
-```js
-import HeliosNetwork from "helios-network";
-import { Helios } from "helios-web";
-
-const network = await HeliosNetwork.create({ directed: false });
-network.addNodes(2);
-network.addEdges([[0, 1]]);
-
-const helios = new Helios(network, {
-  container: document.querySelector("#app"),
-});
-
-await helios.ready;
-helios.frameNetwork({ animate: false });
-```
-
-Start the app with `npm run dev`.
+Open the preview URL and check that Lake connects to the other three places. Deploy the contents of `dist/` to your static host. Commit `package-lock.json` so your next install can reproduce these versions with `npm ci`.
 
 ## Choose a browser renderer
 
-Helios prefers WebGPU and uses WebGL2 when the browser has no WebGPU adapter. A browser can also report an adapter and then fail to create a device. If the app shows a device error at startup, [open it with WebGL2](https://heliosweb.io/app/?renderer=webgl). This keeps the same graph controls and editable SVG export.
+For the first network, leave the renderer at its default. Helios asks for WebGPU and uses WebGL2 when the browser has no WebGPU adapter. Serve your deployed app over HTTPS so WebGPU can run in browsers that support it. Localhost works for development.
 
 ## Node.js Data Scripts
 
@@ -90,25 +98,6 @@ Node.js scripts still need ESM:
 ```json
 { "type": "module" }
 ```
-
-## CDN Or Static ESM
-
-A static page can import prebuilt ESM bundles:
-
-```html
-<div id="app" style="width: 100vw; height: 100vh"></div>
-<script type="module">
-  import HeliosNetwork from "https://heliosweb.io/docs/assets/vendor/helios/helios-network.js";
-  import { Helios } from "https://heliosweb.io/docs/assets/vendor/helios/helios-web.es.js";
-
-  const network = await HeliosNetwork.create();
-  network.addNodes(2);
-  network.addEdges([[0, 1]]);
-  new Helios(network, { container: document.querySelector("#app") });
-</script>
-```
-
-Serve the static page over HTTP so the browser can load the modules and workers. The hosted bundle URLs above track the Helios website. Use the npm packages and a lockfile to keep an application on a specific release.
 
 ## Local Checkout Development
 

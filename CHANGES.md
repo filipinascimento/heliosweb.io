@@ -2,6 +2,8 @@
 
 ## Documentation for Helios Web 0.12
 
+- The first guides show the package imports and how to run the same network with native modules or Vite. The behaviors guide covers registration, attachment, state, and cleanup.
+
 - The UMAP guide opens with a live Iris embedding. Readers can refit the layout, inspect a flower, and reveal its neighborhood links.
 
 - The guides now begin with a working network and build from graph data and layouts to mapping, exploration, export, and advanced features. The Developer section covers graph storage, bindings, and extending Helios.

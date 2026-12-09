@@ -6,7 +6,7 @@ Use the Helios Web JavaScript framework to add an interactive network view to yo
 
 ## Build your first view
 
-[Draw your first network](guides/index.md) in the live editor. From there, use the Guides menu to follow the same sequence you would use with your own data. Define nodes and edges, choose a layout, map attributes, and explore the result. Each lesson lets you edit the code and see what changes.
+[Draw your first network](guides/index.md) in the live editor. To run that view on your own page, [create a project with native modules or Vite](guides/installation.md). From there, use the Guides menu to follow the same sequence you would use with your own data. Define nodes and edges, choose a layout, map attributes, and explore the result. Each lesson lets you edit the code and see what changes.
 
 If you already have a project, jump to [loading network data](guides/learn/network-data.md), [mapping a number](guides/learn/mapping-basics.md), or [saving a figure](guides/learn/export.md).
 
