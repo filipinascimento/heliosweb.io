@@ -792,6 +792,14 @@ html {
   scrollbar-gutter: stable;
 }
 
+/* CodeMirror draws the insertion point and drag cursor with a border. */
+.sidecode .cm-editor .cm-cursor,
+.sidecode .cm-editor .cm-dropCursor {
+  border-left-color: var(--sidecode-editor-text);
+  border-left-width: 2px;
+  margin-left: -1px;
+}
+
 /* Console output is ordinary text. Preserve formatting while allowing
    JSON, long attribute values, and URLs to break inside a narrow pane. */
 .md-typeset .sidecode pre.sidecode__console {

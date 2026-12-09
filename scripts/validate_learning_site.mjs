@@ -70,6 +70,28 @@ async function checkConsole(page) {
   assert.ok(await wrapped(), 'The desktop console should wrap a long unbroken value');
 }
 
+async function checkEditorCaret(page) {
+  await page.emulateMedia({ colorScheme: 'dark' });
+  await page.goto(base + '/docs/guides/learn/initialize/');
+  const body = page.locator('[data-role="body-editor"]').first();
+  const editor = body.locator('.cm-content');
+  const caret = body.locator('.cm-cursor-primary');
+  for (const theme of ['slate', 'default', 'slate']) {
+    if (await page.locator('body').getAttribute('data-md-color-scheme') !== theme) {
+      await page.locator('[data-md-component="palette"] label:visible').click();
+    }
+    await page.waitForFunction(scheme => document.body.dataset.mdColorScheme === scheme, theme);
+    await editor.focus();
+    await editor.press('Home');
+    await caret.waitFor({ state: 'visible' });
+    const ink = await body.locator('.cm-editor').evaluate(el => getComputedStyle(el).color);
+    assert.equal(await caret.evaluate(el => getComputedStyle(el).borderLeftColor), ink);
+    const x = (await caret.boundingBox()).x;
+    await editor.press('ArrowRight');
+    await page.waitForFunction(x => document.querySelector('.cm-focused .cm-cursor-primary')?.getBoundingClientRect().x > x, x);
+  }
+}
+
 async function checkPlotFooters(scope) {
   const failures = await scope.locator('.helios-example-controls:not(:empty)').evaluateAll(footers =>
     footers.filter(footer => {
@@ -243,6 +265,7 @@ try {
       const page = await browser.newPage();
       await checkHeader(page);
       await checkConsole(page);
+      await checkEditorCaret(page);
       await checkForceButtons(page);
       console.log(engine.name() + ' passed desktop navigation, mobile drawer, console wrapping and example controls');
     } finally {
