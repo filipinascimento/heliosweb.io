@@ -8,7 +8,7 @@
 <dt>Kind</dt>
 <dd>symbol</dd>
 <dt>Source</dt>
-<dd>src/export/figureExport.js:9</dd>
+<dd>src/export/figureExport.js:10</dd>
 </dl>
 
 ## Description

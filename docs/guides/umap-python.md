@@ -3,7 +3,7 @@
 Install the optional UMAP dependencies in your Python environment.
 
 ```bash
-python -m pip install 'helios-network[umap]==0.11.1'
+python -m pip install 'helios-network[umap]==0.12.1'
 ```
 
 This example uses four flower measurements per observation. Replace `data.data` with your own numeric matrix, with one row per sample. Choose scaling and a distance metric appropriate for those features.

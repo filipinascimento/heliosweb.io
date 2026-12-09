@@ -33,7 +33,7 @@ def test_mkdocs_material_and_sidecode_are_configured():
     assert "assets/stylesheets/helios.css" in config["extra_css"]
     assert "assets/javascripts/api-search.js" in config["extra_javascript"]
     assert config["extra"]["homepage"] == "https://heliosweb.io/"
-    assert config["extra"]["version"]["default"] == "0.11.1"
+    assert config["extra"]["version"]["default"] == "0.12.0"
     start_pages = next(item["Start here"] for item in config["nav"] if "Start here" in item)
     assert {"Open your network": "getting-started/open-a-network.md"} in start_pages
     assert {"Your first graph": "getting-started/interactive.md"} in start_pages
@@ -67,6 +67,13 @@ def test_api_generator_emits_public_reference_pages():
     assert reference["schemaVersion"] == "1.0.0"
     assert "helios-web" in reference["packages"]
     assert any(symbol["name"] == "Helios" for symbol in reference["packages"]["helios-web"]["symbols"])
+    for name, member in {
+        "EdgeArrowHead": "EdgeArrowHead.Diamond",
+        "EdgeRouting": "EdgeRouting.Clockwise",
+        "FigureSvgMode": "FigureSvgMode.Vector",
+        "LabelOutlineColor": "LabelOutlineColor.AutoContrast",
+    }.items():
+        assert member in (DOCS_SITE / f"docs/api/helios-web/{name}.md").read_text(encoding="utf-8")
     assert (DOCS_SITE / "docs/api/helios-web/Helios.md").exists()
     assert (DOCS_SITE / "docs/api/helios-web/section-constants.md").exists()
     assert (DOCS_SITE / "docs/api/helios-web/section-behaviors.md").exists()

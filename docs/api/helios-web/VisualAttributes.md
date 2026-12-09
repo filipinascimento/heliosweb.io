@@ -8,7 +8,7 @@
 <dt>Kind</dt>
 <dd>class</dd>
 <dt>Source</dt>
-<dd>src/pipeline/VisualAttributes.js:169</dd>
+<dd>src/pipeline/VisualAttributes.js:159</dd>
 </dl>
 
 ## Description
@@ -151,7 +151,7 @@ export class VisualAttributes {
 
 <div class="helios-api-member-detail">
 
-<p class="helios-api-source">Source: <code>src/pipeline/VisualAttributes.js:345</code></p>
+<p class="helios-api-source">Source: <code>src/pipeline/VisualAttributes.js:348</code></p>
 <p>Set the network visual config setting.</p>
 <h4>Parameters</h4>
 <table class="helios-api-params">
@@ -174,7 +174,7 @@ export class VisualAttributes {
 
 <div class="helios-api-member-detail">
 
-<p class="helios-api-source">Source: <code>src/pipeline/VisualAttributes.js:770</code></p>
+<p class="helios-api-source">Source: <code>src/pipeline/VisualAttributes.js:750</code></p>
 <p>Configures or reads mark positions dirty.</p>
 </div>
 
@@ -184,7 +184,7 @@ export class VisualAttributes {
 
 <div class="helios-api-member-detail">
 
-<p class="helios-api-source">Source: <code>src/pipeline/VisualAttributes.js:875</code></p>
+<p class="helios-api-source">Source: <code>src/pipeline/VisualAttributes.js:855</code></p>
 <p>Seeds missing node positions with random values so downstream layouts/renderers always have finite coordinates to start with.</p>
 <h4>Parameters</h4>
 <table class="helios-api-params">
@@ -205,7 +205,7 @@ export class VisualAttributes {
 
 <div class="helios-api-member-detail">
 
-<p class="helios-api-source">Source: <code>src/pipeline/VisualAttributes.js:331</code></p>
+<p class="helios-api-source">Source: <code>src/pipeline/VisualAttributes.js:332</code></p>
 <p>Updates the mappers state on the current instance.</p>
 <h4>Parameters</h4>
 <table class="helios-api-params">
@@ -223,7 +223,7 @@ export class VisualAttributes {
 
 <div class="helios-api-member-detail">
 
-<p class="helios-api-source">Source: <code>src/pipeline/VisualAttributes.js:508</code></p>
+<p class="helios-api-source">Source: <code>src/pipeline/VisualAttributes.js:466</code></p>
 <p>Updates the node mapper state on the current instance.</p>
 <h4>Parameters</h4>
 <table class="helios-api-params">
@@ -237,11 +237,11 @@ export class VisualAttributes {
 
 <a id="method-applyedgemapper" class="helios-api-member-anchor"></a>
 
-### `applyEdgeMapper(mapper, visualConfig)`
+### `applyEdgeMapper(mapper, visualConfig, releaseDecorationBits = false)`
 
 <div class="helios-api-member-detail">
 
-<p class="helios-api-source">Source: <code>src/pipeline/VisualAttributes.js:566</code></p>
+<p class="helios-api-source">Source: <code>src/pipeline/VisualAttributes.js:538</code></p>
 <p>Updates the edge mapper state on the current instance.</p>
 <h4>Parameters</h4>
 <table class="helios-api-params">
@@ -249,6 +249,7 @@ export class VisualAttributes {
 <tbody>
 <tr><td class="helios-api-param-name"><code>mapper</code></td><td class="helios-api-param-type"></td><td class="helios-api-param-attributes"></td><td class="helios-api-param-default"></td><td class="helios-api-param-description">Value passed to <code>applyEdgeMapper</code>.</td></tr>
 <tr><td class="helios-api-param-name"><code>visualConfig</code></td><td class="helios-api-param-type"></td><td class="helios-api-param-attributes"></td><td class="helios-api-param-default"></td><td class="helios-api-param-description">Value passed to <code>applyEdgeMapper</code>.</td></tr>
+<tr><td class="helios-api-param-name"><code>releaseDecorationBits</code></td><td class="helios-api-param-type"></td><td class="helios-api-param-attributes">optional</td><td class="helios-api-param-default"><code>false</code></td><td class="helios-api-param-description">Value passed to <code>applyEdgeMapper</code>.</td></tr>
 </tbody>
 </table>
 </div>
@@ -273,7 +274,7 @@ export class VisualAttributes {
 
 <div class="helios-api-member-detail">
 
-<p class="helios-api-source">Source: <code>src/pipeline/VisualAttributes.js:1389</code></p>
+<p class="helios-api-source">Source: <code>src/pipeline/VisualAttributes.js:1311</code></p>
 <p>Read or set the resolve edge color pair setting.</p>
 <h4>Parameters</h4>
 <table class="helios-api-params">
@@ -427,7 +428,7 @@ helios.resolveEdgeColorPair(1);
 
 <div class="helios-api-member-detail">
 
-<p class="helios-api-source">Source: <code>src/pipeline/VisualAttributes.js:354</code></p>
+<p class="helios-api-source">Source: <code>src/pipeline/VisualAttributes.js:357</code></p>
 <p>Configures or reads build visual constant config.</p>
 <h4>Parameters</h4>
 <table class="helios-api-params">
@@ -445,7 +446,7 @@ helios.resolveEdgeColorPair(1);
 
 <div class="helios-api-member-detail">
 
-<p class="helios-api-source">Source: <code>src/pipeline/VisualAttributes.js:362</code></p>
+<p class="helios-api-source">Source: <code>src/pipeline/VisualAttributes.js:365</code></p>
 <p>Configures or reads build node constant config.</p>
 <h4>Parameters</h4>
 <table class="helios-api-params">
@@ -462,7 +463,7 @@ helios.resolveEdgeColorPair(1);
 
 <div class="helios-api-member-detail">
 
-<p class="helios-api-source">Source: <code>src/pipeline/VisualAttributes.js:383</code></p>
+<p class="helios-api-source">Source: <code>src/pipeline/VisualAttributes.js:389</code></p>
 <p>Configures or reads build edge constant config.</p>
 <h4>Parameters</h4>
 <table class="helios-api-params">
@@ -480,7 +481,7 @@ helios.resolveEdgeColorPair(1);
 
 <div class="helios-api-member-detail">
 
-<p class="helios-api-source">Source: <code>src/pipeline/VisualAttributes.js:426</code></p>
+<p class="helios-api-source">Source: <code>src/pipeline/VisualAttributes.js:443</code></p>
 <p>Configures or reads augment edge source config.</p>
 <h4>Parameters</h4>
 <table class="helios-api-params">
@@ -498,7 +499,7 @@ helios.resolveEdgeColorPair(1);
 
 <div class="helios-api-member-detail">
 
-<p class="helios-api-source">Source: <code>src/pipeline/VisualAttributes.js:638</code></p>
+<p class="helios-api-source">Source: <code>src/pipeline/VisualAttributes.js:628</code></p>
 <p>Configures or reads ensure visual attributes for config.</p>
 <h4>Parameters</h4>
 <table class="helios-api-params">
@@ -517,7 +518,7 @@ helios.resolveEdgeColorPair(1);
 
 <div class="helios-api-member-detail">
 
-<p class="helios-api-source">Source: <code>src/pipeline/VisualAttributes.js:687</code></p>
+<p class="helios-api-source">Source: <code>src/pipeline/VisualAttributes.js:667</code></p>
 <p>Configures or reads ensure attributes.</p>
 </div>
 
@@ -527,7 +528,7 @@ helios.resolveEdgeColorPair(1);
 
 <div class="helios-api-member-detail">
 
-<p class="helios-api-source">Source: <code>src/pipeline/VisualAttributes.js:693</code></p>
+<p class="helios-api-source">Source: <code>src/pipeline/VisualAttributes.js:673</code></p>
 <p>Configures or reads bump node attributes.</p>
 </div>
 
@@ -537,7 +538,7 @@ helios.resolveEdgeColorPair(1);
 
 <div class="helios-api-member-detail">
 
-<p class="helios-api-source">Source: <code>src/pipeline/VisualAttributes.js:720</code></p>
+<p class="helios-api-source">Source: <code>src/pipeline/VisualAttributes.js:700</code></p>
 <p>Configures or reads bump edge attributes.</p>
 </div>
 
@@ -547,7 +548,7 @@ helios.resolveEdgeColorPair(1);
 
 <div class="helios-api-member-detail">
 
-<p class="helios-api-source">Source: <code>src/pipeline/VisualAttributes.js:778</code></p>
+<p class="helios-api-source">Source: <code>src/pipeline/VisualAttributes.js:758</code></p>
 <p>Initializes basic node visuals. Can be re-used whenever nodes are added.</p>
 <h4>Parameters</h4>
 <table class="helios-api-params">
@@ -568,7 +569,7 @@ helios.applyNodeDefaults([0, 1, 2]);
 
 <div class="helios-api-member-detail">
 
-<p class="helios-api-source">Source: <code>src/pipeline/VisualAttributes.js:835</code></p>
+<p class="helios-api-source">Source: <code>src/pipeline/VisualAttributes.js:815</code></p>
 <p>Initializes basic edge visuals. Can be re-used whenever edges are added.</p>
 <h4>Parameters</h4>
 <table class="helios-api-params">
@@ -589,7 +590,7 @@ helios.applyEdgeDefaults([0, 1, 2]);
 
 <div class="helios-api-member-detail">
 
-<p class="helios-api-source">Source: <code>src/pipeline/VisualAttributes.js:981</code></p>
+<p class="helios-api-source">Source: <code>src/pipeline/VisualAttributes.js:961</code></p>
 <p>Configures or reads ensure node attribute.</p>
 <h4>Parameters</h4>
 <table class="helios-api-params">
@@ -608,7 +609,7 @@ helios.applyEdgeDefaults([0, 1, 2]);
 
 <div class="helios-api-member-detail">
 
-<p class="helios-api-source">Source: <code>src/pipeline/VisualAttributes.js:1043</code></p>
+<p class="helios-api-source">Source: <code>src/pipeline/VisualAttributes.js:1023</code></p>
 <p>Configures or reads ensure edge attribute.</p>
 <h4>Parameters</h4>
 <table class="helios-api-params">
@@ -621,32 +622,13 @@ helios.applyEdgeDefaults([0, 1, 2]);
 </table>
 </div>
 
-<a id="method-ensurenodetoedgeattribute" class="helios-api-member-anchor"></a>
-
-### `ensureNodeToEdgeAttribute(sourceName, edgeName, sourceDimension)`
-
-<div class="helios-api-member-detail">
-
-<p class="helios-api-source">Source: <code>src/pipeline/VisualAttributes.js:1105</code></p>
-<p>Configures or reads ensure node to edge attribute.</p>
-<h4>Parameters</h4>
-<table class="helios-api-params">
-<thead><tr><th>Name</th><th>Type</th><th>Attributes</th><th>Default</th><th>Description</th></tr></thead>
-<tbody>
-<tr><td class="helios-api-param-name"><code>sourceName</code></td><td class="helios-api-param-type"></td><td class="helios-api-param-attributes"></td><td class="helios-api-param-default"></td><td class="helios-api-param-description">Attribute or API identifier.</td></tr>
-<tr><td class="helios-api-param-name"><code>edgeName</code></td><td class="helios-api-param-type"></td><td class="helios-api-param-attributes"></td><td class="helios-api-param-default"></td><td class="helios-api-param-description">Attribute or API identifier.</td></tr>
-<tr><td class="helios-api-param-name"><code>sourceDimension</code></td><td class="helios-api-param-type"></td><td class="helios-api-param-attributes"></td><td class="helios-api-param-default"></td><td class="helios-api-param-description">Value passed to <code>ensureNodeToEdgeAttribute</code>.</td></tr>
-</tbody>
-</table>
-</div>
-
 <a id="method-collectattributenames" class="helios-api-member-anchor"></a>
 
-### `collectAttributeNames(mapper, mode)`
+### `collectAttributeNames(mapper, mode, channels = mapper.channels)`
 
 <div class="helios-api-member-detail">
 
-<p class="helios-api-source">Source: <code>src/pipeline/VisualAttributes.js:1163</code></p>
+<p class="helios-api-source">Source: <code>src/pipeline/VisualAttributes.js:1085</code></p>
 <p>Configures or reads collect attribute names.</p>
 <h4>Parameters</h4>
 <table class="helios-api-params">
@@ -654,6 +636,7 @@ helios.applyEdgeDefaults([0, 1, 2]);
 <tbody>
 <tr><td class="helios-api-param-name"><code>mapper</code></td><td class="helios-api-param-type"></td><td class="helios-api-param-attributes"></td><td class="helios-api-param-default"></td><td class="helios-api-param-description">Value passed to <code>collectAttributeNames</code>.</td></tr>
 <tr><td class="helios-api-param-name"><code>mode</code></td><td class="helios-api-param-type"><code>string</code></td><td class="helios-api-param-attributes"></td><td class="helios-api-param-default"></td><td class="helios-api-param-description">Mode for this operation.</td></tr>
+<tr><td class="helios-api-param-name"><code>channels</code></td><td class="helios-api-param-type"></td><td class="helios-api-param-attributes">optional</td><td class="helios-api-param-default"><code>mapper.channels</code></td><td class="helios-api-param-description">Value passed to <code>collectAttributeNames</code>.</td></tr>
 </tbody>
 </table>
 </div>
@@ -664,7 +647,7 @@ helios.applyEdgeDefaults([0, 1, 2]);
 
 <div class="helios-api-member-detail">
 
-<p class="helios-api-source">Source: <code>src/pipeline/VisualAttributes.js:1189</code></p>
+<p class="helios-api-source">Source: <code>src/pipeline/VisualAttributes.js:1111</code></p>
 <p>Configures or reads resolve node attribute buffers.</p>
 <h4>Parameters</h4>
 <table class="helios-api-params">
@@ -681,7 +664,7 @@ helios.applyEdgeDefaults([0, 1, 2]);
 
 <div class="helios-api-member-detail">
 
-<p class="helios-api-source">Source: <code>src/pipeline/VisualAttributes.js:1209</code></p>
+<p class="helios-api-source">Source: <code>src/pipeline/VisualAttributes.js:1131</code></p>
 <p>Configures or reads resolve edge attribute buffers.</p>
 <h4>Parameters</h4>
 <table class="helios-api-params">
@@ -698,7 +681,7 @@ helios.applyEdgeDefaults([0, 1, 2]);
 
 <div class="helios-api-member-detail">
 
-<p class="helios-api-source">Source: <code>src/pipeline/VisualAttributes.js:1228</code></p>
+<p class="helios-api-source">Source: <code>src/pipeline/VisualAttributes.js:1150</code></p>
 <p>Configures or reads build attribute object.</p>
 <h4>Parameters</h4>
 <table class="helios-api-params">
@@ -716,7 +699,7 @@ helios.applyEdgeDefaults([0, 1, 2]);
 
 <div class="helios-api-member-detail">
 
-<p class="helios-api-source">Source: <code>src/pipeline/VisualAttributes.js:1248</code></p>
+<p class="helios-api-source">Source: <code>src/pipeline/VisualAttributes.js:1170</code></p>
 <p>Configures or reads build edge attribute object.</p>
 <h4>Parameters</h4>
 <table class="helios-api-params">
@@ -734,7 +717,7 @@ helios.applyEdgeDefaults([0, 1, 2]);
 
 <div class="helios-api-member-detail">
 
-<p class="helios-api-source">Source: <code>src/pipeline/VisualAttributes.js:1252</code></p>
+<p class="helios-api-source">Source: <code>src/pipeline/VisualAttributes.js:1174</code></p>
 <p>Configures or reads write node visuals.</p>
 <h4>Parameters</h4>
 <table class="helios-api-params">
@@ -753,7 +736,7 @@ helios.applyEdgeDefaults([0, 1, 2]);
 
 <div class="helios-api-member-detail">
 
-<p class="helios-api-source">Source: <code>src/pipeline/VisualAttributes.js:1285</code></p>
+<p class="helios-api-source">Source: <code>src/pipeline/VisualAttributes.js:1207</code></p>
 <p>Configures or reads write edge visuals.</p>
 <h4>Parameters</h4>
 <table class="helios-api-params">
@@ -772,7 +755,7 @@ helios.applyEdgeDefaults([0, 1, 2]);
 
 <div class="helios-api-member-detail">
 
-<p class="helios-api-source">Source: <code>src/pipeline/VisualAttributes.js:1321</code></p>
+<p class="helios-api-source">Source: <code>src/pipeline/VisualAttributes.js:1243</code></p>
 <p>Read or set the to rgba setting.</p>
 <h4>Parameters</h4>
 <table class="helios-api-params">
@@ -795,7 +778,7 @@ helios.toRgba(1);
 
 <div class="helios-api-member-detail">
 
-<p class="helios-api-source">Source: <code>src/pipeline/VisualAttributes.js:1410</code></p>
+<p class="helios-api-source">Source: <code>src/pipeline/VisualAttributes.js:1332</code></p>
 <p>Read or set the resolve edge scalar pair setting.</p>
 <h4>Parameters</h4>
 <table class="helios-api-params">
@@ -818,7 +801,7 @@ helios.resolveEdgeScalarPair(true);
 
 <div class="helios-api-member-detail">
 
-<p class="helios-api-source">Source: <code>src/pipeline/VisualAttributes.js:1484</code></p>
+<p class="helios-api-source">Source: <code>src/pipeline/VisualAttributes.js:1406</code></p>
 <p>Configures or reads write edge defaults.</p>
 <h4>Parameters</h4>
 <table class="helios-api-params">
@@ -841,7 +824,7 @@ helios.resolveEdgeScalarPair(true);
 
 <div class="helios-api-member-detail">
 
-<p class="helios-api-source">Source: <code>src/pipeline/VisualAttributes.js:1511</code></p>
+<p class="helios-api-source">Source: <code>src/pipeline/VisualAttributes.js:1433</code></p>
 <p>Configures or reads with buffer access.</p>
 <h4>Parameters</h4>
 <table class="helios-api-params">
@@ -858,6 +841,6 @@ helios.resolveEdgeScalarPair(true);
 
 <div class="helios-api-member-detail">
 
-<p class="helios-api-source">Source: <code>src/pipeline/VisualAttributes.js:1531</code></p>
+<p class="helios-api-source">Source: <code>src/pipeline/VisualAttributes.js:1453</code></p>
 <p>Configures or reads flush pending attribute bumps.</p>
 </div>

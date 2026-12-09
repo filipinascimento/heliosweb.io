@@ -8,7 +8,7 @@
 <dt>Kind</dt>
 <dd>method</dd>
 <dt>Source</dt>
-<dd>src/js/HeliosNetwork.js:6266</dd>
+<dd>src/js/HeliosNetwork.js:6335</dd>
 </dl>
 
 ## Description

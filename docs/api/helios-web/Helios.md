@@ -8,7 +8,7 @@
 <dt>Kind</dt>
 <dd>class</dd>
 <dt>Source</dt>
-<dd>src/Helios.js:2387</dd>
+<dd>src/Helios.js:2394</dd>
 </dl>
 
 ## Description
@@ -49,7 +49,7 @@ export class Helios extends EventTarget {
 <tr><td class="helios-api-param-name"><span class="helios-api-param-nested" title="options.startup.layoutDurationMs"><span aria-hidden="true">|</span><code>layoutDurationMs</code></span></td><td class="helios-api-param-type"><code>number</code></td><td class="helios-api-param-attributes">optional</td><td class="helios-api-param-default"><code>1000</code></td><td class="helios-api-param-description">Optional layout warmup time to wait before the first visible graph frame. When both layout warmup limits are set, the first one reached releases the frame. Large initial networks use a 5000 ms default duration unless this option is set.</td></tr>
 <tr><td class="helios-api-param-name"><span class="helios-api-param-nested" title="options.startup.initialCameraFit"><span aria-hidden="true">|</span><code>initialCameraFit</code></span></td><td class="helios-api-param-type"><code>boolean</code></td><td class="helios-api-param-attributes">optional</td><td class="helios-api-param-default"><code>true</code></td><td class="helios-api-param-description">Queue the default initial camera fit after initialization. Set to <code>false</code> when applying an explicit startup camera pose.</td></tr>
 <tr><td class="helios-api-param-name"><span class="helios-api-param-nested" title="options.behaviors"><span aria-hidden="true">|</span><code>behaviors</code></span></td><td class="helios-api-param-type"><code>Object</code>|<code>false</code></td><td class="helios-api-param-attributes">optional</td><td class="helios-api-param-default"></td><td class="helios-api-param-description">Built-in behavior options, custom behavior instances, or <code>false</code> to disable default behaviors.</td></tr>
-<tr><td class="helios-api-param-name"><span class="helios-api-param-nested" title="options.mappers"><span aria-hidden="true">|</span><code>mappers</code></span></td><td class="helios-api-param-type"><code>Object</code>|<code>null</code></td><td class="helios-api-param-attributes">optional</td><td class="helios-api-param-default"></td><td class="helios-api-param-description">Initial node and edge mapper configuration. Pass <code>null</code> to skip default mapper setup.</td></tr>
+<tr><td class="helios-api-param-name"><span class="helios-api-param-nested" title="options.mappers"><span aria-hidden="true">|</span><code>mappers</code></span></td><td class="helios-api-param-type"><code>Object</code>|<code>null</code></td><td class="helios-api-param-attributes">optional</td><td class="helios-api-param-default"></td><td class="helios-api-param-description">Initial node, edge and label mapper configuration. Pass <code>null</code> to skip default mapper setup.</td></tr>
 <tr><td class="helios-api-param-name"><span class="helios-api-param-nested" title="options.interpolation"><span aria-hidden="true">|</span><code>interpolation</code></span></td><td class="helios-api-param-type"><code>Object</code>|<code>false</code></td><td class="helios-api-param-attributes">optional</td><td class="helios-api-param-default"></td><td class="helios-api-param-description">Position interpolation controls used when switching layouts or applying saved positions.</td></tr>
 <tr><td class="helios-api-param-name"><span class="helios-api-param-nested" title="options.labels"><span aria-hidden="true">|</span><code>labels</code></span></td><td class="helios-api-param-type"><code>Object</code></td><td class="helios-api-param-attributes">optional</td><td class="helios-api-param-default"></td><td class="helios-api-param-description">Initial label overlay options handled by <code>LabelsBehavior</code>.</td></tr>
 <tr><td class="helios-api-param-name"><span class="helios-api-param-nested" title="options.labels.hoverStyle"><span aria-hidden="true">|</span><code>hoverStyle</code></span></td><td class="helios-api-param-type"><code>import</code>(&#x27;./<code>labels</code>/<code>labelStyles</code>.<code>js</code>&#x27;).<code>LabelStyleOverride</code>|<code>null</code></td><td class="helios-api-param-attributes">optional</td><td class="helios-api-param-default"></td><td class="helios-api-param-description">Hover label overrides; defaults to bold and +2pt. Null inherits the original label style.</td></tr>
@@ -69,7 +69,7 @@ export class Helios extends EventTarget {
 <tr><td class="helios-api-param-name"><span class="helios-api-param-nested" title="options.networkSource"><span aria-hidden="true">|</span><code>networkSource</code></span></td><td class="helios-api-param-type"><code>Object</code></td><td class="helios-api-param-attributes">optional</td><td class="helios-api-param-default"></td><td class="helios-api-param-description">Metadata for the active network, such as <code>name</code>, <code>baseName</code>, <code>format</code>, and provenance fields used by persistence and file actions.</td></tr>
 <tr><td class="helios-api-param-name"><span class="helios-api-param-nested" title="options.fileDrop"><span aria-hidden="true">|</span><code>fileDrop</code></span></td><td class="helios-api-param-type"><code>boolean</code>|<code>Object</code></td><td class="helios-api-param-attributes">optional</td><td class="helios-api-param-default"><code>true</code></td><td class="helios-api-param-description">File-drop behavior for loading supported network files into the active view.</td></tr>
 <tr><td class="helios-api-param-name"><span class="helios-api-param-nested" title="options.storage"><span aria-hidden="true">|</span><code>storage</code></span></td><td class="helios-api-param-type"><code>boolean</code>|<code>Object</code></td><td class="helios-api-param-attributes">optional</td><td class="helios-api-param-default"></td><td class="helios-api-param-description">Storage backend configuration. Pass <code>false</code> to disable persistent sessions, <code>true</code> for browser storage, or an object accepted by <code>createHeliosStorageManager</code>.</td></tr>
-<tr><td class="helios-api-param-name"><span class="helios-api-param-nested" title="options.session"><span aria-hidden="true">|</span><code>session</code></span></td><td class="helios-api-param-type"><code>boolean</code>|<code>Object</code>|<code>string</code></td><td class="helios-api-param-attributes">optional</td><td class="helios-api-param-default"></td><td class="helios-api-param-description">Session persistence controls or explicit session id used by browser/native storage backends.</td></tr>
+<tr><td class="helios-api-param-name"><span class="helios-api-param-nested" title="options.session"><span aria-hidden="true">|</span><code>session</code></span></td><td class="helios-api-param-type"><code>boolean</code>|<code>Object</code>|<code>string</code></td><td class="helios-api-param-attributes">optional</td><td class="helios-api-param-default"><code>false</code></td><td class="helios-api-param-description">Session persistence controls or explicit session id used by browser/native storage backends.</td></tr>
 <tr><td class="helios-api-param-name"><span class="helios-api-param-nested" title="options.workspaceId"><span aria-hidden="true">|</span><code>workspaceId</code></span></td><td class="helios-api-param-type"><code>string</code></td><td class="helios-api-param-attributes">optional</td><td class="helios-api-param-default"><code>&#x27;default&#x27;</code></td><td class="helios-api-param-description">Workspace namespace for persisted preferences and sessions.</td></tr>
 <tr><td class="helios-api-param-name"><span class="helios-api-param-nested" title="options.persistNetwork"><span aria-hidden="true">|</span><code>persistNetwork</code></span></td><td class="helios-api-param-type"><code>boolean</code></td><td class="helios-api-param-attributes">optional</td><td class="helios-api-param-default"><code>false</code></td><td class="helios-api-param-description">Persist the network payload as part of browser/native session saves.</td></tr>
 <tr><td class="helios-api-param-name"><span class="helios-api-param-nested" title="options.networkPersistence"><span aria-hidden="true">|</span><code>networkPersistence</code></span></td><td class="helios-api-param-type"><code>Object</code></td><td class="helios-api-param-attributes">optional</td><td class="helios-api-param-default"></td><td class="helios-api-param-description">Network payload persistence policy, size limits, and backend-specific options.</td></tr>
@@ -124,7 +124,7 @@ application will keep using the same network after unmount.
 
 <div class="helios-api-member-detail">
 
-<p class="helios-api-source">Source: <code>src/Helios.js:2395</code></p>
+<p class="helios-api-source">Source: <code>src/Helios.js:2402</code></p>
 <p>Built-in bit flags used by node and edge interaction state.</p>
 <h4>Returns</h4>
 <div class="helios-api-return"><p>State bit constants for filtered, selected, and highlighted items.</p><span class="helios-api-return-type"><strong>Type</strong> <code>Object</code></span></div>
@@ -136,7 +136,7 @@ application will keep using the same network after unmount.
 
 <div class="helios-api-member-detail">
 
-<p class="helios-api-source">Source: <code>src/Helios.js:2408</code></p>
+<p class="helios-api-source">Source: <code>src/Helios.js:2415</code></p>
 <p>Alias for <code>STATES</code> kept for compatibility with earlier public APIs.</p>
 <h4>Returns</h4>
 <div class="helios-api-return"><p>State bit constants.</p><span class="helios-api-return-type"><strong>Type</strong> <code>Object</code></span></div>
@@ -148,7 +148,7 @@ application will keep using the same network after unmount.
 
 <div class="helios-api-member-detail">
 
-<p class="helios-api-source">Source: <code>src/Helios.js:2417</code></p>
+<p class="helios-api-source">Source: <code>src/Helios.js:2424</code></p>
 <p>Metadata describing settings that can be bound to controls in the UI.</p>
 <h4>Returns</h4>
 <div class="helios-api-return"><p>UI binding descriptors keyed by Helios setting name.</p><span class="helios-api-return-type"><strong>Type</strong> <code>Object</code></span></div>
@@ -164,7 +164,7 @@ application will keep using the same network after unmount.
 
 <div class="helios-api-member-detail">
 
-<p class="helios-api-source">Source: <code>src/Helios.js:8587</code></p>
+<p class="helios-api-source">Source: <code>src/Helios.js:8671</code></p>
 <p>Initialize layout, renderer, picking, attribute tracking, and scheduler state.</p>
 <h4>Returns</h4>
 <div class="helios-api-return"><p>Resolves when the first renderer and layout setup is complete.</p><span class="helios-api-return-type"><strong>Type</strong> <code>Promise</code>&lt;<code>void</code>&gt;</span></div>
@@ -178,7 +178,7 @@ application will keep using the same network after unmount.
 
 <div class="helios-api-member-detail">
 
-<p class="helios-api-source">Source: <code>src/Helios.js:12698</code></p>
+<p class="helios-api-source">Source: <code>src/Helios.js:12909</code></p>
 <p>Pre-runs mapper application before first render. Useful for large graphs where the first geometry pass is expensive. Can be awaited before <code>helios.ready</code> to shorten time to first render. For shader prewarming, first render the desired configuration, then request its likely next edge geometries. WebGPU compiles asynchronously; WebGL does synchronous compilation during this explicit call. Settings are unchanged.</p>
 <h4>Parameters</h4>
 <table class="helios-api-params">
@@ -204,7 +204,7 @@ helios.prewarm({
 
 <div class="helios-api-member-detail">
 
-<p class="helios-api-source">Source: <code>src/Helios.js:15553</code></p>
+<p class="helios-api-source">Source: <code>src/Helios.js:15800</code></p>
 <p>Dispose renderer resources, UI bindings, workers, timers, and event listeners owned by this instance.</p>
 <h4>Returns</h4>
 <div class="helios-api-return"><span class="helios-api-return-type"><strong>Type</strong> <code>void</code></span></div>
@@ -220,7 +220,7 @@ helios.prewarm({
 
 <div class="helios-api-member-detail">
 
-<p class="helios-api-source">Source: <code>src/Helios.js:3994</code></p>
+<p class="helios-api-source">Source: <code>src/Helios.js:4044</code></p>
 <p>Check whether a behavior is active or registered.</p>
 <h4>Parameters</h4>
 <table class="helios-api-params">
@@ -239,7 +239,7 @@ helios.prewarm({
 
 <div class="helios-api-member-detail">
 
-<p class="helios-api-source">Source: <code>src/Helios.js:4008</code></p>
+<p class="helios-api-source">Source: <code>src/Helios.js:4058</code></p>
 <p>Return an active behavior, lazily creating registered built-ins when needed.</p>
 <h4>Parameters</h4>
 <table class="helios-api-params">
@@ -258,7 +258,7 @@ helios.prewarm({
 
 <div class="helios-api-member-detail">
 
-<p class="helios-api-source">Source: <code>src/Helios.js:4026</code></p>
+<p class="helios-api-source">Source: <code>src/Helios.js:4076</code></p>
 <p>Register a behavior constructor or factory for later activation.</p>
 <h4>Parameters</h4>
 <table class="helios-api-params">
@@ -278,7 +278,7 @@ helios.prewarm({
 
 <div class="helios-api-member-detail">
 
-<p class="helios-api-source">Source: <code>src/Helios.js:4043</code></p>
+<p class="helios-api-source">Source: <code>src/Helios.js:4093</code></p>
 <p>Activate a behavior, update an existing behavior, or return the active one.</p>
 <h4>Parameters</h4>
 <table class="helios-api-params">
@@ -302,7 +302,7 @@ const selection = helios.useBehavior(&#x27;selection&#x27;, { multiple: true });
 
 <div class="helios-api-member-detail">
 
-<p class="helios-api-source">Source: <code>src/Helios.js:7331</code></p>
+<p class="helios-api-source">Source: <code>src/Helios.js:7394</code></p>
 <p>Serialize state held by active behaviors.</p>
 <h4>Returns</h4>
 <div class="helios-api-return"><p>Behavior state keyed by behavior id.</p><span class="helios-api-return-type"><strong>Type</strong> <code>Object</code></span></div>
@@ -314,7 +314,7 @@ const selection = helios.useBehavior(&#x27;selection&#x27;, { multiple: true });
 
 <div class="helios-api-member-detail">
 
-<p class="helios-api-source">Source: <code>src/Helios.js:7343</code></p>
+<p class="helios-api-source">Source: <code>src/Helios.js:7406</code></p>
 <p>Restore state for active behaviors.</p>
 <h4>Parameters</h4>
 <table class="helios-api-params">
@@ -337,7 +337,7 @@ const selection = helios.useBehavior(&#x27;selection&#x27;, { multiple: true });
 
 <div class="helios-api-member-detail">
 
-<p class="helios-api-source">Source: <code>src/Helios.js:6735</code></p>
+<p class="helios-api-source">Source: <code>src/Helios.js:6794</code></p>
 <p>Return the active graph filter state and filtered graph sizes.</p>
 <h4>Returns</h4>
 <div class="helios-api-return"><p>Filter state with <code>enabled</code>, <code>scope</code>, normalized <code>options</code>, filtered/base node and edge counts, and the last filter error.</p><span class="helios-api-return-type"><strong>Type</strong> <code>Object</code></span></div>
@@ -354,7 +354,7 @@ if (state.enabled) console.log(state.nodeCount, state.edgeCount);
 
 <div class="helios-api-member-detail">
 
-<p class="helios-api-source">Source: <code>src/Helios.js:6768</code></p>
+<p class="helios-api-source">Source: <code>src/Helios.js:6827</code></p>
 <p>Read or replace the active graph filter.</p>
 <h4>Parameters</h4>
 <table class="helios-api-params">
@@ -380,7 +380,7 @@ helios.graphFilter({
 
 <div class="helios-api-member-detail">
 
-<p class="helios-api-source">Source: <code>src/Helios.js:6797</code></p>
+<p class="helios-api-source">Source: <code>src/Helios.js:6856</code></p>
 <p>Apply a render or render-and-layout graph filter.</p>
 <h4>Parameters</h4>
 <table class="helios-api-params">
@@ -411,7 +411,7 @@ helios.setGraphFilter({
 
 <div class="helios-api-member-detail">
 
-<p class="helios-api-source">Source: <code>src/Helios.js:6849</code></p>
+<p class="helios-api-source">Source: <code>src/Helios.js:6908</code></p>
 <p>Activate a reusable <code>HeliosFilter</code> instance.</p>
 <h4>Parameters</h4>
 <table class="helios-api-params">
@@ -435,7 +435,7 @@ helios.activateHeliosFilter(filter);
 
 <div class="helios-api-member-detail">
 
-<p class="helios-api-source">Source: <code>src/Helios.js:6867</code></p>
+<p class="helios-api-source">Source: <code>src/Helios.js:6926</code></p>
 <p>Return the reusable filter currently attached to this view.</p>
 <h4>Returns</h4>
 <div class="helios-api-return"><p>Active reusable filter, if one was supplied.</p><span class="helios-api-return-type"><strong>Type</strong> <a href="/docs/api/helios-web/HeliosFilter/"><code>HeliosFilter</code></a>|<code>null</code></span></div>
@@ -451,7 +451,7 @@ const value = helios.getActiveHeliosFilter();
 
 <div class="helios-api-member-detail">
 
-<p class="helios-api-source">Source: <code>src/Helios.js:6878</code></p>
+<p class="helios-api-source">Source: <code>src/Helios.js:6937</code></p>
 <p>Re-run the active reusable filter after its rules or source data changed.</p>
 <h4>Returns</h4>
 <div class="helios-api-return"><p>This Helios instance.</p><span class="helios-api-return-type"><strong>Type</strong> <a href="/docs/api/helios-web/Helios/"><code>Helios</code></a></span></div>
@@ -463,7 +463,7 @@ const value = helios.getActiveHeliosFilter();
 
 <div class="helios-api-member-detail">
 
-<p class="helios-api-source">Source: <code>src/Helios.js:6892</code></p>
+<p class="helios-api-source">Source: <code>src/Helios.js:6951</code></p>
 <p>Remove the active graph filter and restore the base graph view.</p>
 <h4>Returns</h4>
 <div class="helios-api-return"><p>This Helios instance.</p><span class="helios-api-return-type"><strong>Type</strong> <a href="/docs/api/helios-web/Helios/"><code>Helios</code></a></span></div>
@@ -483,7 +483,7 @@ helios.clearGraphFilter();
 
 <div class="helios-api-member-detail">
 
-<p class="helios-api-source">Source: <code>src/Helios.js:6931</code></p>
+<p class="helios-api-source">Source: <code>src/Helios.js:6990</code></p>
 <p>Replace the graph store while preserving visualization state by default.</p>
 <h4>Parameters</h4>
 <table class="helios-api-params">
@@ -511,7 +511,7 @@ await helios.replaceNetwork(nextNetwork, { keepCamera: false });
 
 <div class="helios-api-member-detail">
 
-<p class="helios-api-source">Source: <code>src/Helios.js:7207</code></p>
+<p class="helios-api-source">Source: <code>src/Helios.js:7270</code></p>
 <p>Load a serialized network and replace the active graph.</p>
 <h4>Parameters</h4>
 <table class="helios-api-params">
@@ -537,7 +537,7 @@ const network = await helios.loadNetwork(file, { format: &#x27;bxnet&#x27; });
 
 <div class="helios-api-member-detail">
 
-<p class="helios-api-source">Source: <code>src/Helios.js:7293</code></p>
+<p class="helios-api-source">Source: <code>src/Helios.js:7356</code></p>
 <p>Serialize the active graph in a Helios Network format.</p>
 <h4>Parameters</h4>
 <table class="helios-api-params">
@@ -557,7 +557,7 @@ const network = await helios.loadNetwork(file, { format: &#x27;bxnet&#x27; });
 
 <div class="helios-api-member-detail">
 
-<p class="helios-api-source">Source: <code>src/Helios.js:7392</code></p>
+<p class="helios-api-source">Source: <code>src/Helios.js:7455</code></p>
 <p>Build a portable visualization-state envelope.</p>
 <h4>Parameters</h4>
 <table class="helios-api-params">
@@ -582,7 +582,7 @@ helios.serializeVisualizationState({
 
 <div class="helios-api-member-detail">
 
-<p class="helios-api-source">Source: <code>src/Helios.js:7419</code></p>
+<p class="helios-api-source">Source: <code>src/Helios.js:7482</code></p>
 <p>Build a portable visualization-state envelope and await async layout snapshots.</p>
 <h4>Parameters</h4>
 <table class="helios-api-params">
@@ -607,7 +607,7 @@ helios.serializeVisualizationStateAsync({
 
 <div class="helios-api-member-detail">
 
-<p class="helios-api-source">Source: <code>src/Helios.js:7445</code></p>
+<p class="helios-api-source">Source: <code>src/Helios.js:7508</code></p>
 <p>Import a visualization-state envelope and apply it to this view.</p>
 <h4>Parameters</h4>
 <table class="helios-api-params">
@@ -627,7 +627,7 @@ helios.serializeVisualizationStateAsync({
 
 <div class="helios-api-member-detail">
 
-<p class="helios-api-source">Source: <code>src/Helios.js:7522</code></p>
+<p class="helios-api-source">Source: <code>src/Helios.js:7585</code></p>
 <p>Alias for <code>importVisualizationState</code>.</p>
 <h4>Parameters</h4>
 <table class="helios-api-params">
@@ -647,7 +647,7 @@ helios.serializeVisualizationStateAsync({
 
 <div class="helios-api-member-detail">
 
-<p class="helios-api-source">Source: <code>src/Helios.js:7535</code></p>
+<p class="helios-api-source">Source: <code>src/Helios.js:7598</code></p>
 <p>Export visualization state as an object, JSON string, or Blob.</p>
 <h4>Parameters</h4>
 <table class="helios-api-params">
@@ -673,7 +673,7 @@ helios.exportVisualizationState({
 
 <div class="helios-api-member-detail">
 
-<p class="helios-api-source">Source: <code>src/Helios.js:7554</code></p>
+<p class="helios-api-source">Source: <code>src/Helios.js:7617</code></p>
 <p>Build a sparse visualization-state envelope from tracked state overrides.</p>
 <h4>Parameters</h4>
 <table class="helios-api-params">
@@ -699,7 +699,7 @@ helios.serializeTrackedVisualizationState({
 
 <div class="helios-api-member-detail">
 
-<p class="helios-api-source">Source: <code>src/Helios.js:7583</code></p>
+<p class="helios-api-source">Source: <code>src/Helios.js:7646</code></p>
 <p>Build a sparse visualization-state envelope and await async layout snapshots.</p>
 <h4>Parameters</h4>
 <table class="helios-api-params">
@@ -725,7 +725,7 @@ helios.serializeTrackedVisualizationStateAsync({
 
 <div class="helios-api-member-detail">
 
-<p class="helios-api-source">Source: <code>src/Helios.js:7612</code></p>
+<p class="helios-api-source">Source: <code>src/Helios.js:7675</code></p>
 <p>Read a visualization-state envelope stored on a network attribute.</p>
 <h4>Parameters</h4>
 <table class="helios-api-params">
@@ -745,7 +745,7 @@ helios.serializeTrackedVisualizationStateAsync({
 
 <div class="helios-api-member-detail">
 
-<p class="helios-api-source">Source: <code>src/Helios.js:7633</code></p>
+<p class="helios-api-source">Source: <code>src/Helios.js:7696</code></p>
 <p>Store visualization state on a network string attribute.</p>
 <h4>Parameters</h4>
 <table class="helios-api-params">
@@ -765,7 +765,7 @@ helios.serializeTrackedVisualizationStateAsync({
 
 <div class="helios-api-member-detail">
 
-<p class="helios-api-source">Source: <code>src/Helios.js:7653</code></p>
+<p class="helios-api-source">Source: <code>src/Helios.js:7716</code></p>
 <p>Remove visualization state attached to the active network.</p>
 <h4>Parameters</h4>
 <table class="helios-api-params">
@@ -790,7 +790,7 @@ helios.clearAttachedVisualizationState({
 
 <div class="helios-api-member-detail">
 
-<p class="helios-api-source">Source: <code>src/Helios.js:7672</code></p>
+<p class="helios-api-source">Source: <code>src/Helios.js:7735</code></p>
 <p>Save the graph with optional embedded visualization state.</p>
 <h4>Parameters</h4>
 <table class="helios-api-params">
@@ -811,7 +811,7 @@ helios.clearAttachedVisualizationState({
 
 <div class="helios-api-member-detail">
 
-<p class="helios-api-source">Source: <code>src/Helios.js:12781</code></p>
+<p class="helios-api-source">Source: <code>src/Helios.js:12992</code></p>
 <p>Add nodes to the backing network and initialize their visual state.</p>
 <h4>Parameters</h4>
 <table class="helios-api-params">
@@ -831,13 +831,13 @@ helios.clearAttachedVisualizationState({
 
 <div class="helios-api-member-detail">
 
-<p class="helios-api-source">Source: <code>src/Helios.js:12809</code></p>
+<p class="helios-api-source">Source: <code>src/Helios.js:13020</code></p>
 <p>Add edges to the backing network and initialize their visual state.</p>
 <h4>Parameters</h4>
 <table class="helios-api-params">
 <thead><tr><th>Name</th><th>Type</th><th>Attributes</th><th>Default</th><th>Description</th></tr></thead>
 <tbody>
-<tr><td class="helios-api-param-name"><code>edges</code></td><td class="helios-api-param-type"><code>Array</code>&lt;<code>Array</code>&lt;<code>number</code>&gt;&gt;|<code>TypedArray</code></td><td class="helios-api-param-attributes"></td><td class="helios-api-param-default"></td><td class="helios-api-param-description">Edge pairs to insert.</td></tr>
+<tr><td class="helios-api-param-name"><code>edges</code></td><td class="helios-api-param-type"><code>Array</code>&lt;<code>Array</code>&lt;<code>number</code>&gt;&gt;|<code>ArrayLike</code>&lt;<code>number</code>&gt;</td><td class="helios-api-param-attributes"></td><td class="helios-api-param-default"></td><td class="helios-api-param-description">Edge pairs to insert.</td></tr>
 <tr><td class="helios-api-param-name"><code>initializer</code></td><td class="helios-api-param-type"><code>Function</code></td><td class="helios-api-param-attributes">optional</td><td class="helios-api-param-default"></td><td class="helios-api-param-description">Optional callback receiving created edge ids and the visual attribute manager.</td></tr>
 </tbody>
 </table>
@@ -855,7 +855,7 @@ helios.clearAttachedVisualizationState({
 
 <div class="helios-api-member-detail">
 
-<p class="helios-api-source">Source: <code>src/Helios.js:7860</code></p>
+<p class="helios-api-source">Source: <code>src/Helios.js:7923</code></p>
 <p>Return renderer-aware figure export limits and preset availability.</p>
 <h4>Parameters</h4>
 <table class="helios-api-params">
@@ -882,13 +882,13 @@ helios.getFigureExportCapabilities({
 
 <div class="helios-api-member-detail">
 
-<p class="helios-api-source">Source: <code>src/Helios.js:8282</code></p>
+<p class="helios-api-source">Source: <code>src/Helios.js:8350</code></p>
 <p>Capture the current visualization as a PNG or SVG <code>Blob</code>.</p>
 <h4>Parameters</h4>
 <table class="helios-api-params">
 <thead><tr><th>Name</th><th>Type</th><th>Attributes</th><th>Default</th><th>Description</th></tr></thead>
 <tbody>
-<tr><td class="helios-api-param-name"><code>options</code></td><td class="helios-api-param-type"><code>Object</code></td><td class="helios-api-param-attributes">optional</td><td class="helios-api-param-default"></td><td class="helios-api-param-description">Figure export options including <code>format</code>, <code>preset</code>, <code>width</code>, <code>height</code>, <code>supersampling</code>, <code>includeLabels</code>, <code>includeLegends</code>, <code>includeInterface</code>, <code>transparentBackground</code>, and <code>legendScale</code>.</td></tr>
+<tr><td class="helios-api-param-name"><code>options</code></td><td class="helios-api-param-type"><code>import</code>(&quot;./<code>types</code>/<code>public</code>-<code>api</code>.<code>js</code>&quot;).<code>ExporterBehaviorOptions</code></td><td class="helios-api-param-attributes">optional</td><td class="helios-api-param-default"></td><td class="helios-api-param-description">Figure export options including <code>format</code>, <code>svgMode</code> (auto, vector or hybrid), <code>preset</code>, <code>width</code>, <code>height</code>, <code>supersampling</code>, <code>includeLabels</code>, <code>includeLegends</code>, <code>includeInterface</code>, <code>transparentBackground</code>, and <code>legendScale</code>.</td></tr>
 </tbody>
 </table>
 <h4>Returns</h4>
@@ -911,13 +911,13 @@ const blob = await helios.exportFigureBlob({
 
 <div class="helios-api-member-detail">
 
-<p class="helios-api-source">Source: <code>src/Helios.js:8322</code></p>
+<p class="helios-api-source">Source: <code>src/Helios.js:8397</code></p>
 <p>Capture a scaled PNG preview for a full-size figure export request.</p>
 <h4>Parameters</h4>
 <table class="helios-api-params">
 <thead><tr><th>Name</th><th>Type</th><th>Attributes</th><th>Default</th><th>Description</th></tr></thead>
 <tbody>
-<tr><td class="helios-api-param-name"><code>options</code></td><td class="helios-api-param-type"><code>Object</code></td><td class="helios-api-param-attributes">optional</td><td class="helios-api-param-default"></td><td class="helios-api-param-description">Full export options that should be previewed.</td></tr>
+<tr><td class="helios-api-param-name"><code>options</code></td><td class="helios-api-param-type"><code>import</code>(&quot;./<code>types</code>/<code>public</code>-<code>api</code>.<code>js</code>&quot;).<code>ExporterBehaviorOptions</code></td><td class="helios-api-param-attributes">optional</td><td class="helios-api-param-default"></td><td class="helios-api-param-description">Full export options that should be previewed.</td></tr>
 <tr><td class="helios-api-param-name"><code>previewOptions</code></td><td class="helios-api-param-type">{<code>maxWidth</code>?:<code>number</code>,<code>maxHeight</code>?:<code>number</code>,<code>supersampling</code>?:<code>number</code>|<code>string</code>}</td><td class="helios-api-param-attributes">optional</td><td class="helios-api-param-default"></td><td class="helios-api-param-description">Preview output constraints.</td></tr>
 </tbody>
 </table>
@@ -939,7 +939,7 @@ helios.exportFigurePreviewBlob({
 
 <div class="helios-api-member-detail">
 
-<p class="helios-api-source">Source: <code>src/Helios.js:8373</code></p>
+<p class="helios-api-source">Source: <code>src/Helios.js:8457</code></p>
 <p>Capture a small PNG thumbnail from the current interaction canvas.</p>
 <h4>Parameters</h4>
 <table class="helios-api-params">
@@ -966,14 +966,14 @@ helios.captureSessionThumbnailBlob({
 
 <div class="helios-api-member-detail">
 
-<p class="helios-api-source">Source: <code>src/Helios.js:8396</code></p>
+<p class="helios-api-source">Source: <code>src/Helios.js:8480</code></p>
 <p>Capture and download the current visualization.</p>
 <h4>Parameters</h4>
 <table class="helios-api-params">
 <thead><tr><th>Name</th><th>Type</th><th>Attributes</th><th>Default</th><th>Description</th></tr></thead>
 <tbody>
-<tr><td class="helios-api-param-name"><code>filenameOrOptions</code></td><td class="helios-api-param-type"><code>string</code>|<code>Object</code></td><td class="helios-api-param-attributes">optional</td><td class="helios-api-param-default"></td><td class="helios-api-param-description">Download filename or figure export options.</td></tr>
-<tr><td class="helios-api-param-name"><code>maybeOptions</code></td><td class="helios-api-param-type"><code>Object</code></td><td class="helios-api-param-attributes">optional</td><td class="helios-api-param-default"></td><td class="helios-api-param-description">Figure export options when the first argument is a filename.</td></tr>
+<tr><td class="helios-api-param-name"><code>filenameOrOptions</code></td><td class="helios-api-param-type"><code>string</code>|<code>import</code>(&quot;./<code>types</code>/<code>public</code>-<code>api</code>.<code>js</code>&quot;).<code>ExporterBehaviorOptions</code></td><td class="helios-api-param-attributes">optional</td><td class="helios-api-param-default"></td><td class="helios-api-param-description">Download filename or figure export options.</td></tr>
+<tr><td class="helios-api-param-name"><code>maybeOptions</code></td><td class="helios-api-param-type"><code>import</code>(&quot;./<code>types</code>/<code>public</code>-<code>api</code>.<code>js</code>&quot;).<code>ExporterBehaviorOptions</code></td><td class="helios-api-param-attributes">optional</td><td class="helios-api-param-default"></td><td class="helios-api-param-description">Figure export options when the first argument is a filename.</td></tr>
 </tbody>
 </table>
 <h4>Returns</h4>
@@ -992,7 +992,7 @@ helios.captureSessionThumbnailBlob({
 
 <div class="helios-api-member-detail">
 
-<p class="helios-api-source">Source: <code>src/Helios.js:8439</code></p>
+<p class="helios-api-source">Source: <code>src/Helios.js:8523</code></p>
 <p>Add an event listener and receive an unsubscribe function.</p>
 <h4>Parameters</h4>
 <table class="helios-api-params">
@@ -1019,7 +1019,7 @@ const unsubscribe = helios.on(EVENTS.NODE_CLICK, (event) =&gt; {
 
 <div class="helios-api-member-detail">
 
-<p class="helios-api-source">Source: <code>src/Helios.js:8467</code></p>
+<p class="helios-api-source">Source: <code>src/Helios.js:8551</code></p>
 <p>Add or replace a namespaced event listener.</p>
 <h4>Parameters</h4>
 <table class="helios-api-params">
@@ -1046,7 +1046,7 @@ helios.listen(`${EVENTS.NODE_HOVER}.tooltip`, ({ detail }) =&gt; {
 
 <div class="helios-api-member-detail">
 
-<p class="helios-api-source">Source: <code>src/Helios.js:8525</code></p>
+<p class="helios-api-source">Source: <code>src/Helios.js:8609</code></p>
 <p>Remove an event listener.</p>
 <h4>Parameters</h4>
 <table class="helios-api-params">
@@ -1065,7 +1065,7 @@ helios.listen(`${EVENTS.NODE_HOVER}.tooltip`, ({ detail }) =&gt; {
 
 <div class="helios-api-member-detail">
 
-<p class="helios-api-source">Source: <code>src/Helios.js:8538</code></p>
+<p class="helios-api-source">Source: <code>src/Helios.js:8622</code></p>
 <p>Observe every event emitted through Helios.</p>
 <h4>Parameters</h4>
 <table class="helios-api-params">
@@ -1091,7 +1091,7 @@ const stop = helios.onAny(EVENTS.NODE_CLICK, (event) =&gt; {
 
 <div class="helios-api-member-detail">
 
-<p class="helios-api-source">Source: <code>src/Helios.js:8562</code></p>
+<p class="helios-api-source">Source: <code>src/Helios.js:8646</code></p>
 <p>Dispatch a Helios event.</p>
 <h4>Parameters</h4>
 <table class="helios-api-params">
@@ -1115,7 +1115,7 @@ const stop = helios.onAny(EVENTS.NODE_CLICK, (event) =&gt; {
 
 <div class="helios-api-member-detail">
 
-<p class="helios-api-source">Source: <code>src/Helios.js:7120</code></p>
+<p class="helios-api-source">Source: <code>src/Helios.js:7183</code></p>
 <p>Queue a camera fit once the renderer and graph bounds are ready.</p>
 <h4>Parameters</h4>
 <table class="helios-api-params">
@@ -1141,14 +1141,14 @@ helios.requestFrameNetwork({
 
 <div class="helios-api-member-detail">
 
-<p class="helios-api-source">Source: <code>src/Helios.js:7159</code></p>
+<p class="helios-api-source">Source: <code>src/Helios.js:7222</code></p>
 <p>Fit the camera to the current visible graph or selected node set.</p>
 <h4>Parameters</h4>
 <table class="helios-api-params">
 <thead><tr><th>Name</th><th>Type</th><th>Attributes</th><th>Default</th><th>Description</th></tr></thead>
 <tbody>
 <tr><td class="helios-api-param-name"><code>options</code></td><td class="helios-api-param-type"><code>Object</code></td><td class="helios-api-param-attributes">optional</td><td class="helios-api-param-default"></td><td class="helios-api-param-description">Camera fit options.</td></tr>
-<tr><td class="helios-api-param-name"><span class="helios-api-param-nested" title="options.nodeIndices"><span aria-hidden="true">|</span><code>nodeIndices</code></span></td><td class="helios-api-param-type"><code>Array</code>&lt;<code>number</code>&gt;|<code>TypedArray</code></td><td class="helios-api-param-attributes">optional</td><td class="helios-api-param-default"></td><td class="helios-api-param-description">Node indices to frame.</td></tr>
+<tr><td class="helios-api-param-name"><span class="helios-api-param-nested" title="options.nodeIndices"><span aria-hidden="true">|</span><code>nodeIndices</code></span></td><td class="helios-api-param-type"><code>ArrayLike</code>&lt;<code>number</code>&gt;</td><td class="helios-api-param-attributes">optional</td><td class="helios-api-param-default"></td><td class="helios-api-param-description">Node indices to frame.</td></tr>
 <tr><td class="helios-api-param-name"><span class="helios-api-param-nested" title="options.animate"><span aria-hidden="true">|</span><code>animate</code></span></td><td class="helios-api-param-type"><code>boolean</code></td><td class="helios-api-param-attributes">optional</td><td class="helios-api-param-default"><code>false</code></td><td class="helios-api-param-description">Animate the transition.</td></tr>
 <tr><td class="helios-api-param-name"><span class="helios-api-param-nested" title="options.paddingRatio"><span aria-hidden="true">|</span><code>paddingRatio</code></span></td><td class="helios-api-param-type"><code>number</code></td><td class="helios-api-param-attributes">optional</td><td class="helios-api-param-default"></td><td class="helios-api-param-description">Extra viewport padding ratio.</td></tr>
 </tbody>
@@ -1167,7 +1167,7 @@ helios.frameNetwork({ animate: true, paddingRatio: 0.08 });
 
 <div class="helios-api-member-detail">
 
-<p class="helios-api-source">Source: <code>src/Helios.js:11309</code></p>
+<p class="helios-api-source">Source: <code>src/Helios.js:11505</code></p>
 <p>Capture the current camera pose.</p>
 <h4>Returns</h4>
 <div class="helios-api-return"><p>Serializable camera pose, or <code>null</code> before a renderer is available.</p><span class="helios-api-return-type"><strong>Type</strong> <code>Object</code>|<code>null</code></span></div>
@@ -1179,7 +1179,7 @@ helios.frameNetwork({ animate: true, paddingRatio: 0.08 });
 
 <div class="helios-api-member-detail">
 
-<p class="helios-api-source">Source: <code>src/Helios.js:11322</code></p>
+<p class="helios-api-source">Source: <code>src/Helios.js:11518</code></p>
 <p>Read or update automatic camera-control policy.</p>
 <h4>Parameters</h4>
 <table class="helios-api-params">
@@ -1205,13 +1205,13 @@ helios.cameraControls({
 
 <div class="helios-api-member-detail">
 
-<p class="helios-api-source">Source: <code>src/Helios.js:11384</code></p>
+<p class="helios-api-source">Source: <code>src/Helios.js:11580</code></p>
 <p>Focus the camera on a set of node indices.</p>
 <h4>Parameters</h4>
 <table class="helios-api-params">
 <thead><tr><th>Name</th><th>Type</th><th>Attributes</th><th>Default</th><th>Description</th></tr></thead>
 <tbody>
-<tr><td class="helios-api-param-name"><code>nodeIndices</code></td><td class="helios-api-param-type"><code>Array</code>&lt;<code>number</code>&gt;|<code>TypedArray</code></td><td class="helios-api-param-attributes">optional</td><td class="helios-api-param-default"></td><td class="helios-api-param-description">Node indices to target. Omit to read the current target list.</td></tr>
+<tr><td class="helios-api-param-name"><code>nodeIndices</code></td><td class="helios-api-param-type"><code>ArrayLike</code>&lt;<code>number</code>&gt;</td><td class="helios-api-param-attributes">optional</td><td class="helios-api-param-default"></td><td class="helios-api-param-description">Node indices to target. Omit to read the current target list.</td></tr>
 <tr><td class="helios-api-param-name"><code>options</code></td><td class="helios-api-param-type"><code>Object</code></td><td class="helios-api-param-attributes">optional</td><td class="helios-api-param-default"></td><td class="helios-api-param-description">Focus, zoom, animation, and follow options.</td></tr>
 </tbody>
 </table>
@@ -1229,13 +1229,13 @@ helios.cameraTargetNodes([0, 1, 2]);
 
 <div class="helios-api-member-detail">
 
-<p class="helios-api-source">Source: <code>src/Helios.js:11444</code></p>
+<p class="helios-api-source">Source: <code>src/Helios.js:11640</code></p>
 <p>Keep the camera centered on moving node indices.</p>
 <h4>Parameters</h4>
 <table class="helios-api-params">
 <thead><tr><th>Name</th><th>Type</th><th>Attributes</th><th>Default</th><th>Description</th></tr></thead>
 <tbody>
-<tr><td class="helios-api-param-name"><code>nodeIndices</code></td><td class="helios-api-param-type"><code>Array</code>&lt;<code>number</code>&gt;|<code>TypedArray</code></td><td class="helios-api-param-attributes">optional</td><td class="helios-api-param-default"></td><td class="helios-api-param-description">Node indices to follow. Pass an empty list to disable following.</td></tr>
+<tr><td class="helios-api-param-name"><code>nodeIndices</code></td><td class="helios-api-param-type"><code>ArrayLike</code>&lt;<code>number</code>&gt;</td><td class="helios-api-param-attributes">optional</td><td class="helios-api-param-default"></td><td class="helios-api-param-description">Node indices to follow. Pass an empty list to disable following.</td></tr>
 <tr><td class="helios-api-param-name"><code>options</code></td><td class="helios-api-param-type"><code>Object</code></td><td class="helios-api-param-attributes">optional</td><td class="helios-api-param-default"></td><td class="helios-api-param-description">Follow interval, framing, zoom, and animation options.</td></tr>
 </tbody>
 </table>
@@ -1253,7 +1253,7 @@ helios.cameraFollowNodes([0, 1, 2]);
 
 <div class="helios-api-member-detail">
 
-<p class="helios-api-source">Source: <code>src/Helios.js:11486</code></p>
+<p class="helios-api-source">Source: <code>src/Helios.js:11682</code></p>
 <p>Apply a camera pose immediately.</p>
 <h4>Parameters</h4>
 <table class="helios-api-params">
@@ -1273,7 +1273,7 @@ helios.cameraFollowNodes([0, 1, 2]);
 
 <div class="helios-api-member-detail">
 
-<p class="helios-api-source">Source: <code>src/Helios.js:11548</code></p>
+<p class="helios-api-source">Source: <code>src/Helios.js:11744</code></p>
 <p>Animate the camera from its current pose to a target pose.</p>
 <h4>Parameters</h4>
 <table class="helios-api-params">
@@ -1293,7 +1293,7 @@ helios.cameraFollowNodes([0, 1, 2]);
 
 <div class="helios-api-member-detail">
 
-<p class="helios-api-source">Source: <code>src/Helios.js:11578</code></p>
+<p class="helios-api-source">Source: <code>src/Helios.js:11774</code></p>
 <p>Stop any active camera transition.</p>
 <h4>Returns</h4>
 <div class="helios-api-return"><p>This Helios instance.</p><span class="helios-api-return-type"><strong>Type</strong> <a href="/docs/api/helios-web/Helios/"><code>Helios</code></a></span></div>
@@ -1305,7 +1305,7 @@ helios.cameraFollowNodes([0, 1, 2]);
 
 <div class="helios-api-member-detail">
 
-<p class="helios-api-source">Source: <code>src/Helios.js:11590</code></p>
+<p class="helios-api-source">Source: <code>src/Helios.js:11786</code></p>
 <p>Return the active dimensional rendering mode.</p>
 <h4>Returns</h4>
 <div class="helios-api-return"><p>Current camera/rendering mode.</p><span class="helios-api-return-type"><strong>Type</strong> &#x27;2d&#x27;|&#x27;3d&#x27;</span></div>
@@ -1317,7 +1317,7 @@ helios.cameraFollowNodes([0, 1, 2]);
 
 <div class="helios-api-member-detail">
 
-<p class="helios-api-source">Source: <code>src/Helios.js:11603</code></p>
+<p class="helios-api-source">Source: <code>src/Helios.js:11799</code></p>
 <p>Switch between 2D and 3D rendering modes.</p>
 <h4>Parameters</h4>
 <table class="helios-api-params">
@@ -1345,7 +1345,7 @@ await helios.setMode(&#x27;2d&#x27;);
 
 <div class="helios-api-member-detail">
 
-<p class="helios-api-source">Source: <code>src/Helios.js:12736</code></p>
+<p class="helios-api-source">Source: <code>src/Helios.js:12947</code></p>
 <p>Create a layout instance from a layout option object or return an existing layout.</p>
 <h4>Parameters</h4>
 <table class="helios-api-params">
@@ -1364,7 +1364,7 @@ await helios.setMode(&#x27;2d&#x27;);
 
 <div class="helios-api-member-detail">
 
-<p class="helios-api-source">Source: <code>src/Helios.js:13588</code></p>
+<p class="helios-api-source">Source: <code>src/Helios.js:13808</code></p>
 <p>Read or replace the active layout instance.</p>
 <h4>Parameters</h4>
 <table class="helios-api-params">
@@ -1383,7 +1383,7 @@ await helios.setMode(&#x27;2d&#x27;);
 
 <div class="helios-api-member-detail">
 
-<p class="helios-api-source">Source: <code>src/Helios.js:13646</code></p>
+<p class="helios-api-source">Source: <code>src/Helios.js:13866</code></p>
 <p>List node attributes that can seed layout positions.</p>
 <h4>Parameters</h4>
 <table class="helios-api-params">
@@ -1410,7 +1410,7 @@ helios.getLayoutPositionAttributeChoices({
 
 <div class="helios-api-member-detail">
 
-<p class="helios-api-source">Source: <code>src/Helios.js:13701</code></p>
+<p class="helios-api-source">Source: <code>src/Helios.js:13921</code></p>
 <p>Copy a numeric node attribute into the canonical layout-position attribute.</p>
 <h4>Parameters</h4>
 <table class="helios-api-params">
@@ -1431,7 +1431,7 @@ helios.getLayoutPositionAttributeChoices({
 
 <div class="helios-api-member-detail">
 
-<p class="helios-api-source">Source: <code>src/Helios.js:13836</code></p>
+<p class="helios-api-source">Source: <code>src/Helios.js:14056</code></p>
 <p>Read or update the active position source used for rendering and layout handoff.</p>
 <h4>Parameters</h4>
 <table class="helios-api-params">
@@ -1458,7 +1458,7 @@ helios.positions({
 
 <div class="helios-api-member-detail">
 
-<p class="helios-api-source">Source: <code>src/Helios.js:13866</code></p>
+<p class="helios-api-source">Source: <code>src/Helios.js:14086</code></p>
 <p>Snapshot all node positions from the active or supplied position delegate.</p>
 <h4>Parameters</h4>
 <table class="helios-api-params">
@@ -1484,13 +1484,13 @@ helios.snapshotDelegatePositions({
 
 <div class="helios-api-member-detail">
 
-<p class="helios-api-source">Source: <code>src/Helios.js:13894</code></p>
+<p class="helios-api-source">Source: <code>src/Helios.js:14114</code></p>
 <p>Snapshot selected node positions from the active position source.</p>
 <h4>Parameters</h4>
 <table class="helios-api-params">
 <thead><tr><th>Name</th><th>Type</th><th>Attributes</th><th>Default</th><th>Description</th></tr></thead>
 <tbody>
-<tr><td class="helios-api-param-name"><code>nodeIds</code></td><td class="helios-api-param-type"><code>Array</code>&lt;<code>number</code>&gt;|<code>TypedArray</code>|<code>number</code></td><td class="helios-api-param-attributes"></td><td class="helios-api-param-default"></td><td class="helios-api-param-description">Node indices to read.</td></tr>
+<tr><td class="helios-api-param-name"><code>nodeIds</code></td><td class="helios-api-param-type"><code>ArrayLike</code>&lt;<code>number</code>&gt;|<code>number</code></td><td class="helios-api-param-attributes"></td><td class="helios-api-param-default"></td><td class="helios-api-param-description">Node indices to read.</td></tr>
 <tr><td class="helios-api-param-name"><code>options</code></td><td class="helios-api-param-type"><code>Object</code></td><td class="helios-api-param-attributes">optional</td><td class="helios-api-param-default"></td><td class="helios-api-param-description">Readback options.</td></tr>
 <tr><td class="helios-api-param-name"><span class="helios-api-param-nested" title="options.out"><span aria-hidden="true">|</span><code>out</code></span></td><td class="helios-api-param-type"><code>Float32Array</code></td><td class="helios-api-param-attributes">optional</td><td class="helios-api-param-default"></td><td class="helios-api-param-description">Optional output buffer.</td></tr>
 <tr><td class="helios-api-param-name"><span class="helios-api-param-nested" title="options.delegate"><span aria-hidden="true">|</span><code>delegate</code></span></td><td class="helios-api-param-type"><code>PositionDelegate</code></td><td class="helios-api-param-attributes">optional</td><td class="helios-api-param-default"></td><td class="helios-api-param-description">Delegate override.</td></tr>
@@ -1510,7 +1510,7 @@ helios.snapshotNodePositions([0, 1, 2]);
 
 <div class="helios-api-member-detail">
 
-<p class="helios-api-source">Source: <code>src/Helios.js:13981</code></p>
+<p class="helios-api-source">Source: <code>src/Helios.js:14201</code></p>
 <p>Snapshot one node position from the active position source.</p>
 <h4>Parameters</h4>
 <table class="helios-api-params">
@@ -1531,13 +1531,13 @@ helios.snapshotNodePositions([0, 1, 2]);
 
 <div class="helios-api-member-detail">
 
-<p class="helios-api-source">Source: <code>src/Helios.js:14013</code></p>
+<p class="helios-api-source">Source: <code>src/Helios.js:14233</code></p>
 <p>Compute the centroid of selected nodes from the active position source.</p>
 <h4>Parameters</h4>
 <table class="helios-api-params">
 <thead><tr><th>Name</th><th>Type</th><th>Attributes</th><th>Default</th><th>Description</th></tr></thead>
 <tbody>
-<tr><td class="helios-api-param-name"><code>nodeIds</code></td><td class="helios-api-param-type"><code>Array</code>&lt;<code>number</code>&gt;|<code>TypedArray</code>|<code>number</code></td><td class="helios-api-param-attributes"></td><td class="helios-api-param-default"></td><td class="helios-api-param-description">Node indices to include.</td></tr>
+<tr><td class="helios-api-param-name"><code>nodeIds</code></td><td class="helios-api-param-type"><code>ArrayLike</code>&lt;<code>number</code>&gt;|<code>number</code></td><td class="helios-api-param-attributes"></td><td class="helios-api-param-default"></td><td class="helios-api-param-description">Node indices to include.</td></tr>
 <tr><td class="helios-api-param-name"><code>options</code></td><td class="helios-api-param-type"><code>Object</code></td><td class="helios-api-param-attributes">optional</td><td class="helios-api-param-default"></td><td class="helios-api-param-description">Readback options.</td></tr>
 <tr><td class="helios-api-param-name"><span class="helios-api-param-nested" title="options.out"><span aria-hidden="true">|</span><code>out</code></span></td><td class="helios-api-param-type"><code>Float32Array</code></td><td class="helios-api-param-attributes">optional</td><td class="helios-api-param-default"></td><td class="helios-api-param-description">Optional output buffer with length at least three.</td></tr>
 </tbody>
@@ -1556,7 +1556,7 @@ helios.snapshotNodeCentroid([0, 1, 2]);
 
 <div class="helios-api-member-detail">
 
-<p class="helios-api-source">Source: <code>src/Helios.js:14059</code></p>
+<p class="helios-api-source">Source: <code>src/Helios.js:14279</code></p>
 <p>Write the active delegate position snapshot back into the network position attribute.</p>
 <h4>Parameters</h4>
 <table class="helios-api-params">
@@ -1582,7 +1582,7 @@ helios.syncDelegatePositionsToNetwork({
 
 <div class="helios-api-member-detail">
 
-<p class="helios-api-source">Source: <code>src/Helios.js:14089</code></p>
+<p class="helios-api-source">Source: <code>src/Helios.js:14309</code></p>
 <p>Read or update GPU position interpolation settings.</p>
 <h4>Parameters</h4>
 <table class="helios-api-params">
@@ -1610,7 +1610,7 @@ helios.interpolation({
 
 <div class="helios-api-member-detail">
 
-<p class="helios-api-source">Source: <code>src/Helios.js:14239</code></p>
+<p class="helios-api-source">Source: <code>src/Helios.js:14459</code></p>
 <p>Alias for <code>layout(layout)</code>.</p>
 <h4>Parameters</h4>
 <table class="helios-api-params">
@@ -1629,7 +1629,7 @@ helios.interpolation({
 
 <div class="helios-api-member-detail">
 
-<p class="helios-api-source">Source: <code>src/Helios.js:14248</code></p>
+<p class="helios-api-source">Source: <code>src/Helios.js:14468</code></p>
 <p>Alias for <code>positions(options)</code>.</p>
 <h4>Parameters</h4>
 <table class="helios-api-params">
@@ -1654,7 +1654,7 @@ helios.setPositions({
 
 <div class="helios-api-member-detail">
 
-<p class="helios-api-source">Source: <code>src/Helios.js:14257</code></p>
+<p class="helios-api-source">Source: <code>src/Helios.js:14477</code></p>
 <p>Alias for <code>interpolation(options)</code>.</p>
 <h4>Parameters</h4>
 <table class="helios-api-params">
@@ -1679,7 +1679,7 @@ helios.setInterpolation({
 
 <div class="helios-api-member-detail">
 
-<p class="helios-api-source">Source: <code>src/Helios.js:14391</code></p>
+<p class="helios-api-source">Source: <code>src/Helios.js:14611</code></p>
 <p>Enable layout execution and optionally request a layout algorithm or parameters.</p>
 <h4>Parameters</h4>
 <table class="helios-api-params">
@@ -1699,7 +1699,7 @@ helios.setInterpolation({
 
 <div class="helios-api-member-detail">
 
-<p class="helios-api-source">Source: <code>src/Helios.js:14411</code></p>
+<p class="helios-api-source">Source: <code>src/Helios.js:14631</code></p>
 <p>Disable layout execution.</p>
 <h4>Parameters</h4>
 <table class="helios-api-params">
@@ -1718,11 +1718,11 @@ helios.setInterpolation({
 
 <a id="method-mappers" class="helios-api-member-anchor"></a>
 
-### `mappers({ nodeMapper, edgeMapper } = {})` &rarr; &#123;Object|Helios&#125;
+### `mappers({ nodeMapper, edgeMapper, labelMapper } = {})` &rarr; &#123;Object|Helios&#125;
 
 <div class="helios-api-member-detail">
 
-<p class="helios-api-source">Source: <code>src/Helios.js:13542</code></p>
+<p class="helios-api-source">Source: <code>src/Helios.js:13759</code></p>
 <p>Read, replace, or reset the default node and edge mapper collections.</p>
 <h4>Parameters</h4>
 <table class="helios-api-params">
@@ -1730,9 +1730,11 @@ helios.setInterpolation({
 <tbody>
 <tr><td class="helios-api-param-name"><code>mappers</code></td><td class="helios-api-param-type"><code>Object</code></td><td class="helios-api-param-attributes">optional</td><td class="helios-api-param-default"></td><td class="helios-api-param-description">Mapper replacements. Omit to read active mapper collections.</td></tr>
 <tr><td class="helios-api-param-name"><span class="helios-api-param-nested" title="mappers.nodeMapper"><span aria-hidden="true">|</span><code>nodeMapper</code></span></td><td class="helios-api-param-type"><a href="/docs/api/helios-web/Mapper/"><code>Mapper</code></a></td><td class="helios-api-param-attributes">optional</td><td class="helios-api-param-default"></td><td class="helios-api-param-description">Replacement default node mapper.</td></tr>
+<tr><td class="helios-api-param-name"><span class="helios-api-param-nested" title="mappers.labelMapper"><span aria-hidden="true">|</span><code>labelMapper</code></span></td><td class="helios-api-param-type"><a href="/docs/api/helios-web/Mapper/"><code>Mapper</code></a>|<code>null</code></td><td class="helios-api-param-attributes">optional</td><td class="helios-api-param-default"></td><td class="helios-api-param-description">Replacement label appearance mapper. Pass null to clear label mappings.</td></tr>
 <tr><td class="helios-api-param-name"><span class="helios-api-param-nested" title="mappers.edgeMapper"><span aria-hidden="true">|</span><code>edgeMapper</code></span></td><td class="helios-api-param-type"><a href="/docs/api/helios-web/Mapper/"><code>Mapper</code></a></td><td class="helios-api-param-attributes">optional</td><td class="helios-api-param-default"></td><td class="helios-api-param-description">Replacement default edge mapper.</td></tr>
 <tr><td class="helios-api-param-name"><code>nodeMapper</code></td><td class="helios-api-param-type"></td><td class="helios-api-param-attributes"></td><td class="helios-api-param-default"></td><td class="helios-api-param-description">Value passed to <code>mappers</code>.</td></tr>
-<tr><td class="helios-api-param-name"><code>edgeMapper</code></td><td class="helios-api-param-type"></td><td class="helios-api-param-attributes">optional</td><td class="helios-api-param-default"><code>{}</code></td><td class="helios-api-param-description">Value passed to <code>mappers</code>.</td></tr>
+<tr><td class="helios-api-param-name"><code>edgeMapper</code></td><td class="helios-api-param-type"></td><td class="helios-api-param-attributes"></td><td class="helios-api-param-default"></td><td class="helios-api-param-description">Value passed to <code>mappers</code>.</td></tr>
+<tr><td class="helios-api-param-name"><code>labelMapper</code></td><td class="helios-api-param-type"></td><td class="helios-api-param-attributes">optional</td><td class="helios-api-param-default"><code>{}</code></td><td class="helios-api-param-description">Value passed to <code>mappers</code>.</td></tr>
 </tbody>
 </table>
 <h4>Returns</h4>
@@ -1745,7 +1747,7 @@ helios.setInterpolation({
 
 <div class="helios-api-member-detail">
 
-<p class="helios-api-source">Source: <code>src/Helios.js:14284</code></p>
+<p class="helios-api-source">Source: <code>src/Helios.js:14504</code></p>
 <p>Alias for <code>mappers(mappers)</code>.</p>
 <h4>Parameters</h4>
 <table class="helios-api-params">
@@ -1762,13 +1764,105 @@ helios.setInterpolation({
 
 <p class="helios-api-section-description">Visual rendering settings for nodes, edges, labels, legends, density, shading, and background. <a href="AppearanceBehavior.md">AppearanceBehavior</a>, <a href="LabelsBehavior.md">LabelsBehavior</a>, and <a href="LegendsBehavior.md">LegendsBehavior</a> cover the built-in controls.</p>
 
+<a id="method-nodeshape" class="helios-api-member-anchor"></a>
+
+### `nodeShape(value)` &rarr; &#123;string|Helios&#125;
+
+<div class="helios-api-member-detail">
+
+<p class="helios-api-source">Source: <code>src/Helios.js:10539</code></p>
+<p>Read or set the default node contour. A shape mapper takes precedence. All contours cover the area of a circle with the configured node diameter. Decorated edges use the circle radius to trim their ends.</p>
+<h4>Parameters</h4>
+<table class="helios-api-params">
+<thead><tr><th>Name</th><th>Type</th><th>Attributes</th><th>Default</th><th>Description</th></tr></thead>
+<tbody>
+<tr><td class="helios-api-param-name"><code>value</code></td><td class="helios-api-param-type">&#x27;<code>circle</code>&#x27;|&#x27;<code>square</code>&#x27;|&#x27;<code>diamond</code>&#x27;|&#x27;<code>triangle</code>&#x27;|&#x27;<code>cross</code>&#x27;|&#x27;<code>star</code>&#x27;|&#x27;<code>wye</code>&#x27;|&#x27;<code>y</code>&#x27;|&#x27;<code>by</code>-<code>id</code>&#x27;</td><td class="helios-api-param-attributes">optional</td><td class="helios-api-param-default"></td><td class="helios-api-param-description"></td></tr>
+</tbody>
+</table>
+<h4>Returns</h4>
+<div class="helios-api-return"><p>The current contour when called without a value, or this Helios instance after setting it.</p><span class="helios-api-return-type"><strong>Type</strong> <code>string</code>|<a href="/docs/api/helios-web/Helios/"><code>Helios</code></a></span></div>
+<h4>Example</h4>
+<pre class="helios-api-example"><code>
+helios.nodeShape(NodeShape.Diamond);
+</code></pre>
+</div>
+
+<a id="method-edgedecoration" class="helios-api-member-anchor"></a>
+
+### `edgeDecoration(value)` &rarr; &#123;string|Helios&#125;
+
+<div class="helios-api-member-detail">
+
+<p class="helios-api-source">Source: <code>src/Helios.js:10554</code></p>
+<p>Read or set the fallback straight-edge style. An active decoration mapper takes precedence. The legacy by-id option cycles the four styles.</p>
+<h4>Parameters</h4>
+<table class="helios-api-params">
+<thead><tr><th>Name</th><th>Type</th><th>Attributes</th><th>Default</th><th>Description</th></tr></thead>
+<tbody>
+<tr><td class="helios-api-param-name"><code>value</code></td><td class="helios-api-param-type">&#x27;<code>solid</code>&#x27;|&#x27;<code>dashed</code>&#x27;|&#x27;<code>arrow</code>&#x27;|&#x27;<code>dashed</code>-<code>arrow</code>&#x27;|&#x27;<code>by</code>-<code>id</code>&#x27;|&#x27;<code>state</code>-<code>bits</code>&#x27;</td><td class="helios-api-param-attributes">optional</td><td class="helios-api-param-default"></td><td class="helios-api-param-description"></td></tr>
+</tbody>
+</table>
+<h4>Returns</h4>
+<div class="helios-api-return"><p>The current style when called without a value, or this Helios instance after setting it.</p><span class="helios-api-return-type"><strong>Type</strong> <code>string</code>|<a href="/docs/api/helios-web/Helios/"><code>Helios</code></a></span></div>
+<h4>Example</h4>
+<pre class="helios-api-example"><code>
+helios.edgeDecoration(EdgeDecoration.DashedArrow);
+</code></pre>
+</div>
+
+<a id="method-edgearrowhead" class="helios-api-member-anchor"></a>
+
+### `edgeArrowHead(value)` &rarr; &#123;string|Helios&#125;
+
+<div class="helios-api-member-detail">
+
+<p class="helios-api-source">Source: <code>src/Helios.js:10569</code></p>
+<p>Set the global target arrowhead shape.</p>
+<h4>Parameters</h4>
+<table class="helios-api-params">
+<thead><tr><th>Name</th><th>Type</th><th>Attributes</th><th>Default</th><th>Description</th></tr></thead>
+<tbody>
+<tr><td class="helios-api-param-name"><code>value</code></td><td class="helios-api-param-type">&#x27;<code>triangle</code>&#x27;|&#x27;<code>diamond</code>&#x27;|&#x27;<code>bar</code>&#x27;</td><td class="helios-api-param-attributes">optional</td><td class="helios-api-param-default"></td><td class="helios-api-param-description"></td></tr>
+</tbody>
+</table>
+<h4>Returns</h4>
+<div class="helios-api-return"><p>The current arrowhead when called without a value, or this Helios instance after setting it.</p><span class="helios-api-return-type"><strong>Type</strong> <code>string</code>|<a href="/docs/api/helios-web/Helios/"><code>Helios</code></a></span></div>
+<h4>Example</h4>
+<pre class="helios-api-example"><code>
+helios.edgeArrowHead(EdgeArrowHead.Diamond);
+</code></pre>
+</div>
+
+<a id="method-edgearrowscale" class="helios-api-member-anchor"></a>
+
+### `edgeArrowScale(value)` &rarr; &#123;number|Helios&#125;
+
+<div class="helios-api-member-detail">
+
+<p class="helios-api-source">Source: <code>src/Helios.js:10584</code></p>
+<p>Scale all target arrowheads independently of shaft width.</p>
+<h4>Parameters</h4>
+<table class="helios-api-params">
+<thead><tr><th>Name</th><th>Type</th><th>Attributes</th><th>Default</th><th>Description</th></tr></thead>
+<tbody>
+<tr><td class="helios-api-param-name"><code>value</code></td><td class="helios-api-param-type"><code>number</code></td><td class="helios-api-param-attributes">optional</td><td class="helios-api-param-default"></td><td class="helios-api-param-description"></td></tr>
+</tbody>
+</table>
+<h4>Returns</h4>
+<div class="helios-api-return"><p>The current scale when called without a value, or this Helios instance after setting it. The default is 1. Zero hides the head.</p><span class="helios-api-return-type"><strong>Type</strong> <code>number</code>|<a href="/docs/api/helios-web/Helios/"><code>Helios</code></a></span></div>
+<h4>Example</h4>
+<pre class="helios-api-example"><code>
+helios.edgeArrowScale(1.5);
+</code></pre>
+</div>
+
 <a id="method-edgewidthscale" class="helios-api-member-anchor"></a>
 
 ### `edgeWidthScale(value)` &rarr; &#123;number|Helios&#125;
 
 <div class="helios-api-member-detail">
 
-<p class="helios-api-source">Source: <code>src/Helios.js:10436</code></p>
+<p class="helios-api-source">Source: <code>src/Helios.js:10632</code></p>
 <p>Read or set the multiplier applied to edge width attributes.</p>
 <h4>Parameters</h4>
 <table class="helios-api-params">
@@ -1791,7 +1885,7 @@ helios.edgeWidthScale(1);
 
 <div class="helios-api-member-detail">
 
-<p class="helios-api-source">Source: <code>src/Helios.js:10449</code></p>
+<p class="helios-api-source">Source: <code>src/Helios.js:10645</code></p>
 <p>Read or set the constant edge width added before scaling.</p>
 <h4>Parameters</h4>
 <table class="helios-api-params">
@@ -1814,7 +1908,7 @@ helios.edgeWidthBase(1);
 
 <div class="helios-api-member-detail">
 
-<p class="helios-api-source">Source: <code>src/Helios.js:10462</code></p>
+<p class="helios-api-source">Source: <code>src/Helios.js:10658</code></p>
 <p>Read or set the multiplier applied to edge opacity attributes.</p>
 <h4>Parameters</h4>
 <table class="helios-api-params">
@@ -1837,7 +1931,7 @@ helios.edgeOpacityScale(1);
 
 <div class="helios-api-member-detail">
 
-<p class="helios-api-source">Source: <code>src/Helios.js:10475</code></p>
+<p class="helios-api-source">Source: <code>src/Helios.js:10671</code></p>
 <p>Read or set the constant edge opacity added before scaling.</p>
 <h4>Parameters</h4>
 <table class="helios-api-params">
@@ -1860,7 +1954,7 @@ helios.edgeOpacityBase(1);
 
 <div class="helios-api-member-detail">
 
-<p class="helios-api-source">Source: <code>src/Helios.js:10488</code></p>
+<p class="helios-api-source">Source: <code>src/Helios.js:10684</code></p>
 <p>Read or set the multiplier applied to node opacity attributes.</p>
 <h4>Parameters</h4>
 <table class="helios-api-params">
@@ -1883,7 +1977,7 @@ helios.nodeOpacityScale(1);
 
 <div class="helios-api-member-detail">
 
-<p class="helios-api-source">Source: <code>src/Helios.js:10501</code></p>
+<p class="helios-api-source">Source: <code>src/Helios.js:10697</code></p>
 <p>Read or set the constant node opacity added before scaling.</p>
 <h4>Parameters</h4>
 <table class="helios-api-params">
@@ -1906,7 +2000,7 @@ helios.nodeOpacityBase(1);
 
 <div class="helios-api-member-detail">
 
-<p class="helios-api-source">Source: <code>src/Helios.js:10514</code></p>
+<p class="helios-api-source">Source: <code>src/Helios.js:10710</code></p>
 <p>Read or set the multiplier applied to node size attributes.</p>
 <h4>Parameters</h4>
 <table class="helios-api-params">
@@ -1929,7 +2023,7 @@ helios.nodeSizeScale(true);
 
 <div class="helios-api-member-detail">
 
-<p class="helios-api-source">Source: <code>src/Helios.js:10527</code></p>
+<p class="helios-api-source">Source: <code>src/Helios.js:10723</code></p>
 <p>Read or set the constant node radius added before scaling.</p>
 <h4>Parameters</h4>
 <table class="helios-api-params">
@@ -1952,7 +2046,7 @@ helios.nodeSizeBase(true);
 
 <div class="helios-api-member-detail">
 
-<p class="helios-api-source">Source: <code>src/Helios.js:10540</code></p>
+<p class="helios-api-source">Source: <code>src/Helios.js:10736</code></p>
 <p>Read or set semantic zoom compensation for node and label sizing.</p>
 <h4>Parameters</h4>
 <table class="helios-api-params">
@@ -1975,7 +2069,7 @@ helios.semanticZoomExponent(1);
 
 <div class="helios-api-member-detail">
 
-<p class="helios-api-source">Source: <code>src/Helios.js:10555</code></p>
+<p class="helios-api-source">Source: <code>src/Helios.js:10751</code></p>
 <p>Read or set the multiplier applied to node outline width attributes.</p>
 <h4>Parameters</h4>
 <table class="helios-api-params">
@@ -1998,7 +2092,7 @@ helios.nodeOutlineWidthScale(1);
 
 <div class="helios-api-member-detail">
 
-<p class="helios-api-source">Source: <code>src/Helios.js:10568</code></p>
+<p class="helios-api-source">Source: <code>src/Helios.js:10764</code></p>
 <p>Read or set the constant node outline width added before scaling.</p>
 <h4>Parameters</h4>
 <table class="helios-api-params">
@@ -2021,7 +2115,7 @@ helios.nodeOutlineWidthBase(1);
 
 <div class="helios-api-member-detail">
 
-<p class="helios-api-source">Source: <code>src/Helios.js:10581</code></p>
+<p class="helios-api-source">Source: <code>src/Helios.js:10777</code></p>
 <p>Read or set the default node outline color.</p>
 <h4>Parameters</h4>
 <table class="helios-api-params">
@@ -2044,7 +2138,7 @@ helios.nodeOutlineColor(&#x27;#4aa3ff&#x27;);
 
 <div class="helios-api-member-detail">
 
-<p class="helios-api-source">Source: <code>src/Helios.js:10598</code></p>
+<p class="helios-api-source">Source: <code>src/Helios.js:10794</code></p>
 <p>Read or set whether outline attributes participate in node styling.</p>
 <h4>Parameters</h4>
 <table class="helios-api-params">
@@ -2067,7 +2161,7 @@ helios.nodeOutlineUseAttributes(1);
 
 <div class="helios-api-member-detail">
 
-<p class="helios-api-source">Source: <code>src/Helios.js:10611</code></p>
+<p class="helios-api-source">Source: <code>src/Helios.js:10807</code></p>
 <p>Read or set how far edge geometry is trimmed away from node centers.</p>
 <h4>Parameters</h4>
 <table class="helios-api-params">
@@ -2090,7 +2184,7 @@ helios.edgeEndpointTrim(1);
 
 <div class="helios-api-member-detail">
 
-<p class="helios-api-source">Source: <code>src/Helios.js:10624</code></p>
+<p class="helios-api-source">Source: <code>src/Helios.js:10820</code></p>
 <p>Read or set whether rendered edge width is clamped by endpoint node diameter.</p>
 <h4>Parameters</h4>
 <table class="helios-api-params">
@@ -2113,7 +2207,7 @@ helios.edgeWidthClampToNodeDiameter(1);
 
 <div class="helios-api-member-detail">
 
-<p class="helios-api-source">Source: <code>src/Helios.js:10640</code></p>
+<p class="helios-api-source">Source: <code>src/Helios.js:10836</code></p>
 <p>Read or set whether node rendering blends visually with adjacent edges.</p>
 <h4>Parameters</h4>
 <table class="helios-api-params">
@@ -2136,7 +2230,7 @@ helios.nodeBlendWithEdges(true);
 
 <div class="helios-api-member-detail">
 
-<p class="helios-api-source">Source: <code>src/Helios.js:10653</code></p>
+<p class="helios-api-source">Source: <code>src/Helios.js:10849</code></p>
 <p>Read or set whether edge fragments write to the depth buffer.</p>
 <h4>Parameters</h4>
 <table class="helios-api-params">
@@ -2159,7 +2253,7 @@ helios.edgeDepthWrite(true);
 
 <div class="helios-api-member-detail">
 
-<p class="helios-api-source">Source: <code>src/Helios.js:10666</code></p>
+<p class="helios-api-source">Source: <code>src/Helios.js:10862</code></p>
 <p>Read or set the manual fast edge-rendering override.</p>
 <h4>Parameters</h4>
 <table class="helios-api-params">
@@ -2182,7 +2276,7 @@ helios.edgeFastRendering(true);
 
 <div class="helios-api-member-detail">
 
-<p class="helios-api-source">Source: <code>src/Helios.js:10679</code></p>
+<p class="helios-api-source">Source: <code>src/Helios.js:10875</code></p>
 <p>Read or set whether shaded rendering is enabled.</p>
 <h4>Parameters</h4>
 <table class="helios-api-params">
@@ -2205,7 +2299,7 @@ helios.shadedEnabled(true);
 
 <div class="helios-api-member-detail">
 
-<p class="helios-api-source">Source: <code>src/Helios.js:10695</code></p>
+<p class="helios-api-source">Source: <code>src/Helios.js:10891</code></p>
 <p>Read or set whether node geometry receives shaded lighting.</p>
 <h4>Parameters</h4>
 <table class="helios-api-params">
@@ -2228,7 +2322,7 @@ helios.shadedNodes(true);
 
 <div class="helios-api-member-detail">
 
-<p class="helios-api-source">Source: <code>src/Helios.js:10711</code></p>
+<p class="helios-api-source">Source: <code>src/Helios.js:10907</code></p>
 <p>Read or set whether edge geometry receives shaded lighting.</p>
 <h4>Parameters</h4>
 <table class="helios-api-params">
@@ -2251,7 +2345,7 @@ helios.shadedEdges(true);
 
 <div class="helios-api-member-detail">
 
-<p class="helios-api-source">Source: <code>src/Helios.js:10727</code></p>
+<p class="helios-api-source">Source: <code>src/Helios.js:10923</code></p>
 <p>Read or set the directional light vector used by shaded rendering.</p>
 <h4>Parameters</h4>
 <table class="helios-api-params">
@@ -2274,7 +2368,7 @@ helios.shadedLightDirection(1);
 
 <div class="helios-api-member-detail">
 
-<p class="helios-api-source">Source: <code>src/Helios.js:10742</code></p>
+<p class="helios-api-source">Source: <code>src/Helios.js:10938</code></p>
 <p>Read or set the x component of the shaded light direction.</p>
 <h4>Parameters</h4>
 <table class="helios-api-params">
@@ -2297,7 +2391,7 @@ helios.shadedLightDirectionX(1);
 
 <div class="helios-api-member-detail">
 
-<p class="helios-api-source">Source: <code>src/Helios.js:10757</code></p>
+<p class="helios-api-source">Source: <code>src/Helios.js:10953</code></p>
 <p>Read or set the y component of the shaded light direction.</p>
 <h4>Parameters</h4>
 <table class="helios-api-params">
@@ -2320,7 +2414,7 @@ helios.shadedLightDirectionY(1);
 
 <div class="helios-api-member-detail">
 
-<p class="helios-api-source">Source: <code>src/Helios.js:10772</code></p>
+<p class="helios-api-source">Source: <code>src/Helios.js:10968</code></p>
 <p>Read or set the z component of the shaded light direction.</p>
 <h4>Parameters</h4>
 <table class="helios-api-params">
@@ -2343,7 +2437,7 @@ helios.shadedLightDirectionZ(1);
 
 <div class="helios-api-member-detail">
 
-<p class="helios-api-source">Source: <code>src/Helios.js:10787</code></p>
+<p class="helios-api-source">Source: <code>src/Helios.js:10983</code></p>
 <p>Read or set the direct light color used by shaded rendering.</p>
 <h4>Parameters</h4>
 <table class="helios-api-params">
@@ -2366,7 +2460,7 @@ helios.shadedLightColor(&#x27;#4aa3ff&#x27;);
 
 <div class="helios-api-member-detail">
 
-<p class="helios-api-source">Source: <code>src/Helios.js:10806</code></p>
+<p class="helios-api-source">Source: <code>src/Helios.js:11002</code></p>
 <p>Read or set the upper hemisphere ambient color for shaded rendering.</p>
 <h4>Parameters</h4>
 <table class="helios-api-params">
@@ -2389,7 +2483,7 @@ helios.shadedAmbientTopColor(&#x27;#4aa3ff&#x27;);
 
 <div class="helios-api-member-detail">
 
-<p class="helios-api-source">Source: <code>src/Helios.js:10825</code></p>
+<p class="helios-api-source">Source: <code>src/Helios.js:11021</code></p>
 <p>Read or set the lower hemisphere ambient color for shaded rendering.</p>
 <h4>Parameters</h4>
 <table class="helios-api-params">
@@ -2412,7 +2506,7 @@ helios.shadedAmbientBottomColor(&#x27;#4aa3ff&#x27;);
 
 <div class="helios-api-member-detail">
 
-<p class="helios-api-source">Source: <code>src/Helios.js:10844</code></p>
+<p class="helios-api-source">Source: <code>src/Helios.js:11040</code></p>
 <p>Read or set diffuse lighting strength for shaded rendering.</p>
 <h4>Parameters</h4>
 <table class="helios-api-params">
@@ -2435,7 +2529,7 @@ helios.shadedDiffuseStrength(1);
 
 <div class="helios-api-member-detail">
 
-<p class="helios-api-source">Source: <code>src/Helios.js:10862</code></p>
+<p class="helios-api-source">Source: <code>src/Helios.js:11058</code></p>
 <p>Read or set ambient lighting strength for shaded rendering.</p>
 <h4>Parameters</h4>
 <table class="helios-api-params">
@@ -2458,7 +2552,7 @@ helios.shadedAmbientStrength(1);
 
 <div class="helios-api-member-detail">
 
-<p class="helios-api-source">Source: <code>src/Helios.js:10880</code></p>
+<p class="helios-api-source">Source: <code>src/Helios.js:11076</code></p>
 <p>Read or set the specular highlight color for shaded rendering.</p>
 <h4>Parameters</h4>
 <table class="helios-api-params">
@@ -2481,7 +2575,7 @@ helios.shadedSpecularColor(&#x27;#4aa3ff&#x27;);
 
 <div class="helios-api-member-detail">
 
-<p class="helios-api-source">Source: <code>src/Helios.js:10899</code></p>
+<p class="helios-api-source">Source: <code>src/Helios.js:11095</code></p>
 <p>Read or set specular highlight strength for shaded rendering.</p>
 <h4>Parameters</h4>
 <table class="helios-api-params">
@@ -2504,7 +2598,7 @@ helios.shadedSpecularStrength(1);
 
 <div class="helios-api-member-detail">
 
-<p class="helios-api-source">Source: <code>src/Helios.js:10917</code></p>
+<p class="helios-api-source">Source: <code>src/Helios.js:11113</code></p>
 <p>Read or set specular shininess for shaded rendering.</p>
 <h4>Parameters</h4>
 <table class="helios-api-params">
@@ -2527,7 +2621,7 @@ helios.shadedShininess(1);
 
 <div class="helios-api-member-detail">
 
-<p class="helios-api-source">Source: <code>src/Helios.js:10935</code></p>
+<p class="helios-api-source">Source: <code>src/Helios.js:11131</code></p>
 <p>Read or set whether screen-space ambient occlusion is enabled.</p>
 <h4>Parameters</h4>
 <table class="helios-api-params">
@@ -2550,7 +2644,7 @@ helios.ambientOcclusionEnabled(true);
 
 <div class="helios-api-member-detail">
 
-<p class="helios-api-source">Source: <code>src/Helios.js:10951</code></p>
+<p class="helios-api-source">Source: <code>src/Helios.js:11147</code></p>
 <p>Read or set whether ambient occlusion is applied to nodes.</p>
 <h4>Parameters</h4>
 <table class="helios-api-params">
@@ -2573,7 +2667,7 @@ helios.ambientOcclusionNodes(true);
 
 <div class="helios-api-member-detail">
 
-<p class="helios-api-source">Source: <code>src/Helios.js:10967</code></p>
+<p class="helios-api-source">Source: <code>src/Helios.js:11163</code></p>
 <p>Read or set whether ambient occlusion is applied to edges.</p>
 <h4>Parameters</h4>
 <table class="helios-api-params">
@@ -2596,7 +2690,7 @@ helios.ambientOcclusionEdges(true);
 
 <div class="helios-api-member-detail">
 
-<p class="helios-api-source">Source: <code>src/Helios.js:10983</code></p>
+<p class="helios-api-source">Source: <code>src/Helios.js:11179</code></p>
 <p>Read or set ambient occlusion strength.</p>
 <h4>Parameters</h4>
 <table class="helios-api-params">
@@ -2619,7 +2713,7 @@ helios.ambientOcclusionStrength(1);
 
 <div class="helios-api-member-detail">
 
-<p class="helios-api-source">Source: <code>src/Helios.js:11001</code></p>
+<p class="helios-api-source">Source: <code>src/Helios.js:11197</code></p>
 <p>Read or set ambient occlusion sampling radius.</p>
 <h4>Parameters</h4>
 <table class="helios-api-params">
@@ -2642,7 +2736,7 @@ helios.ambientOcclusionRadius(1);
 
 <div class="helios-api-member-detail">
 
-<p class="helios-api-source">Source: <code>src/Helios.js:11019</code></p>
+<p class="helios-api-source">Source: <code>src/Helios.js:11215</code></p>
 <p>Read or set ambient occlusion depth bias.</p>
 <h4>Parameters</h4>
 <table class="helios-api-params">
@@ -2665,7 +2759,7 @@ helios.ambientOcclusionBias(1);
 
 <div class="helios-api-member-detail">
 
-<p class="helios-api-source">Source: <code>src/Helios.js:11037</code></p>
+<p class="helios-api-source">Source: <code>src/Helios.js:11233</code></p>
 <p>Read or set ambient occlusion compositing mode.</p>
 <h4>Parameters</h4>
 <table class="helios-api-params">
@@ -2688,7 +2782,7 @@ helios.ambientOcclusionMode(&#x27;auto&#x27;);
 
 <div class="helios-api-member-detail">
 
-<p class="helios-api-source">Source: <code>src/Helios.js:11057</code></p>
+<p class="helios-api-source">Source: <code>src/Helios.js:11253</code></p>
 <p>Read or set ambient occlusion intensity scaling.</p>
 <h4>Parameters</h4>
 <table class="helios-api-params">
@@ -2711,7 +2805,7 @@ helios.ambientOcclusionIntensityScale(1);
 
 <div class="helios-api-member-detail">
 
-<p class="helios-api-source">Source: <code>src/Helios.js:11075</code></p>
+<p class="helios-api-source">Source: <code>src/Helios.js:11271</code></p>
 <p>Read or set ambient occlusion intensity offset.</p>
 <h4>Parameters</h4>
 <table class="helios-api-params">
@@ -2734,7 +2828,7 @@ helios.ambientOcclusionIntensityShift(1);
 
 <div class="helios-api-member-detail">
 
-<p class="helios-api-source">Source: <code>src/Helios.js:11093</code></p>
+<p class="helios-api-source">Source: <code>src/Helios.js:11289</code></p>
 <p>Read or set ambient occlusion quality preset.</p>
 <h4>Parameters</h4>
 <table class="helios-api-params">
@@ -2757,7 +2851,7 @@ helios.ambientOcclusionQuality(&#x27;auto&#x27;);
 
 <div class="helios-api-member-detail">
 
-<p class="helios-api-source">Source: <code>src/Helios.js:11113</code></p>
+<p class="helios-api-source">Source: <code>src/Helios.js:11309</code></p>
 <p>Read or update the adaptive edge-quality policy used to switch fast edge rendering on slow frames.</p>
 <h4>Parameters</h4>
 <table class="helios-api-params">
@@ -2782,7 +2876,7 @@ helios.edgeAdaptiveQuality({
 
 <div class="helios-api-member-detail">
 
-<p class="helios-api-source">Source: <code>src/Helios.js:11156</code></p>
+<p class="helios-api-source">Source: <code>src/Helios.js:11352</code></p>
 <p>Read or set whether adaptive edge quality is enabled.</p>
 <h4>Parameters</h4>
 <table class="helios-api-params">
@@ -2805,7 +2899,7 @@ helios.edgeAdaptiveQualityEnabled(true);
 
 <div class="helios-api-member-detail">
 
-<p class="helios-api-source">Source: <code>src/Helios.js:11170</code></p>
+<p class="helios-api-source">Source: <code>src/Helios.js:11366</code></p>
 <p>Read or set the frame-time threshold that counts as slow for adaptive edge quality.</p>
 <h4>Parameters</h4>
 <table class="helios-api-params">
@@ -2828,7 +2922,7 @@ helios.edgeAdaptiveQualitySlowFrameThresholdMs(1);
 
 <div class="helios-api-member-detail">
 
-<p class="helios-api-source">Source: <code>src/Helios.js:11184</code></p>
+<p class="helios-api-source">Source: <code>src/Helios.js:11380</code></p>
 <p>Read or set how many recent frames are averaged before adaptive quality changes.</p>
 <h4>Parameters</h4>
 <table class="helios-api-params">
@@ -2851,7 +2945,7 @@ helios.edgeAdaptiveQualitySlowFrameConsecutiveFrames(&#x27;auto&#x27;);
 
 <div class="helios-api-member-detail">
 
-<p class="helios-api-source">Source: <code>src/Helios.js:11198</code></p>
+<p class="helios-api-source">Source: <code>src/Helios.js:11394</code></p>
 <p>Read or set how often adaptive quality probes full-quality edge rendering.</p>
 <h4>Parameters</h4>
 <table class="helios-api-params">
@@ -2874,7 +2968,7 @@ helios.edgeAdaptiveQualityProbeIntervalMs(1);
 
 <div class="helios-api-member-detail">
 
-<p class="helios-api-source">Source: <code>src/Helios.js:11212</code></p>
+<p class="helios-api-source">Source: <code>src/Helios.js:11408</code></p>
 <p>Read or set how long adaptive quality stays fast after interaction.</p>
 <h4>Parameters</h4>
 <table class="helios-api-params">
@@ -2897,7 +2991,7 @@ helios.edgeAdaptiveQualityInteractionHoldMs(&#x27;auto&#x27;);
 
 <div class="helios-api-member-detail">
 
-<p class="helios-api-source">Source: <code>src/Helios.js:11226</code></p>
+<p class="helios-api-source">Source: <code>src/Helios.js:11422</code></p>
 <p>Read or set whether camera interaction forces fast edge rendering.</p>
 <h4>Parameters</h4>
 <table class="helios-api-params">
@@ -2920,7 +3014,7 @@ helios.edgeAdaptiveQualityFastDuringCamera(true);
 
 <div class="helios-api-member-detail">
 
-<p class="helios-api-source">Source: <code>src/Helios.js:11240</code></p>
+<p class="helios-api-source">Source: <code>src/Helios.js:11436</code></p>
 <p>Read or set whether active layout ticks force fast edge rendering.</p>
 <h4>Parameters</h4>
 <table class="helios-api-params">
@@ -2943,7 +3037,7 @@ helios.edgeAdaptiveQualityFastDuringLayout(true);
 
 <div class="helios-api-member-detail">
 
-<p class="helios-api-source">Source: <code>src/Helios.js:11254</code></p>
+<p class="helios-api-source">Source: <code>src/Helios.js:11450</code></p>
 <p>Read or set the renderer background color.</p>
 <h4>Parameters</h4>
 <table class="helios-api-params">
@@ -2966,7 +3060,7 @@ helios.background(&#x27;#4aa3ff&#x27;);
 
 <div class="helios-api-member-detail">
 
-<p class="helios-api-source">Source: <code>src/Helios.js:11271</code></p>
+<p class="helios-api-source">Source: <code>src/Helios.js:11467</code></p>
 <p>Alias for <code>background(color)</code>.</p>
 <h4>Parameters</h4>
 <table class="helios-api-params">
@@ -2989,7 +3083,7 @@ helios.clearColor(&#x27;#4aa3ff&#x27;);
 
 <div class="helios-api-member-detail">
 
-<p class="helios-api-source">Source: <code>src/Helios.js:11284</code></p>
+<p class="helios-api-source">Source: <code>src/Helios.js:11480</code></p>
 <p>Read or set the renderer supersampling preset.</p>
 <h4>Parameters</h4>
 <table class="helios-api-params">
@@ -3012,7 +3106,7 @@ helios.supersampling(1);
 
 <div class="helios-api-member-detail">
 
-<p class="helios-api-source">Source: <code>src/Helios.js:12095</code></p>
+<p class="helios-api-source">Source: <code>src/Helios.js:12291</code></p>
 <p>Read or set the edge transparency compositing mode.</p>
 <h4>Parameters</h4>
 <table class="helios-api-params">
@@ -3033,13 +3127,59 @@ helios.edgeTransparencyMode(&#x27;2d&#x27;);
 
 <p class="helios-api-section-description">Render requests, picking, framebuffer inspection, and attribute tracking. <a href="HoverBehavior.md">HoverBehavior</a> and <a href="SelectionBehavior.md">SelectionBehavior</a> use these lower-level hooks.</p>
 
+<a id="method-edgerouting" class="helios-api-member-anchor"></a>
+
+### `edgeRouting(value)` &rarr; &#123;import(&#x27;./apiValues.js&#x27;).EdgeRouting|Helios&#125;
+
+<div class="helios-api-member-detail">
+
+<p class="helios-api-source">Source: <code>src/Helios.js:10598</code></p>
+<p>Set how parallel and reciprocal edges separate. Clockwise bends every directed edge from source to target in the current view.</p>
+<h4>Parameters</h4>
+<table class="helios-api-params">
+<thead><tr><th>Name</th><th>Type</th><th>Attributes</th><th>Default</th><th>Description</th></tr></thead>
+<tbody>
+<tr><td class="helios-api-param-name"><code>value</code></td><td class="helios-api-param-type"><code>import</code>(&#x27;./<code>apiValues</code>.<code>js</code>&#x27;).<code>EdgeRouting</code></td><td class="helios-api-param-attributes">optional</td><td class="helios-api-param-default"></td><td class="helios-api-param-description">&#x27;off&#x27;, &#x27;offset&#x27;, &#x27;curved&#x27; or &#x27;clockwise&#x27;.</td></tr>
+</tbody>
+</table>
+<h4>Returns</h4>
+<div class="helios-api-return"><p>Current mode when omitted, otherwise this instance.</p><span class="helios-api-return-type"><strong>Type</strong> <code>import</code>(&#x27;./<code>apiValues</code>.<code>js</code>&#x27;).<code>EdgeRouting</code>|<a href="/docs/api/helios-web/Helios/"><code>Helios</code></a></span></div>
+<h4>Example</h4>
+<pre class="helios-api-example"><code>
+helios.edgeRouting(1);
+</code></pre>
+</div>
+
+<a id="method-edgeselfloops" class="helios-api-member-anchor"></a>
+
+### `edgeSelfLoops(value)` &rarr; &#123;boolean|Helios&#125;
+
+<div class="helios-api-member-detail">
+
+<p class="helios-api-source">Source: <code>src/Helios.js:10613</code></p>
+<p>Draw self-loops around their node. Repeated loops get separate routes.</p>
+<h4>Parameters</h4>
+<table class="helios-api-params">
+<thead><tr><th>Name</th><th>Type</th><th>Attributes</th><th>Default</th><th>Description</th></tr></thead>
+<tbody>
+<tr><td class="helios-api-param-name"><code>value</code></td><td class="helios-api-param-type"><code>boolean</code></td><td class="helios-api-param-attributes">optional</td><td class="helios-api-param-default"></td><td class="helios-api-param-description">Enable self-loop rendering. Defaults to false.</td></tr>
+</tbody>
+</table>
+<h4>Returns</h4>
+<div class="helios-api-return"><p>Current setting when omitted, otherwise this instance.</p><span class="helios-api-return-type"><strong>Type</strong> <code>boolean</code>|<a href="/docs/api/helios-web/Helios/"><code>Helios</code></a></span></div>
+<h4>Example</h4>
+<pre class="helios-api-example"><code>
+helios.edgeSelfLoops(true);
+</code></pre>
+</div>
+
 <a id="method-requestrender" class="helios-api-member-anchor"></a>
 
 ### `requestRender()` &rarr; &#123;Helios&#125;
 
 <div class="helios-api-member-detail">
 
-<p class="helios-api-source">Source: <code>src/Helios.js:14423</code></p>
+<p class="helios-api-source">Source: <code>src/Helios.js:14643</code></p>
 <p>Schedule a render frame.</p>
 <h4>Returns</h4>
 <div class="helios-api-return"><p>This Helios instance.</p><span class="helios-api-return-type"><strong>Type</strong> <a href="/docs/api/helios-web/Helios/"><code>Helios</code></a></span></div>
@@ -3051,7 +3191,7 @@ helios.edgeTransparencyMode(&#x27;2d&#x27;);
 
 <div class="helios-api-member-detail">
 
-<p class="helios-api-source">Source: <code>src/Helios.js:14466</code></p>
+<p class="helios-api-source">Source: <code>src/Helios.js:14686</code></p>
 <p>Render one frame immediately when manual rendering is enabled.</p>
 <h4>Returns</h4>
 <div class="helios-api-return"><span class="helios-api-return-type"><strong>Type</strong> <code>void</code></span></div>
@@ -3063,7 +3203,7 @@ helios.edgeTransparencyMode(&#x27;2d&#x27;);
 
 <div class="helios-api-member-detail">
 
-<p class="helios-api-source">Source: <code>src/Helios.js:14512</code></p>
+<p class="helios-api-source">Source: <code>src/Helios.js:14732</code></p>
 <p>Enable offscreen attribute tracking for picking.</p>
 <h4>Parameters</h4>
 <table class="helios-api-params">
@@ -3084,7 +3224,7 @@ helios.edgeTransparencyMode(&#x27;2d&#x27;);
 
 <div class="helios-api-member-detail">
 
-<p class="helios-api-source">Source: <code>src/Helios.js:14535</code></p>
+<p class="helios-api-source">Source: <code>src/Helios.js:14755</code></p>
 <p>Disable attribute tracking for a scope or for all scopes.</p>
 <h4>Parameters</h4>
 <table class="helios-api-params">
@@ -3103,7 +3243,7 @@ helios.edgeTransparencyMode(&#x27;2d&#x27;);
 
 <div class="helios-api-member-detail">
 
-<p class="helios-api-source">Source: <code>src/Helios.js:14546</code></p>
+<p class="helios-api-source">Source: <code>src/Helios.js:14766</code></p>
 <p>Render the attribute-tracking target for the current frame.</p>
 <h4>Returns</h4>
 <div class="helios-api-return"><p>Tracking render result, or <code>null</code> when tracking is disabled.</p><span class="helios-api-return-type"><strong>Type</strong> <code>Promise</code>&lt;<code>Object</code>|<code>null</code>&gt;</span></div>
@@ -3115,7 +3255,7 @@ helios.edgeTransparencyMode(&#x27;2d&#x27;);
 
 <div class="helios-api-member-detail">
 
-<p class="helios-api-source">Source: <code>src/Helios.js:14566</code></p>
+<p class="helios-api-source">Source: <code>src/Helios.js:14786</code></p>
 <p>Pick encoded node and edge attributes at viewport coordinates.</p>
 <h4>Parameters</h4>
 <table class="helios-api-params">
@@ -3135,7 +3275,7 @@ helios.edgeTransparencyMode(&#x27;2d&#x27;);
 
 <div class="helios-api-member-detail">
 
-<p class="helios-api-source">Source: <code>src/Helios.js:14579</code></p>
+<p class="helios-api-source">Source: <code>src/Helios.js:14799</code></p>
 <p>Returns a Map of framebuffer/attachment references to monotonically increasing &quot;version&quot; counters (wrapping at Number.MAX_SAFE_INTEGER). Keys are live object references (e.g. RenderTarget instances, WebGLFramebuffer, GPUTexture) so they can be used for identity comparisons.</p>
 <h4>Example</h4>
 <pre class="helios-api-example"><code>
@@ -3149,7 +3289,7 @@ const value = helios.getFramebufferVersionsByRefMap();
 
 <div class="helios-api-member-detail">
 
-<p class="helios-api-source">Source: <code>src/Helios.js:14618</code></p>
+<p class="helios-api-source">Source: <code>src/Helios.js:14838</code></p>
 <p>Returns framebuffer/attachment information keyed by a meaningful name. Values include the version counter and a minimal shape description. Key format conventions: - <code>attributes.&lt;attributeName&gt;.&lt;scope&gt;.&lt;tracking|picking&gt;[.&lt;depth&gt;]</code> - <code>render.&lt;variation&gt;</code></p>
 <h4>Example</h4>
 <pre class="helios-api-example"><code>
@@ -3163,7 +3303,7 @@ const value = helios.getFramebufferInformation();
 
 <div class="helios-api-member-detail">
 
-<p class="helios-api-source">Source: <code>src/Helios.js:14751</code></p>
+<p class="helios-api-source">Source: <code>src/Helios.js:14971</code></p>
 <p>Returns an object keyed by a meaningful framebuffer name, where each value is the version counter. Key format conventions: - <code>attributes.&lt;attributeName&gt;.&lt;scope&gt;.&lt;tracking|picking&gt;[.&lt;depth&gt;]</code> - <code>render.&lt;variation&gt;</code></p>
 <h4>Example</h4>
 <pre class="helios-api-example"><code>
@@ -3177,7 +3317,7 @@ const value = helios.getFramebufferVersions();
 
 <div class="helios-api-member-detail">
 
-<p class="helios-api-source">Source: <code>src/Helios.js:14819</code></p>
+<p class="helios-api-source">Source: <code>src/Helios.js:15039</code></p>
 <p>Return framebuffer resource versions keyed by reference for renderer diagnostics.</p>
 <h4>Returns</h4>
 <div class="helios-api-return"><p>Plain object mapping framebuffer references to version numbers.</p><span class="helios-api-return-type"><strong>Type</strong> <code>Object</code></span></div>
@@ -3193,7 +3333,7 @@ const value = helios.getFramebufferVersionsByRef();
 
 <div class="helios-api-member-detail">
 
-<p class="helios-api-source">Source: <code>src/Helios.js:14831</code></p>
+<p class="helios-api-source">Source: <code>src/Helios.js:15051</code></p>
 <p>Enable pointer picking for nodes.</p>
 <h4>Parameters</h4>
 <table class="helios-api-params">
@@ -3218,7 +3358,7 @@ helios.enableNodePicking({
 
 <div class="helios-api-member-detail">
 
-<p class="helios-api-source">Source: <code>src/Helios.js:14847</code></p>
+<p class="helios-api-source">Source: <code>src/Helios.js:15067</code></p>
 <p>Enable pointer picking for edges.</p>
 <h4>Parameters</h4>
 <table class="helios-api-params">
@@ -3243,7 +3383,7 @@ helios.enableEdgePicking({
 
 <div class="helios-api-member-detail">
 
-<p class="helios-api-source">Source: <code>src/Helios.js:14862</code></p>
+<p class="helios-api-source">Source: <code>src/Helios.js:15082</code></p>
 <p>Disable node pointer picking.</p>
 <h4>Returns</h4>
 <div class="helios-api-return"><p>This Helios instance.</p><span class="helios-api-return-type"><strong>Type</strong> <a href="/docs/api/helios-web/Helios/"><code>Helios</code></a></span></div>
@@ -3255,7 +3395,7 @@ helios.enableEdgePicking({
 
 <div class="helios-api-member-detail">
 
-<p class="helios-api-source">Source: <code>src/Helios.js:14875</code></p>
+<p class="helios-api-source">Source: <code>src/Helios.js:15095</code></p>
 <p>Disable edge pointer picking.</p>
 <h4>Returns</h4>
 <div class="helios-api-return"><p>This Helios instance.</p><span class="helios-api-return-type"><strong>Type</strong> <a href="/docs/api/helios-web/Helios/"><code>Helios</code></a></span></div>
@@ -3271,7 +3411,7 @@ helios.enableEdgePicking({
 
 <div class="helios-api-member-detail">
 
-<p class="helios-api-source">Source: <code>src/Helios.js:2794</code></p>
+<p class="helios-api-source">Source: <code>src/Helios.js:2831</code></p>
 <p>Return the UI control metadata registered for one Helios setting.</p>
 <h4>Parameters</h4>
 <table class="helios-api-params">
@@ -3292,7 +3432,7 @@ helios.enableEdgePicking({
 
 <div class="helios-api-member-detail">
 
-<p class="helios-api-source">Source: <code>src/Helios.js:11765</code></p>
+<p class="helios-api-source">Source: <code>src/Helios.js:11961</code></p>
 <p>Read or update the screen-space density overlay configuration.</p>
 <h4>Parameters</h4>
 <table class="helios-api-params">
@@ -3323,7 +3463,7 @@ helios.density({
 
 <div class="helios-api-member-detail">
 
-<p class="helios-api-source">Source: <code>src/Helios.js:11928</code></p>
+<p class="helios-api-source">Source: <code>src/Helios.js:12124</code></p>
 <p>Read or set whether the density overlay is enabled.</p>
 <h4>Parameters</h4>
 <table class="helios-api-params">
@@ -3346,7 +3486,7 @@ helios.densityEnabled(true);
 
 <div class="helios-api-member-detail">
 
-<p class="helios-api-source">Source: <code>src/Helios.js:11941</code></p>
+<p class="helios-api-source">Source: <code>src/Helios.js:12137</code></p>
 <p>Read or set the density overlay quality scale.</p>
 <h4>Parameters</h4>
 <table class="helios-api-params">
@@ -3369,7 +3509,7 @@ helios.densityScale(1);
 
 <div class="helios-api-member-detail">
 
-<p class="helios-api-source">Source: <code>src/Helios.js:11954</code></p>
+<p class="helios-api-source">Source: <code>src/Helios.js:12150</code></p>
 <p>Read or set whether density is rendered with topographic contours.</p>
 <h4>Parameters</h4>
 <table class="helios-api-params">
@@ -3392,7 +3532,7 @@ helios.densityTopographic(true);
 
 <div class="helios-api-member-detail">
 
-<p class="helios-api-source">Source: <code>src/Helios.js:11967</code></p>
+<p class="helios-api-source">Source: <code>src/Helios.js:12163</code></p>
 <p>Read or set whether density bandwidth scales with camera zoom.</p>
 <h4>Parameters</h4>
 <table class="helios-api-params">
@@ -3415,7 +3555,7 @@ helios.densityScaleWithZoom(1);
 
 <div class="helios-api-member-detail">
 
-<p class="helios-api-source">Source: <code>src/Helios.js:11980</code></p>
+<p class="helios-api-source">Source: <code>src/Helios.js:12176</code></p>
 <p>Read or set the density kernel bandwidth.</p>
 <h4>Parameters</h4>
 <table class="helios-api-params">
@@ -3438,7 +3578,7 @@ helios.densityBandwidth(1);
 
 <div class="helios-api-member-detail">
 
-<p class="helios-api-source">Source: <code>src/Helios.js:11993</code></p>
+<p class="helios-api-source">Source: <code>src/Helios.js:12189</code></p>
 <p>Read or set the scalar multiplier applied to density weights.</p>
 <h4>Parameters</h4>
 <table class="helios-api-params">
@@ -3461,7 +3601,7 @@ helios.densityWeight(1);
 
 <div class="helios-api-member-detail">
 
-<p class="helios-api-source">Source: <code>src/Helios.js:12006</code></p>
+<p class="helios-api-source">Source: <code>src/Helios.js:12202</code></p>
 <p>Read or set the node attribute used as the primary density property.</p>
 <h4>Parameters</h4>
 <table class="helios-api-params">
@@ -3484,7 +3624,7 @@ helios.densityProperty(&#x27;auto&#x27;);
 
 <div class="helios-api-member-detail">
 
-<p class="helios-api-source">Source: <code>src/Helios.js:12019</code></p>
+<p class="helios-api-source">Source: <code>src/Helios.js:12215</code></p>
 <p>Read or set the comparison property used for diverging density views.</p>
 <h4>Parameters</h4>
 <table class="helios-api-params">
@@ -3507,7 +3647,7 @@ helios.densityVsProperty(&#x27;auto&#x27;);
 
 <div class="helios-api-member-detail">
 
-<p class="helios-api-source">Source: <code>src/Helios.js:12032</code></p>
+<p class="helios-api-source">Source: <code>src/Helios.js:12228</code></p>
 <p>Read or set whether comparison density values are normalized before differencing.</p>
 <h4>Parameters</h4>
 <table class="helios-api-params">
@@ -3530,7 +3670,7 @@ helios.densityNormalizeVs(true);
 
 <div class="helios-api-member-detail">
 
-<p class="helios-api-source">Source: <code>src/Helios.js:12045</code></p>
+<p class="helios-api-source">Source: <code>src/Helios.js:12241</code></p>
 <p>Read or set the sequential colormap used by the density overlay.</p>
 <h4>Parameters</h4>
 <table class="helios-api-params">
@@ -3553,7 +3693,7 @@ helios.densityColormap(&#x27;auto&#x27;);
 
 <div class="helios-api-member-detail">
 
-<p class="helios-api-source">Source: <code>src/Helios.js:12058</code></p>
+<p class="helios-api-source">Source: <code>src/Helios.js:12254</code></p>
 <p>Read or set the diverging colormap used by comparison density overlays.</p>
 <h4>Parameters</h4>
 <table class="helios-api-params">
@@ -3576,7 +3716,7 @@ helios.densityDivergingColormap(&#x27;auto&#x27;);
 
 <div class="helios-api-member-detail">
 
-<p class="helios-api-source">Source: <code>src/Helios.js:12070</code></p>
+<p class="helios-api-source">Source: <code>src/Helios.js:12266</code></p>
 <p>Request a density overlay update on the next render frame.</p>
 <h4>Returns</h4>
 <div class="helios-api-return"><p>This Helios instance.</p><span class="helios-api-return-type"><strong>Type</strong> <a href="/docs/api/helios-web/Helios/"><code>Helios</code></a></span></div>
@@ -3588,7 +3728,7 @@ helios.densityDivergingColormap(&#x27;auto&#x27;);
 
 <div class="helios-api-member-detail">
 
-<p class="helios-api-source">Source: <code>src/Helios.js:12082</code></p>
+<p class="helios-api-source">Source: <code>src/Helios.js:12278</code></p>
 <p>Alias for <code>updateDensityMap()</code>.</p>
 <h4>Returns</h4>
 <div class="helios-api-return"><p>This Helios instance.</p><span class="helios-api-return-type"><strong>Type</strong> <a href="/docs/api/helios-web/Helios/"><code>Helios</code></a></span></div>
@@ -3600,17 +3740,30 @@ helios.densityDivergingColormap(&#x27;auto&#x27;);
 
 <div class="helios-api-member-detail">
 
-<p class="helios-api-source">Source: <code>src/Helios.js:12121</code></p>
+<p class="helios-api-source">Source: <code>src/Helios.js:12332</code></p>
 <p>Read or update label rendering options.</p>
 <h4>Parameters</h4>
 <table class="helios-api-params">
 <thead><tr><th>Name</th><th>Type</th><th>Attributes</th><th>Default</th><th>Description</th></tr></thead>
 <tbody>
-<tr><td class="helios-api-param-name"><code>options</code></td><td class="helios-api-param-type"><code>Object</code>|<code>null</code></td><td class="helios-api-param-attributes">optional</td><td class="helios-api-param-default"></td><td class="helios-api-param-description">Product-level label options, or <code>null</code> to disable labels.</td></tr>
+<tr><td class="helios-api-param-name"><code>options</code></td><td class="helios-api-param-type"><code>Object</code>|<code>null</code></td><td class="helios-api-param-attributes">optional</td><td class="helios-api-param-default"></td><td class="helios-api-param-description">Label settings, or <code>null</code> to disable labels.</td></tr>
 <tr><td class="helios-api-param-name"><span class="helios-api-param-nested" title="options.mode"><span aria-hidden="true">|</span><code>mode</code></span></td><td class="helios-api-param-type">&#x27;<code>off</code>&#x27;|&#x27;<code>auto</code>&#x27;|&#x27;<code>selected</code>-<code>only</code>&#x27;</td><td class="helios-api-param-attributes">optional</td><td class="helios-api-param-default"></td><td class="helios-api-param-description">Label selection policy.</td></tr>
 <tr><td class="helios-api-param-name"><span class="helios-api-param-nested" title="options.maxVisible"><span aria-hidden="true">|</span><code>maxVisible</code></span></td><td class="helios-api-param-type"><code>number</code></td><td class="helios-api-param-attributes">optional</td><td class="helios-api-param-default"></td><td class="helios-api-param-description">Maximum number of labels to render.</td></tr>
 <tr><td class="helios-api-param-name"><span class="helios-api-param-nested" title="options.source"><span aria-hidden="true">|</span><code>source</code></span></td><td class="helios-api-param-type"><code>string</code>|<code>Function</code></td><td class="helios-api-param-attributes">optional</td><td class="helios-api-param-default"></td><td class="helios-api-param-description">Attribute name or callback used for label text.</td></tr>
 <tr><td class="helios-api-param-name"><span class="helios-api-param-nested" title="options.sourceVersion"><span aria-hidden="true">|</span><code>sourceVersion</code></span></td><td class="helios-api-param-type"><code>number</code></td><td class="helios-api-param-attributes">optional</td><td class="helios-api-param-default"></td><td class="helios-api-param-description">Explicit revision for mutable callback output.</td></tr>
+<tr><td class="helios-api-param-name"><span class="helios-api-param-nested" title="options.fallbackSources"><span aria-hidden="true">|</span><code>fallbackSources</code></span></td><td class="helios-api-param-type"><code>string</code>[]</td><td class="helios-api-param-attributes">optional</td><td class="helios-api-param-default"></td><td class="helios-api-param-description">Text attributes to try when the source is empty.</td></tr>
+<tr><td class="helios-api-param-name"><span class="helios-api-param-nested" title="options.fontFamily"><span aria-hidden="true">|</span><code>fontFamily</code></span></td><td class="helios-api-param-type"><code>string</code></td><td class="helios-api-param-attributes">optional</td><td class="helios-api-param-default"></td><td class="helios-api-param-description">CSS font family.</td></tr>
+<tr><td class="helios-api-param-name"><span class="helios-api-param-nested" title="options.fontSizeScale"><span aria-hidden="true">|</span><code>fontSizeScale</code></span></td><td class="helios-api-param-type"><code>number</code></td><td class="helios-api-param-attributes">optional</td><td class="helios-api-param-default"></td><td class="helios-api-param-description">Multiplier for the base font size.</td></tr>
+<tr><td class="helios-api-param-name"><span class="helios-api-param-nested" title="options.fontWeight"><span aria-hidden="true">|</span><code>fontWeight</code></span></td><td class="helios-api-param-type"><code>string</code>|<code>number</code></td><td class="helios-api-param-attributes">optional</td><td class="helios-api-param-default"></td><td class="helios-api-param-description">CSS font weight.</td></tr>
+<tr><td class="helios-api-param-name"><span class="helios-api-param-nested" title="options.hoverStyle"><span aria-hidden="true">|</span><code>hoverStyle</code></span></td><td class="helios-api-param-type"><code>Object</code>|<code>null</code></td><td class="helios-api-param-attributes">optional</td><td class="helios-api-param-default"></td><td class="helios-api-param-description">Hovered label style. Null clears the override.</td></tr>
+<tr><td class="helios-api-param-name"><span class="helios-api-param-nested" title="options.selectedStyle"><span aria-hidden="true">|</span><code>selectedStyle</code></span></td><td class="helios-api-param-type"><code>Object</code>|<code>null</code></td><td class="helios-api-param-attributes">optional</td><td class="helios-api-param-default"></td><td class="helios-api-param-description">Selected label style.</td></tr>
+<tr><td class="helios-api-param-name"><span class="helios-api-param-nested" title="options.highlightedStyle"><span aria-hidden="true">|</span><code>highlightedStyle</code></span></td><td class="helios-api-param-type"><code>Object</code>|<code>null</code></td><td class="helios-api-param-attributes">optional</td><td class="helios-api-param-default"></td><td class="helios-api-param-description">Highlighted label style.</td></tr>
+<tr><td class="helios-api-param-name"><span class="helios-api-param-nested" title="options.fill"><span aria-hidden="true">|</span><code>fill</code></span></td><td class="helios-api-param-type"><code>string</code></td><td class="helios-api-param-attributes">optional</td><td class="helios-api-param-default"></td><td class="helios-api-param-description">Text color.</td></tr>
+<tr><td class="helios-api-param-name"><span class="helios-api-param-nested" title="options.outlineColor"><span aria-hidden="true">|</span><code>outlineColor</code></span></td><td class="helios-api-param-type"><code>string</code></td><td class="helios-api-param-attributes">optional</td><td class="helios-api-param-default"></td><td class="helios-api-param-description">Text outline color.</td></tr>
+<tr><td class="helios-api-param-name"><span class="helios-api-param-nested" title="options.outlineWidth"><span aria-hidden="true">|</span><code>outlineWidth</code></span></td><td class="helios-api-param-type"><code>number</code></td><td class="helios-api-param-attributes">optional</td><td class="helios-api-param-default"></td><td class="helios-api-param-description">Text outline width in CSS pixels.</td></tr>
+<tr><td class="helios-api-param-name"><span class="helios-api-param-nested" title="options.offsetPx"><span aria-hidden="true">|</span><code>offsetPx</code></span></td><td class="helios-api-param-type"><code>number</code></td><td class="helios-api-param-attributes">optional</td><td class="helios-api-param-default"></td><td class="helios-api-param-description">Label offset from the node in CSS pixels.</td></tr>
+<tr><td class="helios-api-param-name"><span class="helios-api-param-nested" title="options.maxChars"><span aria-hidden="true">|</span><code>maxChars</code></span></td><td class="helios-api-param-type"><code>number</code></td><td class="helios-api-param-attributes">optional</td><td class="helios-api-param-default"></td><td class="helios-api-param-description">Text length limit.</td></tr>
+<tr><td class="helios-api-param-name"><span class="helios-api-param-nested" title="options.maxRows"><span aria-hidden="true">|</span><code>maxRows</code></span></td><td class="helios-api-param-type"><code>number</code></td><td class="helios-api-param-attributes">optional</td><td class="helios-api-param-default"></td><td class="helios-api-param-description">Maximum number of text rows.</td></tr>
 <tr><td class="helios-api-param-name"><span class="helios-api-param-nested" title="options.minScreenRadiusPx"><span aria-hidden="true">|</span><code>minScreenRadiusPx</code></span></td><td class="helios-api-param-type"><code>number</code></td><td class="helios-api-param-attributes">optional</td><td class="helios-api-param-default"></td><td class="helios-api-param-description">Minimum rendered node radius for admission.</td></tr>
 <tr><td class="helios-api-param-name"><span class="helios-api-param-nested" title="options.stability"><span aria-hidden="true">|</span><code>stability</code></span></td><td class="helios-api-param-type">&#x27;<code>stable</code>&#x27;|&#x27;<code>balanced</code>&#x27;|&#x27;<code>responsive</code>&#x27;</td><td class="helios-api-param-attributes">optional</td><td class="helios-api-param-default"></td><td class="helios-api-param-description">Continuity preset.</td></tr>
 <tr><td class="helios-api-param-name"><span class="helios-api-param-nested" title="options.responsiveness"><span aria-hidden="true">|</span><code>responsiveness</code></span></td><td class="helios-api-param-type">&#x27;<code>stable</code>&#x27;|&#x27;<code>balanced</code>&#x27;|&#x27;<code>responsive</code>&#x27;</td><td class="helios-api-param-attributes">optional</td><td class="helios-api-param-default"></td><td class="helios-api-param-description">Convergence preset.</td></tr>
@@ -3634,7 +3787,7 @@ helios.labels({
 
 <div class="helios-api-member-detail">
 
-<p class="helios-api-source">Source: <code>src/Helios.js:12162</code></p>
+<p class="helios-api-source">Source: <code>src/Helios.js:12373</code></p>
 <p>Read or update legend rendering options.</p>
 <h4>Parameters</h4>
 <table class="helios-api-params">
@@ -3660,7 +3813,7 @@ helios.legends({
 
 <div class="helios-api-member-detail">
 
-<p class="helios-api-source">Source: <code>src/Helios.js:12182</code></p>
+<p class="helios-api-source">Source: <code>src/Helios.js:12393</code></p>
 <p>Read or set whether legends are enabled.</p>
 <h4>Parameters</h4>
 <table class="helios-api-params">
@@ -3683,7 +3836,7 @@ helios.legendsEnabled(true);
 
 <div class="helios-api-member-detail">
 
-<p class="helios-api-source">Source: <code>src/Helios.js:12667</code></p>
+<p class="helios-api-source">Source: <code>src/Helios.js:12878</code></p>
 <p>Read or set reserved viewport insets for overlays such as labels and legends.</p>
 <h4>Parameters</h4>
 <table class="helios-api-params">
@@ -3706,7 +3859,7 @@ helios.legendsEnabled(true);
 
 <div class="helios-api-member-detail">
 
-<p class="helios-api-source">Source: <code>src/Helios.js:14266</code></p>
+<p class="helios-api-source">Source: <code>src/Helios.js:14486</code></p>
 <p>Alias for <code>density(options)</code>.</p>
 <h4>Parameters</h4>
 <table class="helios-api-params">
@@ -3731,7 +3884,7 @@ helios.setDensity({
 
 <div class="helios-api-member-detail">
 
-<p class="helios-api-source">Source: <code>src/Helios.js:14275</code></p>
+<p class="helios-api-source">Source: <code>src/Helios.js:14495</code></p>
 <p>Alias for <code>legends(options)</code>.</p>
 <h4>Parameters</h4>
 <table class="helios-api-params">
@@ -3758,7 +3911,7 @@ helios.setLegends({
 
 <div class="helios-api-member-detail">
 
-<p class="helios-api-source">Source: <code>src/Helios.js:12887</code></p>
+<p class="helios-api-source">Source: <code>src/Helios.js:13098</code></p>
 <p>Read or set whether selected and highlighted items are promoted later in render order.</p>
 <h4>Parameters</h4>
 <table class="helios-api-params">
@@ -3781,13 +3934,13 @@ helios.interactionRenderOrder(1);
 
 <div class="helios-api-member-detail">
 
-<p class="helios-api-source">Source: <code>src/Helios.js:12958</code></p>
+<p class="helios-api-source">Source: <code>src/Helios.js:13171</code></p>
 <p>Apply a state bitmask to node indices.</p>
 <h4>Parameters</h4>
 <table class="helios-api-params">
 <thead><tr><th>Name</th><th>Type</th><th>Attributes</th><th>Default</th><th>Description</th></tr></thead>
 <tbody>
-<tr><td class="helios-api-param-name"><code>indices</code></td><td class="helios-api-param-type"><code>Array</code>&lt;<code>number</code>&gt;|<code>TypedArray</code>|<code>number</code></td><td class="helios-api-param-attributes"></td><td class="helios-api-param-default"></td><td class="helios-api-param-description">Node indices to update.</td></tr>
+<tr><td class="helios-api-param-name"><code>indices</code></td><td class="helios-api-param-type"><code>ArrayLike</code>&lt;<code>number</code>&gt;|<code>number</code></td><td class="helios-api-param-attributes"></td><td class="helios-api-param-default"></td><td class="helios-api-param-description">Node indices to update.</td></tr>
 <tr><td class="helios-api-param-name"><code>mask</code></td><td class="helios-api-param-type"><code>number</code>|<code>string</code>|<code>Array</code>&lt;<code>string</code>&gt;</td><td class="helios-api-param-attributes"></td><td class="helios-api-param-default"></td><td class="helios-api-param-description">State bitmask or named state such as <code>SELECTED</code> or <code>HIGHLIGHTED</code>.</td></tr>
 <tr><td class="helios-api-param-name"><code>options</code></td><td class="helios-api-param-type"><code>Object</code></td><td class="helios-api-param-attributes">optional</td><td class="helios-api-param-default"></td><td class="helios-api-param-description">State update options.</td></tr>
 <tr><td class="helios-api-param-name"><span class="helios-api-param-nested" title="options.mode"><span aria-hidden="true">|</span><code>mode</code></span></td><td class="helios-api-param-type">&#x27;<code>replace</code>&#x27;|&#x27;<code>add</code>&#x27;|&#x27;<code>remove</code>&#x27;|&#x27;<code>toggle</code>&#x27;</td><td class="helios-api-param-attributes">optional</td><td class="helios-api-param-default"><code>&#x27;replace&#x27;</code></td><td class="helios-api-param-description">How to combine the mask with the existing state.</td></tr>
@@ -3807,13 +3960,13 @@ helios.nodeState([0, 1, 2]);
 
 <div class="helios-api-member-detail">
 
-<p class="helios-api-source">Source: <code>src/Helios.js:13044</code></p>
+<p class="helios-api-source">Source: <code>src/Helios.js:13258</code></p>
 <p>Apply a state bitmask to edge indices.</p>
 <h4>Parameters</h4>
 <table class="helios-api-params">
 <thead><tr><th>Name</th><th>Type</th><th>Attributes</th><th>Default</th><th>Description</th></tr></thead>
 <tbody>
-<tr><td class="helios-api-param-name"><code>indices</code></td><td class="helios-api-param-type"><code>Array</code>&lt;<code>number</code>&gt;|<code>TypedArray</code>|<code>number</code></td><td class="helios-api-param-attributes"></td><td class="helios-api-param-default"></td><td class="helios-api-param-description">Edge indices to update.</td></tr>
+<tr><td class="helios-api-param-name"><code>indices</code></td><td class="helios-api-param-type"><code>ArrayLike</code>&lt;<code>number</code>&gt;|<code>number</code></td><td class="helios-api-param-attributes"></td><td class="helios-api-param-default"></td><td class="helios-api-param-description">Edge indices to update.</td></tr>
 <tr><td class="helios-api-param-name"><code>mask</code></td><td class="helios-api-param-type"><code>number</code>|<code>string</code>|<code>Array</code>&lt;<code>string</code>&gt;</td><td class="helios-api-param-attributes"></td><td class="helios-api-param-default"></td><td class="helios-api-param-description">State bitmask or named state such as <code>SELECTED</code> or <code>HIGHLIGHTED</code>.</td></tr>
 <tr><td class="helios-api-param-name"><code>options</code></td><td class="helios-api-param-type"><code>Object</code></td><td class="helios-api-param-attributes">optional</td><td class="helios-api-param-default"></td><td class="helios-api-param-description">State update options.</td></tr>
 <tr><td class="helios-api-param-name"><span class="helios-api-param-nested" title="options.mode"><span aria-hidden="true">|</span><code>mode</code></span></td><td class="helios-api-param-type">&#x27;<code>replace</code>&#x27;|&#x27;<code>add</code>&#x27;|&#x27;<code>remove</code>&#x27;|&#x27;<code>toggle</code>&#x27;</td><td class="helios-api-param-attributes">optional</td><td class="helios-api-param-default"><code>&#x27;replace&#x27;</code></td><td class="helios-api-param-description">How to combine the mask with the existing state.</td></tr>
@@ -3833,7 +3986,7 @@ helios.edgeState([0, 1, 2]);
 
 <div class="helios-api-member-detail">
 
-<p class="helios-api-source">Source: <code>src/Helios.js:13120</code></p>
+<p class="helios-api-source">Source: <code>src/Helios.js:13336</code></p>
 <p>Set transient hover state for a node.</p>
 <h4>Parameters</h4>
 <table class="helios-api-params">
@@ -3853,7 +4006,7 @@ helios.edgeState([0, 1, 2]);
 
 <div class="helios-api-member-detail">
 
-<p class="helios-api-source">Source: <code>src/Helios.js:13158</code></p>
+<p class="helios-api-source">Source: <code>src/Helios.js:13374</code></p>
 <p>Set transient hover state for an edge.</p>
 <h4>Parameters</h4>
 <table class="helios-api-params">
@@ -3873,7 +4026,7 @@ helios.edgeState([0, 1, 2]);
 
 <div class="helios-api-member-detail">
 
-<p class="helios-api-source">Source: <code>src/Helios.js:13260</code></p>
+<p class="helios-api-source">Source: <code>src/Helios.js:13476</code></p>
 <p>Read or set whether highlighted nodes also highlight their connected edges.</p>
 <h4>Parameters</h4>
 <table class="helios-api-params">
@@ -3896,7 +4049,7 @@ helios.highlightConnectedEdges(true);
 
 <div class="helios-api-member-detail">
 
-<p class="helios-api-source">Source: <code>src/Helios.js:13280</code></p>
+<p class="helios-api-source">Source: <code>src/Helios.js:13496</code></p>
 <p>Read or set styling for nodes carrying a state bit.</p>
 <h4>Parameters</h4>
 <table class="helios-api-params">
@@ -3916,7 +4069,7 @@ helios.highlightConnectedEdges(true);
 
 <div class="helios-api-member-detail">
 
-<p class="helios-api-source">Source: <code>src/Helios.js:13324</code></p>
+<p class="helios-api-source">Source: <code>src/Helios.js:13540</code></p>
 <p>Read or set styling for nodes with no active state bits.</p>
 <h4>Parameters</h4>
 <table class="helios-api-params">
@@ -3935,7 +4088,7 @@ helios.highlightConnectedEdges(true);
 
 <div class="helios-api-member-detail">
 
-<p class="helios-api-source">Source: <code>src/Helios.js:13356</code></p>
+<p class="helios-api-source">Source: <code>src/Helios.js:13572</code></p>
 <p>Read or set styling for edges carrying a state bit.</p>
 <h4>Parameters</h4>
 <table class="helios-api-params">
@@ -3955,7 +4108,7 @@ helios.highlightConnectedEdges(true);
 
 <div class="helios-api-member-detail">
 
-<p class="helios-api-source">Source: <code>src/Helios.js:13399</code></p>
+<p class="helios-api-source">Source: <code>src/Helios.js:13615</code></p>
 <p>Read or set styling for edges with no active state bits.</p>
 <h4>Parameters</h4>
 <table class="helios-api-params">
@@ -3974,7 +4127,7 @@ helios.highlightConnectedEdges(true);
 
 <div class="helios-api-member-detail">
 
-<p class="helios-api-source">Source: <code>src/Helios.js:13429</code></p>
+<p class="helios-api-source">Source: <code>src/Helios.js:13645</code></p>
 <p>Read or set the transient hover style for nodes.</p>
 <h4>Parameters</h4>
 <table class="helios-api-params">
@@ -3993,7 +4146,7 @@ helios.highlightConnectedEdges(true);
 
 <div class="helios-api-member-detail">
 
-<p class="helios-api-source">Source: <code>src/Helios.js:13459</code></p>
+<p class="helios-api-source">Source: <code>src/Helios.js:13675</code></p>
 <p>Read or set the transient hover style for edges.</p>
 <h4>Parameters</h4>
 <table class="helios-api-params">
@@ -4012,7 +4165,7 @@ helios.highlightConnectedEdges(true);
 
 <div class="helios-api-member-detail">
 
-<p class="helios-api-source">Source: <code>src/Helios.js:13499</code></p>
+<p class="helios-api-source">Source: <code>src/Helios.js:13715</code></p>
 <p>Read or set whether hover style follows the highlighted-state style.</p>
 <h4>Parameters</h4>
 <table class="helios-api-params">
@@ -4035,7 +4188,7 @@ helios.hoverStyleFromHighlight(1);
 
 <div class="helios-api-member-detail">
 
-<p class="helios-api-source">Source: <code>src/Helios.js:13517</code></p>
+<p class="helios-api-source">Source: <code>src/Helios.js:13733</code></p>
 <p>Reset all node and edge state styles to renderer defaults.</p>
 <h4>Returns</h4>
 <div class="helios-api-return"><p>This Helios instance.</p><span class="helios-api-return-type"><strong>Type</strong> <a href="/docs/api/helios-web/Helios/"><code>Helios</code></a></span></div>
@@ -4047,13 +4200,13 @@ helios.hoverStyleFromHighlight(1);
 
 <div class="helios-api-member-detail">
 
-<p class="helios-api-source">Source: <code>src/Helios.js:14295</code></p>
+<p class="helios-api-source">Source: <code>src/Helios.js:14515</code></p>
 <p>Alias for <code>nodeState(indices, mask, options)</code>.</p>
 <h4>Parameters</h4>
 <table class="helios-api-params">
 <thead><tr><th>Name</th><th>Type</th><th>Attributes</th><th>Default</th><th>Description</th></tr></thead>
 <tbody>
-<tr><td class="helios-api-param-name"><code>indices</code></td><td class="helios-api-param-type"><code>Array</code>&lt;<code>number</code>&gt;|<code>TypedArray</code>|<code>number</code></td><td class="helios-api-param-attributes"></td><td class="helios-api-param-default"></td><td class="helios-api-param-description">Node indices.</td></tr>
+<tr><td class="helios-api-param-name"><code>indices</code></td><td class="helios-api-param-type"><code>ArrayLike</code>&lt;<code>number</code>&gt;|<code>number</code></td><td class="helios-api-param-attributes"></td><td class="helios-api-param-default"></td><td class="helios-api-param-description">Node indices.</td></tr>
 <tr><td class="helios-api-param-name"><code>mask</code></td><td class="helios-api-param-type"><code>number</code>|<code>string</code>|<code>Array</code>&lt;<code>string</code>&gt;</td><td class="helios-api-param-attributes"></td><td class="helios-api-param-default"></td><td class="helios-api-param-description">State mask.</td></tr>
 <tr><td class="helios-api-param-name"><code>options</code></td><td class="helios-api-param-type"><code>Object</code></td><td class="helios-api-param-attributes">optional</td><td class="helios-api-param-default"></td><td class="helios-api-param-description">State options.</td></tr>
 </tbody>
@@ -4072,13 +4225,13 @@ helios.setNodeState([0, 1, 2]);
 
 <div class="helios-api-member-detail">
 
-<p class="helios-api-source">Source: <code>src/Helios.js:14306</code></p>
+<p class="helios-api-source">Source: <code>src/Helios.js:14526</code></p>
 <p>Alias for <code>edgeState(indices, mask, options)</code>.</p>
 <h4>Parameters</h4>
 <table class="helios-api-params">
 <thead><tr><th>Name</th><th>Type</th><th>Attributes</th><th>Default</th><th>Description</th></tr></thead>
 <tbody>
-<tr><td class="helios-api-param-name"><code>indices</code></td><td class="helios-api-param-type"><code>Array</code>&lt;<code>number</code>&gt;|<code>TypedArray</code>|<code>number</code></td><td class="helios-api-param-attributes"></td><td class="helios-api-param-default"></td><td class="helios-api-param-description">Edge indices.</td></tr>
+<tr><td class="helios-api-param-name"><code>indices</code></td><td class="helios-api-param-type"><code>ArrayLike</code>&lt;<code>number</code>&gt;|<code>number</code></td><td class="helios-api-param-attributes"></td><td class="helios-api-param-default"></td><td class="helios-api-param-description">Edge indices.</td></tr>
 <tr><td class="helios-api-param-name"><code>mask</code></td><td class="helios-api-param-type"><code>number</code>|<code>string</code>|<code>Array</code>&lt;<code>string</code>&gt;</td><td class="helios-api-param-attributes"></td><td class="helios-api-param-default"></td><td class="helios-api-param-description">State mask.</td></tr>
 <tr><td class="helios-api-param-name"><code>options</code></td><td class="helios-api-param-type"><code>Object</code></td><td class="helios-api-param-attributes">optional</td><td class="helios-api-param-default"></td><td class="helios-api-param-description">State options.</td></tr>
 </tbody>
@@ -4097,7 +4250,7 @@ helios.setEdgeState([0, 1, 2]);
 
 <div class="helios-api-member-detail">
 
-<p class="helios-api-source">Source: <code>src/Helios.js:14316</code></p>
+<p class="helios-api-source">Source: <code>src/Helios.js:14536</code></p>
 <p>Alias for <code>nodeStateStyle(slot, style)</code>.</p>
 <h4>Parameters</h4>
 <table class="helios-api-params">
@@ -4117,7 +4270,7 @@ helios.setEdgeState([0, 1, 2]);
 
 <div class="helios-api-member-detail">
 
-<p class="helios-api-source">Source: <code>src/Helios.js:14326</code></p>
+<p class="helios-api-source">Source: <code>src/Helios.js:14546</code></p>
 <p>Alias for <code>edgeStateStyle(slot, style)</code>.</p>
 <h4>Parameters</h4>
 <table class="helios-api-params">
@@ -4137,7 +4290,7 @@ helios.setEdgeState([0, 1, 2]);
 
 <div class="helios-api-member-detail">
 
-<p class="helios-api-source">Source: <code>src/Helios.js:14335</code></p>
+<p class="helios-api-source">Source: <code>src/Helios.js:14555</code></p>
 <p>Alias for <code>nodeNoStateStyle(style)</code>.</p>
 <h4>Parameters</h4>
 <table class="helios-api-params">
@@ -4156,7 +4309,7 @@ helios.setEdgeState([0, 1, 2]);
 
 <div class="helios-api-member-detail">
 
-<p class="helios-api-source">Source: <code>src/Helios.js:14344</code></p>
+<p class="helios-api-source">Source: <code>src/Helios.js:14564</code></p>
 <p>Alias for <code>edgeNoStateStyle(style)</code>.</p>
 <h4>Parameters</h4>
 <table class="helios-api-params">
@@ -4175,7 +4328,7 @@ helios.setEdgeState([0, 1, 2]);
 
 <div class="helios-api-member-detail">
 
-<p class="helios-api-source">Source: <code>src/Helios.js:14353</code></p>
+<p class="helios-api-source">Source: <code>src/Helios.js:14573</code></p>
 <p>Alias for <code>nodeHoverStyle(style)</code>.</p>
 <h4>Parameters</h4>
 <table class="helios-api-params">
@@ -4194,7 +4347,7 @@ helios.setEdgeState([0, 1, 2]);
 
 <div class="helios-api-member-detail">
 
-<p class="helios-api-source">Source: <code>src/Helios.js:14362</code></p>
+<p class="helios-api-source">Source: <code>src/Helios.js:14582</code></p>
 <p>Alias for <code>edgeHoverStyle(style)</code>.</p>
 <h4>Parameters</h4>
 <table class="helios-api-params">
@@ -4213,7 +4366,7 @@ helios.setEdgeState([0, 1, 2]);
 
 <div class="helios-api-member-detail">
 
-<p class="helios-api-source">Source: <code>src/Helios.js:14371</code></p>
+<p class="helios-api-source">Source: <code>src/Helios.js:14591</code></p>
 <p>Alias for <code>hoverStyleFromHighlight(value)</code>.</p>
 <h4>Parameters</h4>
 <table class="helios-api-params">
@@ -4236,7 +4389,7 @@ helios.setHoverStyleFromHighlight(1);
 
 <div class="helios-api-member-detail">
 
-<p class="helios-api-source">Source: <code>src/Helios.js:14380</code></p>
+<p class="helios-api-source">Source: <code>src/Helios.js:14600</code></p>
 <p>Alias for <code>highlightConnectedEdges(value)</code>.</p>
 <h4>Parameters</h4>
 <table class="helios-api-params">
@@ -4261,7 +4414,7 @@ helios.setHighlightConnectedEdges(true);
 
 <div class="helios-api-member-detail">
 
-<p class="helios-api-source">Source: <code>src/Helios.js:8952</code></p>
+<p class="helios-api-source">Source: <code>src/Helios.js:9040</code></p>
 <p>Capture scheduler, layout, and optional node-position runtime state for persistence.</p>
 <h4>Parameters</h4>
 <table class="helios-api-params">
@@ -4288,7 +4441,7 @@ helios.snapshotLayoutRuntimeState({
 
 <div class="helios-api-member-detail">
 
-<p class="helios-api-source">Source: <code>src/Helios.js:8967</code></p>
+<p class="helios-api-source">Source: <code>src/Helios.js:9055</code></p>
 <p>Capture layout runtime state, preferring async delegate readback when active.</p>
 <h4>Parameters</h4>
 <table class="helios-api-params">
@@ -4315,7 +4468,7 @@ helios.snapshotLayoutRuntimeStateAsync({
 
 <div class="helios-api-member-detail">
 
-<p class="helios-api-source">Source: <code>src/Helios.js:9029</code></p>
+<p class="helios-api-source">Source: <code>src/Helios.js:9117</code></p>
 <p>Restore scheduler, layout, and encoded position state from a previous snapshot.</p>
 <h4>Parameters</h4>
 <table class="helios-api-params">

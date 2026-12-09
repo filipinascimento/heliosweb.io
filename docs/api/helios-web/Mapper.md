@@ -8,13 +8,13 @@
 <dt>Kind</dt>
 <dd>class</dd>
 <dt>Source</dt>
-<dd>src/pipeline/Mapper.js:842</dd>
+<dd>src/pipeline/Mapper.js:873</dd>
 </dl>
 
 ## Description
 
 <div markdown="1" class="helios-api-template-section">
-Low-level mapper for one node or edge visual mode.
+Low-level mapper for node, edge, or label appearance.
 </div>
 
 ## Signature
@@ -33,7 +33,7 @@ export class Mapper {
 <table class="helios-api-params">
 <thead><tr><th>Name</th><th>Type</th><th>Attributes</th><th>Default</th><th>Description</th></tr></thead>
 <tbody>
-<tr><td class="helios-api-param-name"><code>options</code></td><td class="helios-api-param-type"><code>Object</code></td><td class="helios-api-param-attributes">optional</td><td class="helios-api-param-default"></td><td class="helios-api-param-description">Mapper mode (<code>node</code> or <code>edge</code>), network, and optional bookkeeping dependencies.</td></tr>
+<tr><td class="helios-api-param-name"><code>options</code></td><td class="helios-api-param-type"><code>Object</code></td><td class="helios-api-param-attributes">optional</td><td class="helios-api-param-default"></td><td class="helios-api-param-description">Mapper mode (<code>node</code>, <code>edge</code>, or <code>label</code>), network, and optional bookkeeping dependencies.</td></tr>
 </tbody>
 </table>
 </div>
@@ -62,7 +62,7 @@ that need to build visual attributes programmatically.
 
 <div class="helios-api-member-detail">
 
-<p class="helios-api-source">Source: <code>src/pipeline/Mapper.js:854</code></p>
+<p class="helios-api-source">Source: <code>src/pipeline/Mapper.js:884</code></p>
 <p>Set the channel setting.</p>
 <h4>Parameters</h4>
 <table class="helios-api-params">
@@ -82,7 +82,7 @@ that need to build visual attributes programmatically.
 
 <div class="helios-api-member-detail">
 
-<p class="helios-api-source">Source: <code>src/pipeline/Mapper.js:866</code></p>
+<p class="helios-api-source">Source: <code>src/pipeline/Mapper.js:898</code></p>
 <p>Returns the current channel value or state.</p>
 <h4>Parameters</h4>
 <table class="helios-api-params">
@@ -103,7 +103,7 @@ that need to build visual attributes programmatically.
 
 <div class="helios-api-member-detail">
 
-<p class="helios-api-source">Source: <code>src/pipeline/Mapper.js:850</code></p>
+<p class="helios-api-source">Source: <code>src/pipeline/Mapper.js:880</code></p>
 <p>Configures or reads channel.</p>
 <h4>Parameters</h4>
 <table class="helios-api-params">
@@ -116,11 +116,11 @@ that need to build visual attributes programmatically.
 
 <a id="method-mapitem" class="helios-api-member-anchor"></a>
 
-### `mapItem(item, context = {})`
+### `mapItem(item, context = {}, channels = this.channels)`
 
 <div class="helios-api-member-detail">
 
-<p class="helios-api-source">Source: <code>src/pipeline/Mapper.js:870</code></p>
+<p class="helios-api-source">Source: <code>src/pipeline/Mapper.js:902</code></p>
 <p>Configures or reads map item.</p>
 <h4>Parameters</h4>
 <table class="helios-api-params">
@@ -128,6 +128,7 @@ that need to build visual attributes programmatically.
 <tbody>
 <tr><td class="helios-api-param-name"><code>item</code></td><td class="helios-api-param-type"></td><td class="helios-api-param-attributes"></td><td class="helios-api-param-default"></td><td class="helios-api-param-description">Value passed to <code>mapItem</code>.</td></tr>
 <tr><td class="helios-api-param-name"><code>context</code></td><td class="helios-api-param-type"></td><td class="helios-api-param-attributes">optional</td><td class="helios-api-param-default"><code>{}</code></td><td class="helios-api-param-description">Value passed to <code>mapItem</code>.</td></tr>
+<tr><td class="helios-api-param-name"><code>channels</code></td><td class="helios-api-param-type"></td><td class="helios-api-param-attributes">optional</td><td class="helios-api-param-default"><code>this.channels</code></td><td class="helios-api-param-description">Value passed to <code>mapItem</code>.</td></tr>
 </tbody>
 </table>
 </div>
@@ -138,7 +139,7 @@ that need to build visual attributes programmatically.
 
 <div class="helios-api-member-detail">
 
-<p class="helios-api-source">Source: <code>src/pipeline/Mapper.js:879</code></p>
+<p class="helios-api-source">Source: <code>src/pipeline/Mapper.js:911</code></p>
 <p>Configures or reads map items.</p>
 <h4>Parameters</h4>
 <table class="helios-api-params">
@@ -156,7 +157,7 @@ that need to build visual attributes programmatically.
 
 <div class="helios-api-member-detail">
 
-<p class="helios-api-source">Source: <code>src/pipeline/Mapper.js:883</code></p>
+<p class="helios-api-source">Source: <code>src/pipeline/Mapper.js:915</code></p>
 <p>Configures or reads ensure percentile lookup.</p>
 <h4>Parameters</h4>
 <table class="helios-api-params">
@@ -173,7 +174,7 @@ that need to build visual attributes programmatically.
 
 <div class="helios-api-member-detail">
 
-<p class="helios-api-source">Source: <code>src/pipeline/Mapper.js:892</code></p>
+<p class="helios-api-source">Source: <code>src/pipeline/Mapper.js:924</code></p>
 <p>Configures or reads ensure buffers for channel.</p>
 <h4>Parameters</h4>
 <table class="helios-api-params">
@@ -190,7 +191,7 @@ that need to build visual attributes programmatically.
 
 <div class="helios-api-member-detail">
 
-<p class="helios-api-source">Source: <code>src/pipeline/Mapper.js:943</code></p>
+<p class="helios-api-source">Source: <code>src/pipeline/Mapper.js:957</code></p>
 <p>Configures or reads should ensure channel buffer.</p>
 <h4>Parameters</h4>
 <table class="helios-api-params">
@@ -202,87 +203,13 @@ that need to build visual attributes programmatically.
 </table>
 </div>
 
-<a id="method-isnodepassthroughchannel" class="helios-api-member-anchor"></a>
-
-### `isNodePassthroughChannel(config, def)`
-
-<div class="helios-api-member-detail">
-
-<p class="helios-api-source">Source: <code>src/pipeline/Mapper.js:951</code></p>
-<p>Returns the current node passthrough channel value or state.</p>
-<h4>Parameters</h4>
-<table class="helios-api-params">
-<thead><tr><th>Name</th><th>Type</th><th>Attributes</th><th>Default</th><th>Description</th></tr></thead>
-<tbody>
-<tr><td class="helios-api-param-name"><code>config</code></td><td class="helios-api-param-type"></td><td class="helios-api-param-attributes"></td><td class="helios-api-param-default"></td><td class="helios-api-param-description">Value passed to <code>isNodePassthroughChannel</code>.</td></tr>
-<tr><td class="helios-api-param-name"><code>def</code></td><td class="helios-api-param-type"></td><td class="helios-api-param-attributes"></td><td class="helios-api-param-default"></td><td class="helios-api-param-description">Value passed to <code>isNodePassthroughChannel</code>.</td></tr>
-</tbody>
-</table>
-</div>
-
-<a id="method-resolvenodesourceattribute" class="helios-api-member-anchor"></a>
-
-### `resolveNodeSourceAttribute(config, def)`
-
-<div class="helios-api-member-detail">
-
-<p class="helios-api-source">Source: <code>src/pipeline/Mapper.js:959</code></p>
-<p>Configures or reads resolve node source attribute.</p>
-<h4>Parameters</h4>
-<table class="helios-api-params">
-<thead><tr><th>Name</th><th>Type</th><th>Attributes</th><th>Default</th><th>Description</th></tr></thead>
-<tbody>
-<tr><td class="helios-api-param-name"><code>config</code></td><td class="helios-api-param-type"></td><td class="helios-api-param-attributes"></td><td class="helios-api-param-default"></td><td class="helios-api-param-description">Value passed to <code>resolveNodeSourceAttribute</code>.</td></tr>
-<tr><td class="helios-api-param-name"><code>def</code></td><td class="helios-api-param-type"></td><td class="helios-api-param-attributes"></td><td class="helios-api-param-default"></td><td class="helios-api-param-description">Value passed to <code>resolveNodeSourceAttribute</code>.</td></tr>
-</tbody>
-</table>
-</div>
-
-<a id="method-resolvenodesourcedimension" class="helios-api-member-anchor"></a>
-
-### `resolveNodeSourceDimension(sourceAttribute, def)`
-
-<div class="helios-api-member-detail">
-
-<p class="helios-api-source">Source: <code>src/pipeline/Mapper.js:971</code></p>
-<p>Configures or reads resolve node source dimension.</p>
-<h4>Parameters</h4>
-<table class="helios-api-params">
-<thead><tr><th>Name</th><th>Type</th><th>Attributes</th><th>Default</th><th>Description</th></tr></thead>
-<tbody>
-<tr><td class="helios-api-param-name"><code>sourceAttribute</code></td><td class="helios-api-param-type"></td><td class="helios-api-param-attributes"></td><td class="helios-api-param-default"></td><td class="helios-api-param-description">Value passed to <code>resolveNodeSourceDimension</code>.</td></tr>
-<tr><td class="helios-api-param-name"><code>def</code></td><td class="helios-api-param-type"></td><td class="helios-api-param-attributes"></td><td class="helios-api-param-default"></td><td class="helios-api-param-description">Value passed to <code>resolveNodeSourceDimension</code>.</td></tr>
-</tbody>
-</table>
-</div>
-
-<a id="method-resolvepassthroughconfig" class="helios-api-member-anchor"></a>
-
-### `resolvePassthroughConfig(config, def, sourceDimension, expectedDimension)`
-
-<div class="helios-api-member-detail">
-
-<p class="helios-api-source">Source: <code>src/pipeline/Mapper.js:988</code></p>
-<p>Configures or reads resolve passthrough config.</p>
-<h4>Parameters</h4>
-<table class="helios-api-params">
-<thead><tr><th>Name</th><th>Type</th><th>Attributes</th><th>Default</th><th>Description</th></tr></thead>
-<tbody>
-<tr><td class="helios-api-param-name"><code>config</code></td><td class="helios-api-param-type"></td><td class="helios-api-param-attributes"></td><td class="helios-api-param-default"></td><td class="helios-api-param-description">Value passed to <code>resolvePassthroughConfig</code>.</td></tr>
-<tr><td class="helios-api-param-name"><code>def</code></td><td class="helios-api-param-type"></td><td class="helios-api-param-attributes"></td><td class="helios-api-param-default"></td><td class="helios-api-param-description">Value passed to <code>resolvePassthroughConfig</code>.</td></tr>
-<tr><td class="helios-api-param-name"><code>sourceDimension</code></td><td class="helios-api-param-type"></td><td class="helios-api-param-attributes"></td><td class="helios-api-param-default"></td><td class="helios-api-param-description">Value passed to <code>resolvePassthroughConfig</code>.</td></tr>
-<tr><td class="helios-api-param-name"><code>expectedDimension</code></td><td class="helios-api-param-type"></td><td class="helios-api-param-attributes"></td><td class="helios-api-param-default"></td><td class="helios-api-param-description">Value passed to <code>resolvePassthroughConfig</code>.</td></tr>
-</tbody>
-</table>
-</div>
-
 <a id="method-ensurenodesourceattribute" class="helios-api-member-anchor"></a>
 
 ### `ensureNodeSourceAttribute(sourceAttribute, type, sourceDimension, channelName)`
 
 <div class="helios-api-member-detail">
 
-<p class="helios-api-source">Source: <code>src/pipeline/Mapper.js:1025</code></p>
+<p class="helios-api-source">Source: <code>src/pipeline/Mapper.js:965</code></p>
 <p>Configures or reads ensure node source attribute.</p>
 <h4>Parameters</h4>
 <table class="helios-api-params">
@@ -292,57 +219,6 @@ that need to build visual attributes programmatically.
 <tr><td class="helios-api-param-name"><code>type</code></td><td class="helios-api-param-type"><code>string</code></td><td class="helios-api-param-attributes"></td><td class="helios-api-param-default"></td><td class="helios-api-param-description">Attribute value type.</td></tr>
 <tr><td class="helios-api-param-name"><code>sourceDimension</code></td><td class="helios-api-param-type"></td><td class="helios-api-param-attributes"></td><td class="helios-api-param-default"></td><td class="helios-api-param-description">Value passed to <code>ensureNodeSourceAttribute</code>.</td></tr>
 <tr><td class="helios-api-param-name"><code>channelName</code></td><td class="helios-api-param-type"></td><td class="helios-api-param-attributes"></td><td class="helios-api-param-default"></td><td class="helios-api-param-description">Value passed to <code>ensureNodeSourceAttribute</code>.</td></tr>
-</tbody>
-</table>
-</div>
-
-<a id="method-removeedgeattribute" class="helios-api-member-anchor"></a>
-
-### `removeEdgeAttribute(name)`
-
-<div class="helios-api-member-detail">
-
-<p class="helios-api-source">Source: <code>src/pipeline/Mapper.js:1113</code></p>
-<p>Manages edge attribute for the current instance.</p>
-<h4>Parameters</h4>
-<table class="helios-api-params">
-<thead><tr><th>Name</th><th>Type</th><th>Attributes</th><th>Default</th><th>Description</th></tr></thead>
-<tbody>
-<tr><td class="helios-api-param-name"><code>name</code></td><td class="helios-api-param-type"><code>string</code></td><td class="helios-api-param-attributes"></td><td class="helios-api-param-default"></td><td class="helios-api-param-description">Attribute or API identifier.</td></tr>
-</tbody>
-</table>
-</div>
-
-<a id="method-unregisternodetoedge" class="helios-api-member-anchor"></a>
-
-### `unregisterNodeToEdge(attribute)`
-
-<div class="helios-api-member-detail">
-
-<p class="helios-api-source">Source: <code>src/pipeline/Mapper.js:1126</code></p>
-<p>Configures or reads unregister node to edge.</p>
-<h4>Parameters</h4>
-<table class="helios-api-params">
-<thead><tr><th>Name</th><th>Type</th><th>Attributes</th><th>Default</th><th>Description</th></tr></thead>
-<tbody>
-<tr><td class="helios-api-param-name"><code>attribute</code></td><td class="helios-api-param-type"></td><td class="helios-api-param-attributes"></td><td class="helios-api-param-default"></td><td class="helios-api-param-description">Value passed to <code>unregisterNodeToEdge</code>.</td></tr>
-</tbody>
-</table>
-</div>
-
-<a id="method-unregisterchannel" class="helios-api-member-anchor"></a>
-
-### `unregisterChannel(config)`
-
-<div class="helios-api-member-detail">
-
-<p class="helios-api-source">Source: <code>src/pipeline/Mapper.js:1139</code></p>
-<p>Configures or reads unregister channel.</p>
-<h4>Parameters</h4>
-<table class="helios-api-params">
-<thead><tr><th>Name</th><th>Type</th><th>Attributes</th><th>Default</th><th>Description</th></tr></thead>
-<tbody>
-<tr><td class="helios-api-param-name"><code>config</code></td><td class="helios-api-param-type"></td><td class="helios-api-param-attributes"></td><td class="helios-api-param-default"></td><td class="helios-api-param-description">Value passed to <code>unregisterChannel</code>.</td></tr>
 </tbody>
 </table>
 </div>

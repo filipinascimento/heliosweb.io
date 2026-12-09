@@ -8,7 +8,7 @@
 <dt>Kind</dt>
 <dd>class</dd>
 <dt>Source</dt>
-<dd>src/filters/HeliosFilter.js:227</dd>
+<dd>src/filters/HeliosFilter.js:229</dd>
 </dl>
 
 ## Description
@@ -61,7 +61,7 @@ types are `numeric`, `categorical`, `string`, and raw `query`.
 
 <div class="helios-api-member-detail">
 
-<p class="helios-api-source">Source: <code>src/filters/HeliosFilter.js:427</code></p>
+<p class="helios-api-source">Source: <code>src/filters/HeliosFilter.js:429</code></p>
 <p>Convert this model to the graph-filter options consumed by <code>Helios</code>.</p>
 <h4>Returns</h4>
 <div class="helios-api-return"><p>Graph-filter options with node and edge query strings.</p><span class="helios-api-return-type"><strong>Type</strong> <code>Object</code></span></div>
@@ -77,7 +77,7 @@ types are `numeric`, `categorical`, `string`, and raw `query`.
 
 <div class="helios-api-member-detail">
 
-<p class="helios-api-source">Source: <code>src/filters/HeliosFilter.js:270</code></p>
+<p class="helios-api-source">Source: <code>src/filters/HeliosFilter.js:272</code></p>
 <p>Set the graph filter scope.</p>
 <h4>Parameters</h4>
 <table class="helios-api-params">
@@ -96,7 +96,7 @@ types are `numeric`, `categorical`, `string`, and raw `query`.
 
 <div class="helios-api-member-detail">
 
-<p class="helios-api-source">Source: <code>src/filters/HeliosFilter.js:280</code></p>
+<p class="helios-api-source">Source: <code>src/filters/HeliosFilter.js:282</code></p>
 <p>Return the graph filter scope.</p>
 <h4>Returns</h4>
 <div class="helios-api-return"><p>Current graph filter scope.</p><span class="helios-api-return-type"><strong>Type</strong> &#x27;<code>render</code>&#x27;|&#x27;<code>render</code>+<code>layout</code>&#x27;</span></div>
@@ -112,7 +112,7 @@ const value = helios.getScope();
 
 <div class="helios-api-member-detail">
 
-<p class="helios-api-source">Source: <code>src/filters/HeliosFilter.js:290</code></p>
+<p class="helios-api-source">Source: <code>src/filters/HeliosFilter.js:292</code></p>
 <p>Return copied rules, optionally limited to node or edge rules.</p>
 <h4>Parameters</h4>
 <table class="helios-api-params">
@@ -131,7 +131,7 @@ const value = helios.getScope();
 
 <div class="helios-api-member-detail">
 
-<p class="helios-api-source">Source: <code>src/filters/HeliosFilter.js:379</code></p>
+<p class="helios-api-source">Source: <code>src/filters/HeliosFilter.js:381</code></p>
 <p>Remove all rules, or all rules for one node/edge scope.</p>
 <h4>Parameters</h4>
 <table class="helios-api-params">
@@ -154,7 +154,7 @@ const value = helios.getScope();
 
 <div class="helios-api-member-detail">
 
-<p class="helios-api-source">Source: <code>src/filters/HeliosFilter.js:255</code></p>
+<p class="helios-api-source">Source: <code>src/filters/HeliosFilter.js:257</code></p>
 <p>Return a deep copy of this filter model.</p>
 <h4>Returns</h4>
 <div class="helios-api-return"><p>Independent filter with copied rule descriptors.</p><span class="helios-api-return-type"><strong>Type</strong> <a href="/docs/api/helios-web/HeliosFilter/"><code>HeliosFilter</code></a></span></div>
@@ -166,7 +166,7 @@ const value = helios.getScope();
 
 <div class="helios-api-member-detail">
 
-<p class="helios-api-source">Source: <code>src/filters/HeliosFilter.js:320</code></p>
+<p class="helios-api-source">Source: <code>src/filters/HeliosFilter.js:322</code></p>
 <p>Add a filter rule.</p>
 <h4>Parameters</h4>
 <table class="helios-api-params">
@@ -185,7 +185,7 @@ const value = helios.getScope();
 
 <div class="helios-api-member-detail">
 
-<p class="helios-api-source">Source: <code>src/filters/HeliosFilter.js:334</code></p>
+<p class="helios-api-source">Source: <code>src/filters/HeliosFilter.js:336</code></p>
 <p>Update an existing rule by id.</p>
 <h4>Parameters</h4>
 <table class="helios-api-params">
@@ -205,7 +205,7 @@ const value = helios.getScope();
 
 <div class="helios-api-member-detail">
 
-<p class="helios-api-source">Source: <code>src/filters/HeliosFilter.js:352</code></p>
+<p class="helios-api-source">Source: <code>src/filters/HeliosFilter.js:354</code></p>
 <p>Update a rule by id when it exists, otherwise add it.</p>
 <h4>Parameters</h4>
 <table class="helios-api-params">
@@ -224,7 +224,7 @@ const value = helios.getScope();
 
 <div class="helios-api-member-detail">
 
-<p class="helios-api-source">Source: <code>src/filters/HeliosFilter.js:366</code></p>
+<p class="helios-api-source">Source: <code>src/filters/HeliosFilter.js:368</code></p>
 <p>Remove a rule by id.</p>
 <h4>Parameters</h4>
 <table class="helios-api-params">
@@ -243,7 +243,7 @@ const value = helios.getScope();
 
 <div class="helios-api-member-detail">
 
-<p class="helios-api-source">Source: <code>src/filters/HeliosFilter.js:397</code></p>
+<p class="helios-api-source">Source: <code>src/filters/HeliosFilter.js:399</code></p>
 <p>Compile active rules for one node/edge scope into a query string.</p>
 <h4>Parameters</h4>
 <table class="helios-api-params">
@@ -262,7 +262,7 @@ const value = helios.getScope();
 
 <div class="helios-api-member-detail">
 
-<p class="helios-api-source">Source: <code>src/filters/HeliosFilter.js:418</code></p>
+<p class="helios-api-source">Source: <code>src/filters/HeliosFilter.js:420</code></p>
 <p>Test whether this filter has any active criteria.</p>
 <h4>Returns</h4>
 <div class="helios-api-return"><p>True when at least one rule compiles to a query.</p><span class="helios-api-return-type"><strong>Type</strong> <code>boolean</code></span></div>

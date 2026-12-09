@@ -13,6 +13,12 @@ Live visual feedback should never wait for storage. Controls write to
 `helios.states`; storage decides when and where to persist the resulting sparse
 overrides, network bytes, position bytes, and session metadata.
 
+## Browser sessions
+
+The [standalone app](https://heliosweb.io/app/) starts a browser session by default and puts its ID in the URL. Reopen that URL in the same browser to resume the saved session. Open [a sessionless view](https://heliosweb.io/app/?session=0) to explore without creating a session. Only an active session with unsaved edits can ask for confirmation when you leave.
+
+Embedded `Helios` views opt in to sessions. Pass `session: true` or a session configuration to activate one. Pass `session: false` for a sessionless embed even if it uses a storage backend. [Export and import a visualization snapshot](../examples/helios-web/persistence-export.md#save-and-restore-state) works in sessionless views.
+
 ## Constructor Shape
 
 Plain library construction uses dummy storage:
@@ -27,7 +33,7 @@ Dummy storage keeps export/import snapshots working, but it does not create a
 browser backend, persistent UI chrome, resume prompt, sync button, or URL
 session id.
 
-Enable browser storage explicitly:
+Enable browser storage and configure a session explicitly.
 
 ```js
 const helios = new Helios(network, {
@@ -61,7 +67,7 @@ The top-level options matter:
 - `positionPersistence` controls layout/current-position payload persistence.
 
 Passing `workspaceId`, `session`, `sessionId`, `networkPersistence`, or
-`positionPersistence` opts into browser storage when `storage` is omitted.
+`positionPersistence` opts into browser storage when `storage` is omitted. To start a session, also provide `session` or a nonempty `sessionId`.
 
 ## State Entries
 

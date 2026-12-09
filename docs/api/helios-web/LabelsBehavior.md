@@ -8,7 +8,7 @@
 <dt>Kind</dt>
 <dd>class</dd>
 <dt>Source</dt>
-<dd>src/behaviors/LabelsBehavior.js:165</dd>
+<dd>src/behaviors/LabelsBehavior.js:166</dd>
 </dl>
 
 ## Description
@@ -35,7 +35,7 @@ export class LabelsBehavior extends Behavior {
 
 <div class="helios-api-member-detail">
 
-<p class="helios-api-source">Source: <code>src/behaviors/LabelsBehavior.js:166</code></p>
+<p class="helios-api-source">Source: <code>src/behaviors/LabelsBehavior.js:167</code></p>
 <p>Id exposed by the class.</p>
 </div>
 
@@ -49,7 +49,7 @@ export class LabelsBehavior extends Behavior {
 
 <div class="helios-api-member-detail">
 
-<p class="helios-api-source">Source: <code>src/behaviors/LabelsBehavior.js:450</code></p>
+<p class="helios-api-source">Source: <code>src/behaviors/LabelsBehavior.js:481</code></p>
 <p>Returns the current public state value or state.</p>
 <h4>Example</h4>
 <pre class="helios-api-example"><code>
@@ -67,7 +67,7 @@ const value = helios.getPublicState();
 
 <div class="helios-api-member-detail">
 
-<p class="helios-api-source">Source: <code>src/behaviors/LabelsBehavior.js:180</code></p>
+<p class="helios-api-source">Source: <code>src/behaviors/LabelsBehavior.js:181</code></p>
 <p>Configures or reads attach.</p>
 <h4>Parameters</h4>
 <table class="helios-api-params">
@@ -84,7 +84,7 @@ const value = helios.getPublicState();
 
 <div class="helios-api-member-detail">
 
-<p class="helios-api-source">Source: <code>src/behaviors/LabelsBehavior.js:249</code></p>
+<p class="helios-api-source">Source: <code>src/behaviors/LabelsBehavior.js:280</code></p>
 <p>Handles serialize for the current graph or visualization state.</p>
 </div>
 
@@ -94,7 +94,7 @@ const value = helios.getPublicState();
 
 <div class="helios-api-member-detail">
 
-<p class="helios-api-source">Source: <code>src/behaviors/LabelsBehavior.js:253</code></p>
+<p class="helios-api-source">Source: <code>src/behaviors/LabelsBehavior.js:284</code></p>
 <p>Updates the restore state on the current instance.</p>
 <h4>Parameters</h4>
 <table class="helios-api-params">
@@ -117,7 +117,7 @@ const value = helios.getPublicState();
 
 <div class="helios-api-member-detail">
 
-<p class="helios-api-source">Source: <code>src/behaviors/LabelsBehavior.js:467</code></p>
+<p class="helios-api-source">Source: <code>src/behaviors/LabelsBehavior.js:498</code></p>
 <p>Configures or reads mode.</p>
 <h4>Parameters</h4>
 <table class="helios-api-params">
@@ -143,7 +143,7 @@ helios.mode(&#x27;auto&#x27;);
 
 <div class="helios-api-member-detail">
 
-<p class="helios-api-source">Source: <code>src/behaviors/LabelsBehavior.js:501</code></p>
+<p class="helios-api-source">Source: <code>src/behaviors/LabelsBehavior.js:532</code></p>
 <p>Read or set the font size scale setting.</p>
 <h4>Parameters</h4>
 <table class="helios-api-params">
@@ -166,7 +166,7 @@ helios.fontSizeScale(1);
 
 <div class="helios-api-member-detail">
 
-<p class="helios-api-source">Source: <code>src/behaviors/LabelsBehavior.js:506</code></p>
+<p class="helios-api-source">Source: <code>src/behaviors/LabelsBehavior.js:537</code></p>
 <p>Read or set the outline width setting.</p>
 <h4>Parameters</h4>
 <table class="helios-api-params">
@@ -189,7 +189,7 @@ helios.outlineWidth(1);
 
 <div class="helios-api-member-detail">
 
-<p class="helios-api-source">Source: <code>src/behaviors/LabelsBehavior.js:531</code></p>
+<p class="helios-api-source">Source: <code>src/behaviors/LabelsBehavior.js:562</code></p>
 <p>Read or set the outline color setting.</p>
 <h4>Parameters</h4>
 <table class="helios-api-params">
@@ -216,7 +216,7 @@ helios.outlineColor(&#x27;#4aa3ff&#x27;);
 
 <div class="helios-api-member-detail">
 
-<p class="helios-api-source">Source: <code>src/behaviors/LabelsBehavior.js:541</code></p>
+<p class="helios-api-source">Source: <code>src/behaviors/LabelsBehavior.js:572</code></p>
 <p>Set the hover policy setting.</p>
 <h4>Parameters</h4>
 <table class="helios-api-params">
@@ -236,7 +236,7 @@ helios.outlineColor(&#x27;#4aa3ff&#x27;);
 
 <div class="helios-api-member-detail">
 
-<p class="helios-api-source">Source: <code>src/behaviors/LabelsBehavior.js:549</code></p>
+<p class="helios-api-source">Source: <code>src/behaviors/LabelsBehavior.js:580</code></p>
 <p>Read or set the clear hover policy setting.</p>
 <h4>Parameters</h4>
 <table class="helios-api-params">
@@ -261,7 +261,7 @@ helios.clearHoverPolicy({
 
 <div class="helios-api-member-detail">
 
-<p class="helios-api-source">Source: <code>src/behaviors/LabelsBehavior.js:567</code></p>
+<p class="helios-api-source">Source: <code>src/behaviors/LabelsBehavior.js:598</code></p>
 <p>Updates the hover target state on the current instance.</p>
 <h4>Parameters</h4>
 <table class="helios-api-params">
@@ -280,7 +280,7 @@ helios.clearHoverPolicy({
 
 <div class="helios-api-member-detail">
 
-<p class="helios-api-source">Source: <code>src/behaviors/LabelsBehavior.js:606</code></p>
+<p class="helios-api-source">Source: <code>src/behaviors/LabelsBehavior.js:637</code></p>
 <p>Read or set the get diagnostics setting.</p>
 <h4>Parameters</h4>
 <table class="helios-api-params">
@@ -309,7 +309,7 @@ helios.getDiagnostics({
 
 <div class="helios-api-member-detail">
 
-<p class="helios-api-source">Source: <code>src/behaviors/LabelsBehavior.js:219</code></p>
+<p class="helios-api-source">Source: <code>src/behaviors/LabelsBehavior.js:250</code></p>
 <p>Manages detach for the current instance.</p>
 </div>
 
@@ -319,7 +319,7 @@ helios.getDiagnostics({
 
 <div class="helios-api-member-detail">
 
-<p class="helios-api-source">Source: <code>src/behaviors/LabelsBehavior.js:227</code></p>
+<p class="helios-api-source">Source: <code>src/behaviors/LabelsBehavior.js:258</code></p>
 <p>Configures or reads update.</p>
 <h4>Parameters</h4>
 <table class="helios-api-params">
@@ -343,7 +343,7 @@ helios.update({
 
 <div class="helios-api-member-detail">
 
-<p class="helios-api-source">Source: <code>src/behaviors/LabelsBehavior.js:260</code></p>
+<p class="helios-api-source">Source: <code>src/behaviors/LabelsBehavior.js:291</code></p>
 <p>Configures or reads state entries.</p>
 </div>
 
@@ -353,7 +353,7 @@ helios.update({
 
 <div class="helios-api-member-detail">
 
-<p class="helios-api-source">Source: <code>src/behaviors/LabelsBehavior.js:457</code></p>
+<p class="helios-api-source">Source: <code>src/behaviors/LabelsBehavior.js:488</code></p>
 <p>Configures or reads emit change.</p>
 <h4>Parameters</h4>
 <table class="helios-api-params">
@@ -371,7 +371,7 @@ helios.update({
 
 <div class="helios-api-member-detail">
 
-<p class="helios-api-source">Source: <code>src/behaviors/LabelsBehavior.js:461</code></p>
+<p class="helios-api-source">Source: <code>src/behaviors/LabelsBehavior.js:492</code></p>
 <p>Read or set the labels setting.</p>
 <h4>Parameters</h4>
 <table class="helios-api-params">
@@ -396,7 +396,7 @@ helios.labels({
 
 <div class="helios-api-member-detail">
 
-<p class="helios-api-source">Source: <code>src/behaviors/LabelsBehavior.js:472</code></p>
+<p class="helios-api-source">Source: <code>src/behaviors/LabelsBehavior.js:503</code></p>
 <p>Read or set the source setting.</p>
 <h4>Parameters</h4>
 <table class="helios-api-params">
@@ -419,7 +419,7 @@ helios.source(&#x27;auto&#x27;);
 
 <div class="helios-api-member-detail">
 
-<p class="helios-api-source">Source: <code>src/behaviors/LabelsBehavior.js:477</code></p>
+<p class="helios-api-source">Source: <code>src/behaviors/LabelsBehavior.js:508</code></p>
 <p>Configures or reads invalidate source.</p>
 </div>
 
@@ -429,7 +429,7 @@ helios.source(&#x27;auto&#x27;);
 
 <div class="helios-api-member-detail">
 
-<p class="helios-api-source">Source: <code>src/behaviors/LabelsBehavior.js:481</code></p>
+<p class="helios-api-source">Source: <code>src/behaviors/LabelsBehavior.js:512</code></p>
 <p>Read or set the max visible setting.</p>
 <h4>Parameters</h4>
 <table class="helios-api-params">
@@ -452,7 +452,7 @@ helios.maxVisible(1);
 
 <div class="helios-api-member-detail">
 
-<p class="helios-api-source">Source: <code>src/behaviors/LabelsBehavior.js:486</code></p>
+<p class="helios-api-source">Source: <code>src/behaviors/LabelsBehavior.js:517</code></p>
 <p>Read or set the min screen radius setting.</p>
 <h4>Parameters</h4>
 <table class="helios-api-params">
@@ -475,7 +475,7 @@ helios.minScreenRadius(1);
 
 <div class="helios-api-member-detail">
 
-<p class="helios-api-source">Source: <code>src/behaviors/LabelsBehavior.js:491</code></p>
+<p class="helios-api-source">Source: <code>src/behaviors/LabelsBehavior.js:522</code></p>
 <p>Read or set the stability setting.</p>
 <h4>Parameters</h4>
 <table class="helios-api-params">
@@ -498,7 +498,7 @@ helios.stability(1);
 
 <div class="helios-api-member-detail">
 
-<p class="helios-api-source">Source: <code>src/behaviors/LabelsBehavior.js:496</code></p>
+<p class="helios-api-source">Source: <code>src/behaviors/LabelsBehavior.js:527</code></p>
 <p>Read or set the responsiveness setting.</p>
 <h4>Parameters</h4>
 <table class="helios-api-params">
@@ -521,7 +521,7 @@ helios.responsiveness(1);
 
 <div class="helios-api-member-detail">
 
-<p class="helios-api-source">Source: <code>src/behaviors/LabelsBehavior.js:511</code></p>
+<p class="helios-api-source">Source: <code>src/behaviors/LabelsBehavior.js:542</code></p>
 <p>Read or set the offset px setting.</p>
 <h4>Parameters</h4>
 <table class="helios-api-params">
@@ -544,7 +544,7 @@ helios.offsetPx(1);
 
 <div class="helios-api-member-detail">
 
-<p class="helios-api-source">Source: <code>src/behaviors/LabelsBehavior.js:516</code></p>
+<p class="helios-api-source">Source: <code>src/behaviors/LabelsBehavior.js:547</code></p>
 <p>Read or set the max chars setting.</p>
 <h4>Parameters</h4>
 <table class="helios-api-params">
@@ -567,7 +567,7 @@ helios.maxChars(1);
 
 <div class="helios-api-member-detail">
 
-<p class="helios-api-source">Source: <code>src/behaviors/LabelsBehavior.js:521</code></p>
+<p class="helios-api-source">Source: <code>src/behaviors/LabelsBehavior.js:552</code></p>
 <p>Read or set the max rows setting.</p>
 <h4>Parameters</h4>
 <table class="helios-api-params">
@@ -590,7 +590,7 @@ helios.maxRows(1);
 
 <div class="helios-api-member-detail">
 
-<p class="helios-api-source">Source: <code>src/behaviors/LabelsBehavior.js:526</code></p>
+<p class="helios-api-source">Source: <code>src/behaviors/LabelsBehavior.js:557</code></p>
 <p>Read or set the fill setting.</p>
 <h4>Parameters</h4>
 <table class="helios-api-params">
@@ -613,7 +613,7 @@ helios.fill(1);
 
 <div class="helios-api-member-detail">
 
-<p class="helios-api-source">Source: <code>src/behaviors/LabelsBehavior.js:536</code></p>
+<p class="helios-api-source">Source: <code>src/behaviors/LabelsBehavior.js:567</code></p>
 <p>Read or set the font family setting.</p>
 <h4>Parameters</h4>
 <table class="helios-api-params">
@@ -636,7 +636,7 @@ helios.fontFamily(&#x27;auto&#x27;);
 
 <div class="helios-api-member-detail">
 
-<p class="helios-api-source">Source: <code>src/behaviors/LabelsBehavior.js:562</code></p>
+<p class="helios-api-source">Source: <code>src/behaviors/LabelsBehavior.js:593</code></p>
 <p>Forward transient node-hover state to the forced label overlay. HoverBehavior also uses this path for programmatic clears, which do not emit a public <code>node:hover</code> event when requested with <code>{ silent: true }</code>.</p>
 <h4>Parameters</h4>
 <table class="helios-api-params">
@@ -653,7 +653,7 @@ helios.fontFamily(&#x27;auto&#x27;);
 
 <div class="helios-api-member-detail">
 
-<p class="helios-api-source">Source: <code>src/behaviors/LabelsBehavior.js:601</code></p>
+<p class="helios-api-source">Source: <code>src/behaviors/LabelsBehavior.js:632</code></p>
 <p>Updates the config state on the current instance.</p>
 </div>
 
@@ -663,7 +663,7 @@ helios.fontFamily(&#x27;auto&#x27;);
 
 <div class="helios-api-member-detail">
 
-<p class="helios-api-source">Source: <code>src/behaviors/LabelsBehavior.js:610</code></p>
+<p class="helios-api-source">Source: <code>src/behaviors/LabelsBehavior.js:641</code></p>
 <p>Read or set the create snapshot setting.</p>
 <h4>Parameters</h4>
 <table class="helios-api-params">

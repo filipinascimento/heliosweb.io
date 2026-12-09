@@ -1,21 +1,13 @@
 # Installation And Bundling
 
-This page collects the practical setup patterns for Helios applications. The
-short version is: use ESM, keep the Helios Network and Helios Web packages on
-matching versions, and prefer Vite unless your application already has a
-bundler.
-
-Use the 0.11 releases for `helios-network` and `helios-web`. The hosted
-docs also stage browser bundles under
-`https://heliosweb.io/docs/assets/vendor/helios/` for direct ESM examples.
+Install Helios Web 0.12.0 and Helios Network 0.12.1 for a browser app. You can also import the hosted ESM bundles directly from a static page.
 
 ## Browser With Vite
 
 ```bash
-npm create vite@latest helios-app -- --template vanilla
+npm create vite@6 helios-app -- --template vanilla
 cd helios-app
 npm install helios-network helios-web
-npm run dev
 ```
 
 `package.json` should be ESM:
@@ -29,8 +21,8 @@ npm run dev
     "preview": "vite preview"
   },
   "dependencies": {
-    "helios-network": "^0.11.1",
-    "helios-web": "^0.11.1"
+    "helios-network": "^0.12.1",
+    "helios-web": "^0.12.0"
   },
   "devDependencies": {
     "vite": "^6.4.6"
@@ -38,7 +30,24 @@ npm run dev
 }
 ```
 
-`src/main.js`:
+In `vite.config.js`, keep the two packages out of Vite's development prebundler so their module workers resolve beside the installed bundles.
+
+```js
+import { defineConfig } from 'vite';
+
+export default defineConfig({
+  optimizeDeps: { exclude: ['helios-network', 'helios-web'] },
+});
+```
+
+Replace the generated `index.html` with a container and module entry:
+
+```html
+<div id="app" style="width: 100vw; height: 100vh"></div>
+<script type="module" src="/src/main.js"></script>
+```
+
+Replace `src/main.js`:
 
 ```js
 import HeliosNetwork from "helios-network";
@@ -55,6 +64,12 @@ const helios = new Helios(network, {
 await helios.ready;
 helios.frameNetwork({ animate: false });
 ```
+
+Start the app with `npm run dev`.
+
+## Choose a browser renderer
+
+Helios prefers WebGPU and uses WebGL2 when the browser has no WebGPU adapter. A browser can also report an adapter and then fail to create a device. If the app shows a device error at startup, [open it with WebGL2](https://heliosweb.io/app/?renderer=webgl). This keeps the same graph controls and editable SVG export.
 
 ## Node.js Data Scripts
 
@@ -79,7 +94,7 @@ Node.js scripts still need ESM:
 A static page can import prebuilt ESM bundles:
 
 ```html
-<div id="app"></div>
+<div id="app" style="width: 100vw; height: 100vh"></div>
 <script type="module">
   import HeliosNetwork from "https://heliosweb.io/docs/assets/vendor/helios/helios-network.js";
   import { Helios } from "https://heliosweb.io/docs/assets/vendor/helios/helios-web.es.js";

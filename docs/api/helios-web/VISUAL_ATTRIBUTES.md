@@ -8,7 +8,7 @@
 <dt>Kind</dt>
 <dd>symbol</dd>
 <dt>Source</dt>
-<dd>src/pipeline/Mapper.js:1190</dd>
+<dd>src/pipeline/Mapper.js:1016</dd>
 </dl>
 
 ## Description

@@ -83,9 +83,9 @@ extra_javascript:
 extra:
   homepage: https://heliosweb.io/
   version:
-    default: "0.11.1"
+    default: "0.12.0"
   helios:
-    docs_channel: "0.11.1"
+    docs_channel: "0.12.0"
     public_urls:
       landing: https://heliosweb.io/
       app: https://heliosweb.io/app/
@@ -108,7 +108,10 @@ nav:
           - Draw a graph: examples/helios-web/basic.md
           - Name and size nodes: examples/helios-web/attributes-mappers.md
           - Color by category: examples/helios-web/category-colors.md
+          - Show direction and edge types: examples/helios-web/directed-edges.md
+          - Separate parallel edges and show loops: examples/helios-web/parallel-edges-and-loops.md
           - Label selected nodes: examples/helios-web/interaction-labels.md
+          - Map label appearance: examples/helios-web/mapped-labels.md
           - Find and frame nodes: examples/helios-web/find-nodes.md
           - Layouts and filters: examples/helios-web/layouts-filters.md
           - Save and export: examples/helios-web/persistence-export.md

@@ -8,7 +8,7 @@
 <dt>Kind</dt>
 <dd>class</dd>
 <dt>Source</dt>
-<dd>src/behaviors/LegendsBehavior.js:109</dd>
+<dd>src/behaviors/LegendsBehavior.js:110</dd>
 </dl>
 
 ## Description
@@ -59,7 +59,7 @@ instance and preserve serializable placement, title, and visibility state.
 
 <div class="helios-api-member-detail">
 
-<p class="helios-api-source">Source: <code>src/behaviors/LegendsBehavior.js:110</code></p>
+<p class="helios-api-source">Source: <code>src/behaviors/LegendsBehavior.js:111</code></p>
 <p>Id exposed by the class.</p>
 </div>
 
@@ -73,7 +73,7 @@ instance and preserve serializable placement, title, and visibility state.
 
 <div class="helios-api-member-detail">
 
-<p class="helios-api-source">Source: <code>src/behaviors/LegendsBehavior.js:269</code></p>
+<p class="helios-api-source">Source: <code>src/behaviors/LegendsBehavior.js:272</code></p>
 <p>Returns the current public state value or state.</p>
 <h4>Example</h4>
 <pre class="helios-api-example"><code>
@@ -91,7 +91,7 @@ const value = helios.getPublicState();
 
 <div class="helios-api-member-detail">
 
-<p class="helios-api-source">Source: <code>src/behaviors/LegendsBehavior.js:122</code></p>
+<p class="helios-api-source">Source: <code>src/behaviors/LegendsBehavior.js:123</code></p>
 <p>Configures or reads attach.</p>
 <h4>Parameters</h4>
 <table class="helios-api-params">
@@ -108,7 +108,7 @@ const value = helios.getPublicState();
 
 <div class="helios-api-member-detail">
 
-<p class="helios-api-source">Source: <code>src/behaviors/LegendsBehavior.js:166</code></p>
+<p class="helios-api-source">Source: <code>src/behaviors/LegendsBehavior.js:167</code></p>
 <p>Handles serialize for the current graph or visualization state.</p>
 </div>
 
@@ -118,7 +118,7 @@ const value = helios.getPublicState();
 
 <div class="helios-api-member-detail">
 
-<p class="helios-api-source">Source: <code>src/behaviors/LegendsBehavior.js:262</code></p>
+<p class="helios-api-source">Source: <code>src/behaviors/LegendsBehavior.js:265</code></p>
 <p>Updates the restore state on the current instance.</p>
 <h4>Parameters</h4>
 <table class="helios-api-params">
@@ -141,7 +141,7 @@ const value = helios.getPublicState();
 
 <div class="helios-api-member-detail">
 
-<p class="helios-api-source">Source: <code>src/behaviors/LegendsBehavior.js:298</code></p>
+<p class="helios-api-source">Source: <code>src/behaviors/LegendsBehavior.js:301</code></p>
 <p>Read or set the get legend items setting.</p>
 <h4>Parameters</h4>
 <table class="helios-api-params">
@@ -170,7 +170,7 @@ helios.getLegendItems({
 
 <div class="helios-api-member-detail">
 
-<p class="helios-api-source">Source: <code>src/behaviors/LegendsBehavior.js:144</code></p>
+<p class="helios-api-source">Source: <code>src/behaviors/LegendsBehavior.js:145</code></p>
 <p>Configures or reads update.</p>
 <h4>Parameters</h4>
 <table class="helios-api-params">
@@ -194,7 +194,7 @@ helios.update({
 
 <div class="helios-api-member-detail">
 
-<p class="helios-api-source">Source: <code>src/behaviors/LegendsBehavior.js:172</code></p>
+<p class="helios-api-source">Source: <code>src/behaviors/LegendsBehavior.js:173</code></p>
 <p>Configures or reads state entries.</p>
 </div>
 
@@ -204,7 +204,7 @@ helios.update({
 
 <div class="helios-api-member-detail">
 
-<p class="helios-api-source">Source: <code>src/behaviors/LegendsBehavior.js:273</code></p>
+<p class="helios-api-source">Source: <code>src/behaviors/LegendsBehavior.js:276</code></p>
 <p>Configures or reads emit change.</p>
 <h4>Parameters</h4>
 <table class="helios-api-params">
@@ -222,7 +222,7 @@ helios.update({
 
 <div class="helios-api-member-detail">
 
-<p class="helios-api-source">Source: <code>src/behaviors/LegendsBehavior.js:277</code></p>
+<p class="helios-api-source">Source: <code>src/behaviors/LegendsBehavior.js:280</code></p>
 <p>Read or set the legends setting.</p>
 <h4>Parameters</h4>
 <table class="helios-api-params">
@@ -247,7 +247,7 @@ helios.legends({
 
 <div class="helios-api-member-detail">
 
-<p class="helios-api-source">Source: <code>src/behaviors/LegendsBehavior.js:283</code></p>
+<p class="helios-api-source">Source: <code>src/behaviors/LegendsBehavior.js:286</code></p>
 <p>Read or set the enabled setting.</p>
 <h4>Parameters</h4>
 <table class="helios-api-params">
@@ -270,7 +270,7 @@ helios.enabled(true);
 
 <div class="helios-api-member-detail">
 
-<p class="helios-api-source">Source: <code>src/behaviors/LegendsBehavior.js:288</code></p>
+<p class="helios-api-source">Source: <code>src/behaviors/LegendsBehavior.js:291</code></p>
 <p>Read or set the titles setting.</p>
 <h4>Parameters</h4>
 <table class="helios-api-params">
@@ -293,7 +293,7 @@ helios.titles(1);
 
 <div class="helios-api-member-detail">
 
-<p class="helios-api-source">Source: <code>src/behaviors/LegendsBehavior.js:293</code></p>
+<p class="helios-api-source">Source: <code>src/behaviors/LegendsBehavior.js:296</code></p>
 <p>Read or set the placements setting.</p>
 <h4>Parameters</h4>
 <table class="helios-api-params">
@@ -316,7 +316,7 @@ helios.placements(1);
 
 <div class="helios-api-member-detail">
 
-<p class="helios-api-source">Source: <code>src/behaviors/LegendsBehavior.js:312</code></p>
+<p class="helios-api-source">Source: <code>src/behaviors/LegendsBehavior.js:315</code></p>
 <p>Updates the config state on the current instance.</p>
 <h4>Parameters</h4>
 <table class="helios-api-params">

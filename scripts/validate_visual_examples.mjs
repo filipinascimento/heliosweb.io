@@ -39,6 +39,13 @@ const TARGETS = [
   { id: 'advanced-filter', path: '/docs/examples/helios-web/advanced-apis/', bodyName: 'helios_web_advanced_filter' },
   { id: 'persistence-save-restore', path: '/docs/examples/helios-web/persistence-export/', bodyName: 'helios_web_persistence' },
   { id: 'exporter-figure-output', path: '/docs/examples/helios-web/persistence-export/', bodyName: 'helios_web_exporter' },
+  { id: 'directed-edges', path: '/docs/examples/helios-web/directed-edges/', bodyName: 'directed_edges' },
+  { id: 'directed-shapes', path: '/docs/examples/helios-web/directed-edges/', bodyName: 'directed_shapes' },
+  { id: 'directional-selection', path: '/docs/examples/helios-web/directed-edges/', bodyName: 'directed_selection' },
+  { id: 'parallel-offsets', path: '/docs/examples/helios-web/parallel-edges-and-loops/', bodyName: 'parallel_routes' },
+  { id: 'clockwise-loops', path: '/docs/examples/helios-web/parallel-edges-and-loops/', bodyName: 'route_loops' },
+  { id: 'mapped-labels', path: '/docs/examples/helios-web/mapped-labels/', bodyName: 'mapped_label_contrast' },
+  { id: 'editable-svg', path: '/docs/examples/helios-web/persistence-export/', bodyName: 'helios_web_export_svg' },
   { id: 'mobile-touch', path: '/docs/examples/helios-web/mobile-custom/', bodyName: 'helios_web_mobile_touch' },
   { id: 'custom-behavior', path: '/docs/examples/helios-web/mobile-custom/', bodyName: 'helios_web_custom_behavior' },
 ];
@@ -197,6 +204,30 @@ async function main() {
       }
       if (target.id === 'exporter-figure-output') {
         await stage.locator('img.helios-export-preview').evaluate(image => image.decode());
+      }
+      if (target.id === 'mapped-labels') {
+        const label = stage.locator('.helios-label-layer text[data-node-id="2"]');
+        await label.waitFor({ state: 'visible' });
+        if (await label.textContent() !== 'Camp' || await label.getAttribute('font-style') !== 'italic') {
+          throw new Error('Expected an italic label for the overnight stop');
+        }
+      }
+      if (target.id === 'editable-svg') {
+        const image = stage.locator('img.helios-export-preview');
+        await image.evaluate(preview => preview.decode());
+        const download = stage.getByRole('link', { name: 'Download editable SVG' });
+        const svg = await download.evaluate(async link => {
+          const source = await (await fetch(link.href)).text();
+          const xml = new DOMParser().parseFromString(source, 'image/svg+xml');
+          return {
+            nodes: xml.querySelectorAll('g[id^="node-"][data-node-id]').length,
+            edges: xml.querySelectorAll('g[id^="edge-"][data-edge-id]').length,
+            images: xml.querySelectorAll('image').length,
+          };
+        });
+        if (svg.nodes !== 4 || svg.edges !== 3 || svg.images !== 0) {
+          throw new Error(`Expected editable SVG geometry, got ${JSON.stringify(svg)}`);
+        }
       }
       if (target.id === 'selection-hover-labels' || target.id === 'select-matches') {
         const label = stage.locator('.helios-label-layer text[data-node-id="1"]');

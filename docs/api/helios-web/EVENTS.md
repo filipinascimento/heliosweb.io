@@ -8,7 +8,7 @@
 <dt>Kind</dt>
 <dd>symbol</dd>
 <dt>Source</dt>
-<dd>src/Helios.js:2206</dd>
+<dd>src/Helios.js:2213</dd>
 </dl>
 
 ## Description

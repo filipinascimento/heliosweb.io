@@ -140,6 +140,26 @@ state files, or host-specific save/restore integration.
 <strong>StateTransaction</strong>
 <em>Helper passed to `HeliosStateManager.transaction()` for grouped state writes.</em>
 </a>
+<a class="helios-api-directory-item" href="../StateUpdateMode/">
+<span>symbol</span>
+<strong>StateUpdateMode</strong>
+<em>How `nodeState()` and `edgeState()` combine a bit mask with existing state bits.</em>
+</a>
+<a class="helios-api-directory-item" href="../StateValueType/">
+<span>symbol</span>
+<strong>StateValueType</strong>
+<em>Value type declared by a state entry descriptor.</em>
+</a>
+<a class="helios-api-directory-item" href="../StorageStateScope/">
+<span>symbol</span>
+<strong>StorageStateScope</strong>
+<em>Persistence scope for a registered state entry.</em>
+</a>
+<a class="helios-api-directory-item" href="../StorageType/">
+<span>symbol</span>
+<strong>StorageType</strong>
+<em>Storage backend requested in the Helios storage configuration.</em>
+</a>
 <a class="helios-api-directory-item" href="../UIAttribute/">
 <span>class</span>
 <strong>UIAttribute</strong>

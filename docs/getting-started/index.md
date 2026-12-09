@@ -13,8 +13,7 @@ then pass it to `new Helios(network, options)`.
 
 ## What To Install
 
-Use the 0.11 releases across the renderer, graph core, and host
-tools.
+Use the 0.12 releases across the renderer, graph core, and CLI.
 
 For a visual browser app:
 
@@ -81,16 +80,16 @@ Create a package:
     "build": "vite build"
   },
   "dependencies": {
-    "helios-network": "^0.11.1",
-    "helios-web": "^0.11.1"
+    "helios-network": "^0.12.1",
+    "helios-web": "^0.12.0"
   },
   "devDependencies": {
     "vite": "^6.4.6"
-  },
+  }
 }
 ```
 
-Use a normal HTML entry:
+Add the [Vite worker configuration](../guides/installation.md#browser-with-vite), save the minimal app above as `src/main.js`, and create `index.html`:
 
 ```html
 <div id="app" style="width: 100vw; height: 100vh"></div>

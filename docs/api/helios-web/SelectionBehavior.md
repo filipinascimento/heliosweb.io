@@ -8,7 +8,7 @@
 <dt>Kind</dt>
 <dd>class</dd>
 <dt>Source</dt>
-<dd>src/behaviors/SelectionBehavior.js:108</dd>
+<dd>src/behaviors/SelectionBehavior.js:111</dd>
 </dl>
 
 ## Description
@@ -33,7 +33,7 @@ export class SelectionBehavior extends Behavior {
 <table class="helios-api-params">
 <thead><tr><th>Name</th><th>Type</th><th>Attributes</th><th>Default</th><th>Description</th></tr></thead>
 <tbody>
-<tr><td class="helios-api-param-name"><code>options</code></td><td class="helios-api-param-type"><code>Object</code></td><td class="helios-api-param-attributes">optional</td><td class="helios-api-param-default"></td><td class="helios-api-param-description">Selection options such as <code>nodeClick</code>, <code>edgeClick</code>, <code>selectedConnectedEdges</code>, saved-selection attribute names, and inactive-item styling.</td></tr>
+<tr><td class="helios-api-param-name"><code>options</code></td><td class="helios-api-param-type"><code>Object</code></td><td class="helios-api-param-attributes">optional</td><td class="helios-api-param-default"></td><td class="helios-api-param-description">Selection options such as <code>nodeClick</code>, <code>edgeClick</code>, <code>selectedConnectedEdges</code>, saved-selection attribute names, and inactive-item styling. On directed networks, <code>selectedEdgeDirection</code> accepts <code>both</code> (default), <code>outgoing</code>, or <code>incoming</code>.</td></tr>
 </tbody>
 </table>
 </div>
@@ -59,7 +59,7 @@ picking, labels, and optional connected-edge highlighting.
 
 <div class="helios-api-member-detail">
 
-<p class="helios-api-source">Source: <code>src/behaviors/SelectionBehavior.js:109</code></p>
+<p class="helios-api-source">Source: <code>src/behaviors/SelectionBehavior.js:112</code></p>
 <p>Id exposed by the class.</p>
 </div>
 
@@ -73,7 +73,7 @@ picking, labels, and optional connected-edge highlighting.
 
 <div class="helios-api-member-detail">
 
-<p class="helios-api-source">Source: <code>src/behaviors/SelectionBehavior.js:374</code></p>
+<p class="helios-api-source">Source: <code>src/behaviors/SelectionBehavior.js:394</code></p>
 <p>Returns the current public state value or state.</p>
 <h4>Example</h4>
 <pre class="helios-api-example"><code>
@@ -87,7 +87,7 @@ const value = helios.getPublicState();
 
 <div class="helios-api-member-detail">
 
-<p class="helios-api-source">Source: <code>src/behaviors/SelectionBehavior.js:382</code></p>
+<p class="helios-api-source">Source: <code>src/behaviors/SelectionBehavior.js:402</code></p>
 <p>Configures or reads ensure state style defaults.</p>
 </div>
 
@@ -97,7 +97,7 @@ const value = helios.getPublicState();
 
 <div class="helios-api-member-detail">
 
-<p class="helios-api-source">Source: <code>src/behaviors/SelectionBehavior.js:386</code></p>
+<p class="helios-api-source">Source: <code>src/behaviors/SelectionBehavior.js:406</code></p>
 <p>Updates the other elements state state on the current instance.</p>
 </div>
 
@@ -111,7 +111,7 @@ const value = helios.getPublicState();
 
 <div class="helios-api-member-detail">
 
-<p class="helios-api-source">Source: <code>src/behaviors/SelectionBehavior.js:136</code></p>
+<p class="helios-api-source">Source: <code>src/behaviors/SelectionBehavior.js:140</code></p>
 <p>Configures or reads attach.</p>
 <h4>Parameters</h4>
 <table class="helios-api-params">
@@ -128,7 +128,7 @@ const value = helios.getPublicState();
 
 <div class="helios-api-member-detail">
 
-<p class="helios-api-source">Source: <code>src/behaviors/SelectionBehavior.js:195</code></p>
+<p class="helios-api-source">Source: <code>src/behaviors/SelectionBehavior.js:203</code></p>
 <p>Handles serialize for the current graph or visualization state.</p>
 </div>
 
@@ -138,7 +138,7 @@ const value = helios.getPublicState();
 
 <div class="helios-api-member-detail">
 
-<p class="helios-api-source">Source: <code>src/behaviors/SelectionBehavior.js:356</code></p>
+<p class="helios-api-source">Source: <code>src/behaviors/SelectionBehavior.js:376</code></p>
 <p>Updates the restore state on the current instance.</p>
 <h4>Parameters</h4>
 <table class="helios-api-params">
@@ -157,7 +157,7 @@ const value = helios.getPublicState();
 
 <div class="helios-api-member-detail">
 
-<p class="helios-api-source">Source: <code>src/behaviors/SelectionBehavior.js:607</code></p>
+<p class="helios-api-source">Source: <code>src/behaviors/SelectionBehavior.js:627</code></p>
 <p>Read or set the center selected nodes or network setting.</p>
 <h4>Parameters</h4>
 <table class="helios-api-params">
@@ -182,7 +182,7 @@ helios.centerSelectedNodesOrNetwork({
 
 <div class="helios-api-member-detail">
 
-<p class="helios-api-source">Source: <code>src/behaviors/SelectionBehavior.js:666</code></p>
+<p class="helios-api-source">Source: <code>src/behaviors/SelectionBehavior.js:686</code></p>
 <p>Handles selection to attribute for the current graph or visualization state.</p>
 <h4>Parameters</h4>
 <table class="helios-api-params">
@@ -199,7 +199,7 @@ helios.centerSelectedNodesOrNetwork({
 
 <div class="helios-api-member-detail">
 
-<p class="helios-api-source">Source: <code>src/behaviors/SelectionBehavior.js:716</code></p>
+<p class="helios-api-source">Source: <code>src/behaviors/SelectionBehavior.js:736</code></p>
 <p>Updates the selection from attribute state on the current instance.</p>
 <h4>Parameters</h4>
 <table class="helios-api-params">
@@ -218,7 +218,7 @@ helios.centerSelectedNodesOrNetwork({
 
 <div class="helios-api-member-detail">
 
-<p class="helios-api-source">Source: <code>src/behaviors/SelectionBehavior.js:727</code></p>
+<p class="helios-api-source">Source: <code>src/behaviors/SelectionBehavior.js:747</code></p>
 <p>Configures or reads attach network attribute listeners.</p>
 </div>
 
@@ -228,7 +228,7 @@ helios.centerSelectedNodesOrNetwork({
 
 <div class="helios-api-member-detail">
 
-<p class="helios-api-source">Source: <code>src/behaviors/SelectionBehavior.js:779</code></p>
+<p class="helios-api-source">Source: <code>src/behaviors/SelectionBehavior.js:799</code></p>
 <p>Configures or reads handle network replaced.</p>
 </div>
 
@@ -242,7 +242,7 @@ helios.centerSelectedNodesOrNetwork({
 
 <div class="helios-api-member-detail">
 
-<p class="helios-api-source">Source: <code>src/behaviors/SelectionBehavior.js:394</code></p>
+<p class="helios-api-source">Source: <code>src/behaviors/SelectionBehavior.js:414</code></p>
 <p>Configures or reads sync picking.</p>
 </div>
 
@@ -256,7 +256,7 @@ helios.centerSelectedNodesOrNetwork({
 
 <div class="helios-api-member-detail">
 
-<p class="helios-api-source">Source: <code>src/behaviors/SelectionBehavior.js:398</code></p>
+<p class="helios-api-source">Source: <code>src/behaviors/SelectionBehavior.js:418</code></p>
 <p>Read or set the set selection binding setting.</p>
 <h4>Parameters</h4>
 <table class="helios-api-params">
@@ -279,7 +279,7 @@ helios.setSelectionBinding(1);
 
 <div class="helios-api-member-detail">
 
-<p class="helios-api-source">Source: <code>src/behaviors/SelectionBehavior.js:406</code></p>
+<p class="helios-api-source">Source: <code>src/behaviors/SelectionBehavior.js:426</code></p>
 <p>Set the selector rules setting.</p>
 <h4>Parameters</h4>
 <table class="helios-api-params">
@@ -299,7 +299,7 @@ helios.setSelectionBinding(1);
 
 <div class="helios-api-member-detail">
 
-<p class="helios-api-source">Source: <code>src/behaviors/SelectionBehavior.js:415</code></p>
+<p class="helios-api-source">Source: <code>src/behaviors/SelectionBehavior.js:435</code></p>
 <p>Set the node selected setting.</p>
 <h4>Parameters</h4>
 <table class="helios-api-params">
@@ -320,7 +320,7 @@ helios.setSelectionBinding(1);
 
 <div class="helios-api-member-detail">
 
-<p class="helios-api-source">Source: <code>src/behaviors/SelectionBehavior.js:437</code></p>
+<p class="helios-api-source">Source: <code>src/behaviors/SelectionBehavior.js:457</code></p>
 <p>Set the edge selected setting.</p>
 <h4>Parameters</h4>
 <table class="helios-api-params">
@@ -341,7 +341,7 @@ helios.setSelectionBinding(1);
 
 <div class="helios-api-member-detail">
 
-<p class="helios-api-source">Source: <code>src/behaviors/SelectionBehavior.js:456</code></p>
+<p class="helios-api-source">Source: <code>src/behaviors/SelectionBehavior.js:476</code></p>
 <p>Read or set the clear selection setting.</p>
 <h4>Parameters</h4>
 <table class="helios-api-params">
@@ -366,7 +366,7 @@ helios.clearSelection({
 
 <div class="helios-api-member-detail">
 
-<p class="helios-api-source">Source: <code>src/behaviors/SelectionBehavior.js:491</code></p>
+<p class="helios-api-source">Source: <code>src/behaviors/SelectionBehavior.js:511</code></p>
 <p>Updates the selection state on the current instance.</p>
 <h4>Parameters</h4>
 <table class="helios-api-params">
@@ -389,7 +389,7 @@ helios.clearSelection({
 
 <div class="helios-api-member-detail">
 
-<p class="helios-api-source">Source: <code>src/behaviors/SelectionBehavior.js:152</code></p>
+<p class="helios-api-source">Source: <code>src/behaviors/SelectionBehavior.js:156</code></p>
 <p>Manages detach for the current instance.</p>
 </div>
 
@@ -399,7 +399,7 @@ helios.clearSelection({
 
 <div class="helios-api-member-detail">
 
-<p class="helios-api-source">Source: <code>src/behaviors/SelectionBehavior.js:162</code></p>
+<p class="helios-api-source">Source: <code>src/behaviors/SelectionBehavior.js:166</code></p>
 <p>Read or set the update setting.</p>
 <h4>Parameters</h4>
 <table class="helios-api-params">
@@ -424,7 +424,7 @@ helios.update({
 
 <div class="helios-api-member-detail">
 
-<p class="helios-api-source">Source: <code>src/behaviors/SelectionBehavior.js:214</code></p>
+<p class="helios-api-source">Source: <code>src/behaviors/SelectionBehavior.js:223</code></p>
 <p>Configures or reads state entries.</p>
 </div>
 
@@ -434,7 +434,7 @@ helios.update({
 
 <div class="helios-api-member-detail">
 
-<p class="helios-api-source">Source: <code>src/behaviors/SelectionBehavior.js:370</code></p>
+<p class="helios-api-source">Source: <code>src/behaviors/SelectionBehavior.js:390</code></p>
 <p>Configures or reads emit change.</p>
 <h4>Parameters</h4>
 <table class="helios-api-params">
@@ -452,7 +452,7 @@ helios.update({
 
 <div class="helios-api-member-detail">
 
-<p class="helios-api-source">Source: <code>src/behaviors/SelectionBehavior.js:390</code></p>
+<p class="helios-api-source">Source: <code>src/behaviors/SelectionBehavior.js:410</code></p>
 <p>Updates the selected connected edges state on the current instance.</p>
 </div>
 
@@ -462,7 +462,7 @@ helios.update({
 
 <div class="helios-api-member-detail">
 
-<p class="helios-api-source">Source: <code>src/behaviors/SelectionBehavior.js:478</code></p>
+<p class="helios-api-source">Source: <code>src/behaviors/SelectionBehavior.js:498</code></p>
 <p>Configures or reads select only.</p>
 <h4>Parameters</h4>
 <table class="helios-api-params">
@@ -481,7 +481,7 @@ helios.update({
 
 <div class="helios-api-member-detail">
 
-<p class="helios-api-source">Source: <code>src/behaviors/SelectionBehavior.js:496</code></p>
+<p class="helios-api-source">Source: <code>src/behaviors/SelectionBehavior.js:516</code></p>
 <p>Updates the node selection set state on the current instance.</p>
 <h4>Parameters</h4>
 <table class="helios-api-params">
@@ -504,7 +504,7 @@ helios.applyNodeSelectionSet([0, 1, 2]);
 
 <div class="helios-api-member-detail">
 
-<p class="helios-api-source">Source: <code>src/behaviors/SelectionBehavior.js:534</code></p>
+<p class="helios-api-source">Source: <code>src/behaviors/SelectionBehavior.js:554</code></p>
 <p>Updates the edge selection set state on the current instance.</p>
 <h4>Parameters</h4>
 <table class="helios-api-params">
@@ -527,7 +527,7 @@ helios.applyEdgeSelectionSet([0, 1, 2]);
 
 <div class="helios-api-member-detail">
 
-<p class="helios-api-source">Source: <code>src/behaviors/SelectionBehavior.js:572</code></p>
+<p class="helios-api-source">Source: <code>src/behaviors/SelectionBehavior.js:592</code></p>
 <p>Configures or reads select nodes.</p>
 <h4>Parameters</h4>
 <table class="helios-api-params">
@@ -549,7 +549,7 @@ helios.selectNodes([0, 1, 2]);
 
 <div class="helios-api-member-detail">
 
-<p class="helios-api-source">Source: <code>src/behaviors/SelectionBehavior.js:576</code></p>
+<p class="helios-api-source">Source: <code>src/behaviors/SelectionBehavior.js:596</code></p>
 <p>Configures or reads select edges.</p>
 <h4>Parameters</h4>
 <table class="helios-api-params">
@@ -571,7 +571,7 @@ helios.selectEdges([0, 1, 2]);
 
 <div class="helios-api-member-detail">
 
-<p class="helios-api-source">Source: <code>src/behaviors/SelectionBehavior.js:580</code></p>
+<p class="helios-api-source">Source: <code>src/behaviors/SelectionBehavior.js:600</code></p>
 <p>Configures or reads build node selection query.</p>
 <h4>Parameters</h4>
 <table class="helios-api-params">
@@ -588,7 +588,7 @@ helios.selectEdges([0, 1, 2]);
 
 <div class="helios-api-member-detail">
 
-<p class="helios-api-source">Source: <code>src/behaviors/SelectionBehavior.js:589</code></p>
+<p class="helios-api-source">Source: <code>src/behaviors/SelectionBehavior.js:609</code></p>
 <p>Updates the node selection query state on the current instance.</p>
 <h4>Parameters</h4>
 <table class="helios-api-params">
@@ -606,7 +606,7 @@ helios.selectEdges([0, 1, 2]);
 
 <div class="helios-api-member-detail">
 
-<p class="helios-api-source">Source: <code>src/behaviors/SelectionBehavior.js:597</code></p>
+<p class="helios-api-source">Source: <code>src/behaviors/SelectionBehavior.js:617</code></p>
 <p>Configures or reads expand selection to neighbors.</p>
 </div>
 
@@ -616,7 +616,7 @@ helios.selectEdges([0, 1, 2]);
 
 <div class="helios-api-member-detail">
 
-<p class="helios-api-source">Source: <code>src/behaviors/SelectionBehavior.js:630</code></p>
+<p class="helios-api-source">Source: <code>src/behaviors/SelectionBehavior.js:650</code></p>
 <p>Configures or reads collect saved selection attributes.</p>
 </div>
 
@@ -626,7 +626,7 @@ helios.selectEdges([0, 1, 2]);
 
 <div class="helios-api-member-detail">
 
-<p class="helios-api-source">Source: <code>src/behaviors/SelectionBehavior.js:646</code></p>
+<p class="helios-api-source">Source: <code>src/behaviors/SelectionBehavior.js:666</code></p>
 <p>Configures or reads ensure boolean selection attribute.</p>
 <h4>Parameters</h4>
 <table class="helios-api-params">
@@ -645,7 +645,7 @@ helios.selectEdges([0, 1, 2]);
 
 <div class="helios-api-member-detail">
 
-<p class="helios-api-source">Source: <code>src/behaviors/SelectionBehavior.js:689</code></p>
+<p class="helios-api-source">Source: <code>src/behaviors/SelectionBehavior.js:709</code></p>
 <p>Configures or reads collect selection attribute indices.</p>
 <h4>Parameters</h4>
 <table class="helios-api-params">
@@ -663,7 +663,7 @@ helios.selectEdges([0, 1, 2]);
 
 <div class="helios-api-member-detail">
 
-<p class="helios-api-source">Source: <code>src/behaviors/SelectionBehavior.js:743</code></p>
+<p class="helios-api-source">Source: <code>src/behaviors/SelectionBehavior.js:763</code></p>
 <p>Configures or reads handle graph click.</p>
 <h4>Parameters</h4>
 <table class="helios-api-params">
@@ -680,7 +680,7 @@ helios.selectEdges([0, 1, 2]);
 
 <div class="helios-api-member-detail">
 
-<p class="helios-api-source">Source: <code>src/behaviors/SelectionBehavior.js:764</code></p>
+<p class="helios-api-source">Source: <code>src/behaviors/SelectionBehavior.js:784</code></p>
 <p>Configures or reads handle graph double click.</p>
 <h4>Parameters</h4>
 <table class="helios-api-params">
@@ -697,7 +697,7 @@ helios.selectEdges([0, 1, 2]);
 
 <div class="helios-api-member-detail">
 
-<p class="helios-api-source">Source: <code>src/behaviors/SelectionBehavior.js:791</code></p>
+<p class="helios-api-source">Source: <code>src/behaviors/SelectionBehavior.js:811</code></p>
 <p>Configures or reads handle ui binding change.</p>
 <h4>Parameters</h4>
 <table class="helios-api-params">

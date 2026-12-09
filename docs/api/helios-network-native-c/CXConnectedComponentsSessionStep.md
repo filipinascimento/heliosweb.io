@@ -8,7 +8,7 @@
 <dt>Kind</dt>
 <dd>function</dd>
 <dt>Source</dt>
-<dd>src/native/include/helios/CXNetwork.h:864</dd>
+<dd>src/native/include/helios/CXNetwork.h:882</dd>
 </dl>
 
 ## Description

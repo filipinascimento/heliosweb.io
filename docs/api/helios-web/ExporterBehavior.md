@@ -8,7 +8,7 @@
 <dt>Kind</dt>
 <dd>class</dd>
 <dt>Source</dt>
-<dd>src/behaviors/ExporterBehavior.js:153</dd>
+<dd>src/behaviors/ExporterBehavior.js:158</dd>
 </dl>
 
 ## Description
@@ -59,7 +59,7 @@ should be checked through `capabilities()` after the renderer is ready.
 
 <div class="helios-api-member-detail">
 
-<p class="helios-api-source">Source: <code>src/behaviors/ExporterBehavior.js:154</code></p>
+<p class="helios-api-source">Source: <code>src/behaviors/ExporterBehavior.js:159</code></p>
 <p>Id exposed by the class.</p>
 </div>
 
@@ -73,7 +73,7 @@ should be checked through `capabilities()` after the renderer is ready.
 
 <div class="helios-api-member-detail">
 
-<p class="helios-api-source">Source: <code>src/behaviors/ExporterBehavior.js:223</code></p>
+<p class="helios-api-source">Source: <code>src/behaviors/ExporterBehavior.js:229</code></p>
 <p>Returns the current public state value or state.</p>
 <h4>Example</h4>
 <pre class="helios-api-example"><code>
@@ -91,7 +91,7 @@ const value = helios.getPublicState();
 
 <div class="helios-api-member-detail">
 
-<p class="helios-api-source">Source: <code>src/behaviors/ExporterBehavior.js:177</code></p>
+<p class="helios-api-source">Source: <code>src/behaviors/ExporterBehavior.js:183</code></p>
 <p>Configures or reads attach.</p>
 <h4>Parameters</h4>
 <table class="helios-api-params">
@@ -108,7 +108,7 @@ const value = helios.getPublicState();
 
 <div class="helios-api-member-detail">
 
-<p class="helios-api-source">Source: <code>src/behaviors/ExporterBehavior.js:210</code></p>
+<p class="helios-api-source">Source: <code>src/behaviors/ExporterBehavior.js:216</code></p>
 <p>Handles serialize for the current graph or visualization state.</p>
 </div>
 
@@ -118,7 +118,7 @@ const value = helios.getPublicState();
 
 <div class="helios-api-member-detail">
 
-<p class="helios-api-source">Source: <code>src/behaviors/ExporterBehavior.js:216</code></p>
+<p class="helios-api-source">Source: <code>src/behaviors/ExporterBehavior.js:222</code></p>
 <p>Updates the restore state on the current instance.</p>
 <h4>Parameters</h4>
 <table class="helios-api-params">
@@ -141,7 +141,7 @@ const value = helios.getPublicState();
 
 <div class="helios-api-member-detail">
 
-<p class="helios-api-source">Source: <code>src/behaviors/ExporterBehavior.js:253</code></p>
+<p class="helios-api-source">Source: <code>src/behaviors/ExporterBehavior.js:259</code></p>
 <p>Read or set the custom size setting.</p>
 <h4>Parameters</h4>
 <table class="helios-api-params">
@@ -164,7 +164,7 @@ helios.customSize(1);
 
 <div class="helios-api-member-detail">
 
-<p class="helios-api-source">Source: <code>src/behaviors/ExporterBehavior.js:263</code></p>
+<p class="helios-api-source">Source: <code>src/behaviors/ExporterBehavior.js:269</code></p>
 <p>Read or set the supersampling setting.</p>
 <h4>Parameters</h4>
 <table class="helios-api-params">
@@ -187,7 +187,7 @@ helios.supersampling(1);
 
 <div class="helios-api-member-detail">
 
-<p class="helios-api-source">Source: <code>src/behaviors/ExporterBehavior.js:268</code></p>
+<p class="helios-api-source">Source: <code>src/behaviors/ExporterBehavior.js:274</code></p>
 <p>Read or set the include labels setting.</p>
 <h4>Parameters</h4>
 <table class="helios-api-params">
@@ -210,7 +210,7 @@ helios.includeLabels(1);
 
 <div class="helios-api-member-detail">
 
-<p class="helios-api-source">Source: <code>src/behaviors/ExporterBehavior.js:273</code></p>
+<p class="helios-api-source">Source: <code>src/behaviors/ExporterBehavior.js:279</code></p>
 <p>Read or set the include legends setting.</p>
 <h4>Parameters</h4>
 <table class="helios-api-params">
@@ -237,7 +237,7 @@ helios.includeLegends(1);
 
 <div class="helios-api-member-detail">
 
-<p class="helios-api-source">Source: <code>src/behaviors/ExporterBehavior.js:303</code></p>
+<p class="helios-api-source">Source: <code>src/behaviors/ExporterBehavior.js:309</code></p>
 <p>Read or set the get capabilities setting.</p>
 <h4>Parameters</h4>
 <table class="helios-api-params">
@@ -262,13 +262,13 @@ helios.getCapabilities({
 
 <div class="helios-api-member-detail">
 
-<p class="helios-api-source">Source: <code>src/behaviors/ExporterBehavior.js:321</code></p>
-<p>Returns the current resolved options value or state.</p>
+<p class="helios-api-source">Source: <code>src/behaviors/ExporterBehavior.js:333</code></p>
+<p>Resolve the export settings for the current graph and camera. For SVG, <code>resolvedSvgMode</code> is the selected representation and <code>svgWarning</code> contains the panel warning. <code>svgEffects</code> lists active GPU effects that require hybrid output.</p>
 <h4>Parameters</h4>
 <table class="helios-api-params">
 <thead><tr><th>Name</th><th>Type</th><th>Attributes</th><th>Default</th><th>Description</th></tr></thead>
 <tbody>
-<tr><td class="helios-api-param-name"><code>overrides</code></td><td class="helios-api-param-type"></td><td class="helios-api-param-attributes">optional</td><td class="helios-api-param-default"><code>{}</code></td><td class="helios-api-param-description">Value passed to <code>getResolvedOptions</code>.</td></tr>
+<tr><td class="helios-api-param-name"><code>overrides</code></td><td class="helios-api-param-type"><code>import</code>(&#x27;../<code>types</code>/<code>public</code>-<code>api</code>.<code>js</code>&#x27;).<code>ExporterBehaviorOptions</code></td><td class="helios-api-param-attributes">optional</td><td class="helios-api-param-default"></td><td class="helios-api-param-description"></td></tr>
 </tbody>
 </table>
 </div>
@@ -283,7 +283,7 @@ helios.getCapabilities({
 
 <div class="helios-api-member-detail">
 
-<p class="helios-api-source">Source: <code>src/behaviors/ExporterBehavior.js:197</code></p>
+<p class="helios-api-source">Source: <code>src/behaviors/ExporterBehavior.js:203</code></p>
 <p>Read or set the update setting.</p>
 <h4>Parameters</h4>
 <table class="helios-api-params">
@@ -308,7 +308,7 @@ helios.update({
 
 <div class="helios-api-member-detail">
 
-<p class="helios-api-source">Source: <code>src/behaviors/ExporterBehavior.js:228</code></p>
+<p class="helios-api-source">Source: <code>src/behaviors/ExporterBehavior.js:234</code></p>
 <p>Configures or reads emit change.</p>
 <h4>Parameters</h4>
 <table class="helios-api-params">
@@ -326,7 +326,7 @@ helios.update({
 
 <div class="helios-api-member-detail">
 
-<p class="helios-api-source">Source: <code>src/behaviors/ExporterBehavior.js:233</code></p>
+<p class="helios-api-source">Source: <code>src/behaviors/ExporterBehavior.js:239</code></p>
 <p>Read or set the exporter setting.</p>
 <h4>Parameters</h4>
 <table class="helios-api-params">
@@ -351,7 +351,7 @@ helios.exporter({
 
 <div class="helios-api-member-detail">
 
-<p class="helios-api-source">Source: <code>src/behaviors/ExporterBehavior.js:238</code></p>
+<p class="helios-api-source">Source: <code>src/behaviors/ExporterBehavior.js:244</code></p>
 <p>Read or set the base name setting.</p>
 <h4>Parameters</h4>
 <table class="helios-api-params">
@@ -374,7 +374,7 @@ helios.baseName(1);
 
 <div class="helios-api-member-detail">
 
-<p class="helios-api-source">Source: <code>src/behaviors/ExporterBehavior.js:243</code></p>
+<p class="helios-api-source">Source: <code>src/behaviors/ExporterBehavior.js:249</code></p>
 <p>Read or set the format setting.</p>
 <h4>Parameters</h4>
 <table class="helios-api-params">
@@ -397,7 +397,7 @@ helios.format(1);
 
 <div class="helios-api-member-detail">
 
-<p class="helios-api-source">Source: <code>src/behaviors/ExporterBehavior.js:248</code></p>
+<p class="helios-api-source">Source: <code>src/behaviors/ExporterBehavior.js:254</code></p>
 <p>Read or set the preset setting.</p>
 <h4>Parameters</h4>
 <table class="helios-api-params">
@@ -420,7 +420,7 @@ helios.preset(1);
 
 <div class="helios-api-member-detail">
 
-<p class="helios-api-source">Source: <code>src/behaviors/ExporterBehavior.js:278</code></p>
+<p class="helios-api-source">Source: <code>src/behaviors/ExporterBehavior.js:284</code></p>
 <p>Read or set the include interface setting.</p>
 <h4>Parameters</h4>
 <table class="helios-api-params">
@@ -443,7 +443,7 @@ helios.includeInterface(1);
 
 <div class="helios-api-member-detail">
 
-<p class="helios-api-source">Source: <code>src/behaviors/ExporterBehavior.js:283</code></p>
+<p class="helios-api-source">Source: <code>src/behaviors/ExporterBehavior.js:289</code></p>
 <p>Read or set the legend scale setting.</p>
 <h4>Parameters</h4>
 <table class="helios-api-params">
@@ -466,7 +466,7 @@ helios.legendScale(1);
 
 <div class="helios-api-member-detail">
 
-<p class="helios-api-source">Source: <code>src/behaviors/ExporterBehavior.js:288</code></p>
+<p class="helios-api-source">Source: <code>src/behaviors/ExporterBehavior.js:294</code></p>
 <p>Read or set the transparent background setting.</p>
 <h4>Parameters</h4>
 <table class="helios-api-params">
@@ -489,7 +489,7 @@ helios.transparentBackground(&#x27;#4aa3ff&#x27;);
 
 <div class="helios-api-member-detail">
 
-<p class="helios-api-source">Source: <code>src/behaviors/ExporterBehavior.js:293</code></p>
+<p class="helios-api-source">Source: <code>src/behaviors/ExporterBehavior.js:299</code></p>
 <p>Read or set the alpha mode setting.</p>
 <h4>Parameters</h4>
 <table class="helios-api-params">
@@ -512,7 +512,7 @@ helios.alphaMode(&#x27;auto&#x27;);
 
 <div class="helios-api-member-detail">
 
-<p class="helios-api-source">Source: <code>src/behaviors/ExporterBehavior.js:298</code></p>
+<p class="helios-api-source">Source: <code>src/behaviors/ExporterBehavior.js:304</code></p>
 <p>Read or set the show frame setting.</p>
 <h4>Parameters</h4>
 <table class="helios-api-params">
@@ -535,7 +535,7 @@ helios.showFrame(1);
 
 <div class="helios-api-member-detail">
 
-<p class="helios-api-source">Source: <code>src/behaviors/ExporterBehavior.js:354</code></p>
+<p class="helios-api-source">Source: <code>src/behaviors/ExporterBehavior.js:367</code></p>
 <p>Read or set the export blob setting.</p>
 <h4>Parameters</h4>
 <table class="helios-api-params">
@@ -560,7 +560,7 @@ helios.exportBlob({
 
 <div class="helios-api-member-detail">
 
-<p class="helios-api-source">Source: <code>src/behaviors/ExporterBehavior.js:363</code></p>
+<p class="helios-api-source">Source: <code>src/behaviors/ExporterBehavior.js:376</code></p>
 <p>Handles preview blob for the current graph or visualization state.</p>
 <h4>Parameters</h4>
 <table class="helios-api-params">
@@ -584,7 +584,7 @@ helios.exportPreviewBlob({
 
 <div class="helios-api-member-detail">
 
-<p class="helios-api-source">Source: <code>src/behaviors/ExporterBehavior.js:372</code></p>
+<p class="helios-api-source">Source: <code>src/behaviors/ExporterBehavior.js:385</code></p>
 <p>Read or set the export setting.</p>
 <h4>Parameters</h4>
 <table class="helios-api-params">

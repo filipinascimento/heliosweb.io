@@ -8,13 +8,13 @@
 <dt>Kind</dt>
 <dd>class</dd>
 <dt>Source</dt>
-<dd>src/behaviors/MappersBehavior.js:90</dd>
+<dd>src/behaviors/MappersBehavior.js:97</dd>
 </dl>
 
 ## Description
 
 <div markdown="1" class="helios-api-template-section">
-Built-in behavior for node and edge visual mappers.
+Built-in behavior for node, edge and label appearance mappers.
 </div>
 
 ## Signature
@@ -33,7 +33,7 @@ export class MappersBehavior extends Behavior {
 <table class="helios-api-params">
 <thead><tr><th>Name</th><th>Type</th><th>Attributes</th><th>Default</th><th>Description</th></tr></thead>
 <tbody>
-<tr><td class="helios-api-param-name"><code>options</code></td><td class="helios-api-param-type"><code>Object</code></td><td class="helios-api-param-attributes">optional</td><td class="helios-api-param-default"></td><td class="helios-api-param-description">Serializable node/edge mapper snapshots or channel configurations for color, size, opacity, outline, and edge width.</td></tr>
+<tr><td class="helios-api-param-name"><code>options</code></td><td class="helios-api-param-type"><code>Object</code></td><td class="helios-api-param-attributes">optional</td><td class="helios-api-param-default"></td><td class="helios-api-param-description">Serializable node, edge and label mapper snapshots or channel configurations for color, size, opacity, outline, and edge width.</td></tr>
 </tbody>
 </table>
 </div>
@@ -60,7 +60,7 @@ persisted. Use serializable `constant`, `linear`, `categorical`,
 
 <div class="helios-api-member-detail">
 
-<p class="helios-api-source">Source: <code>src/behaviors/MappersBehavior.js:91</code></p>
+<p class="helios-api-source">Source: <code>src/behaviors/MappersBehavior.js:98</code></p>
 <p>Id exposed by the class.</p>
 </div>
 
@@ -92,7 +92,7 @@ const value = helios.getPublicState();
 
 <div class="helios-api-member-detail">
 
-<p class="helios-api-source">Source: <code>src/behaviors/MappersBehavior.js:99</code></p>
+<p class="helios-api-source">Source: <code>src/behaviors/MappersBehavior.js:106</code></p>
 <p>Configures or reads attach.</p>
 <h4>Parameters</h4>
 <table class="helios-api-params">
@@ -109,7 +109,7 @@ const value = helios.getPublicState();
 
 <div class="helios-api-member-detail">
 
-<p class="helios-api-source">Source: <code>src/behaviors/MappersBehavior.js:127</code></p>
+<p class="helios-api-source">Source: <code>src/behaviors/MappersBehavior.js:138</code></p>
 <p>Handles serialize for the current graph or visualization state.</p>
 </div>
 
@@ -119,7 +119,7 @@ const value = helios.getPublicState();
 
 <div class="helios-api-member-detail">
 
-<p class="helios-api-source">Source: <code>src/behaviors/MappersBehavior.js:194</code></p>
+<p class="helios-api-source">Source: <code>src/behaviors/MappersBehavior.js:190</code></p>
 <p>Updates the restore state on the current instance.</p>
 <h4>Parameters</h4>
 <table class="helios-api-params">
@@ -193,7 +193,7 @@ helios.getChannelConfig(&#x27;2d&#x27;);
 
 <div class="helios-api-member-detail">
 
-<p class="helios-api-source">Source: <code>src/behaviors/MappersBehavior.js:300</code></p>
+<p class="helios-api-source">Source: <code>src/behaviors/MappersBehavior.js:299</code></p>
 <p>Set the mode snapshot setting.</p>
 <h4>Parameters</h4>
 <table class="helios-api-params">
@@ -223,7 +223,7 @@ helios.setModeSnapshot(&#x27;2d&#x27;);
 
 <div class="helios-api-member-detail">
 
-<p class="helios-api-source">Source: <code>src/behaviors/MappersBehavior.js:117</code></p>
+<p class="helios-api-source">Source: <code>src/behaviors/MappersBehavior.js:126</code></p>
 <p>Read or set the update setting.</p>
 <h4>Parameters</h4>
 <table class="helios-api-params">
@@ -248,7 +248,7 @@ helios.update({
 
 <div class="helios-api-member-detail">
 
-<p class="helios-api-source">Source: <code>src/behaviors/MappersBehavior.js:133</code></p>
+<p class="helios-api-source">Source: <code>src/behaviors/MappersBehavior.js:144</code></p>
 <p>Configures or reads state entries.</p>
 </div>
 
@@ -276,7 +276,7 @@ helios.update({
 
 <div class="helios-api-member-detail">
 
-<p class="helios-api-source">Source: <code>src/behaviors/MappersBehavior.js:278</code></p>
+<p class="helios-api-source">Source: <code>src/behaviors/MappersBehavior.js:277</code></p>
 <p>Updates the default channels state on the current instance.</p>
 <h4>Parameters</h4>
 <table class="helios-api-params">
@@ -300,7 +300,7 @@ helios.replaceDefaultChannels(&#x27;2d&#x27;);
 
 <div class="helios-api-member-detail">
 
-<p class="helios-api-source">Source: <code>src/behaviors/MappersBehavior.js:314</code></p>
+<p class="helios-api-source">Source: <code>src/behaviors/MappersBehavior.js:313</code></p>
 <p>Configures or reads sync from helios.</p>
 <h4>Parameters</h4>
 <table class="helios-api-params">
@@ -325,7 +325,7 @@ helios.replaceDefaultChannels(&#x27;2d&#x27;);
 <table class="helios-api-params">
 <thead><tr><th>Name</th><th>Type</th><th>Attributes</th><th>Default</th><th>Description</th></tr></thead>
 <tbody>
-<tr><td class="helios-api-param-name"><code>mode</code></td><td class="helios-api-param-type">&#x27;<code>node</code>&#x27;|&#x27;<code>edge</code>&#x27;</td><td class="helios-api-param-attributes"></td><td class="helios-api-param-default"></td><td class="helios-api-param-description">Mapper collection to inspect.</td></tr>
+<tr><td class="helios-api-param-name"><code>mode</code></td><td class="helios-api-param-type">&#x27;<code>node</code>&#x27;|&#x27;<code>edge</code>&#x27;|&#x27;<code>label</code>&#x27;</td><td class="helios-api-param-attributes"></td><td class="helios-api-param-default"></td><td class="helios-api-param-description">Mapper collection to inspect.</td></tr>
 <tr><td class="helios-api-param-name"><code>channel</code></td><td class="helios-api-param-type"><code>string</code></td><td class="helios-api-param-attributes"></td><td class="helios-api-param-default"></td><td class="helios-api-param-description">Visual channel name such as <code>color</code>, <code>size</code>, <code>opacity</code>, <code>outline</code>, or <code>width</code>.</td></tr>
 </tbody>
 </table>
@@ -349,7 +349,7 @@ helios.getSerializedChannelConfig(&#x27;2d&#x27;);
 <table class="helios-api-params">
 <thead><tr><th>Name</th><th>Type</th><th>Attributes</th><th>Default</th><th>Description</th></tr></thead>
 <tbody>
-<tr><td class="helios-api-param-name"><code>mode</code></td><td class="helios-api-param-type">&#x27;<code>node</code>&#x27;|&#x27;<code>edge</code>&#x27;</td><td class="helios-api-param-attributes"></td><td class="helios-api-param-default"></td><td class="helios-api-param-description">Mapper collection to update.</td></tr>
+<tr><td class="helios-api-param-name"><code>mode</code></td><td class="helios-api-param-type">&#x27;<code>node</code>&#x27;|&#x27;<code>edge</code>&#x27;|&#x27;<code>label</code>&#x27;</td><td class="helios-api-param-attributes"></td><td class="helios-api-param-default"></td><td class="helios-api-param-description">Mapper collection to update.</td></tr>
 <tr><td class="helios-api-param-name"><code>channel</code></td><td class="helios-api-param-type"><code>string</code></td><td class="helios-api-param-attributes"></td><td class="helios-api-param-default"></td><td class="helios-api-param-description">Visual channel name.</td></tr>
 <tr><td class="helios-api-param-name"><code>config</code></td><td class="helios-api-param-type"><code>Object</code></td><td class="helios-api-param-attributes"></td><td class="helios-api-param-default"></td><td class="helios-api-param-description">Serializable channel configuration.</td></tr>
 <tr><td class="helios-api-param-name"><code>options</code></td><td class="helios-api-param-type"><code>Object</code></td><td class="helios-api-param-attributes">optional</td><td class="helios-api-param-default"><code>{}</code></td><td class="helios-api-param-description">Options object for this operation.</td></tr>

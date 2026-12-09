@@ -14,6 +14,11 @@ Use filters for reversible visual exploration. Use Helios Network selectors
 when you need a graph-data operation or a persistent subset.
 
 <div class="helios-api-directory">
+<a class="helios-api-directory-item" href="../DensityInteractionFilter/">
+<span>symbol</span>
+<strong>DensityInteractionFilter</strong>
+<em>Interaction state used to choose which nodes contribute to a density overlay.</em>
+</a>
 <a class="helios-api-directory-item" href="../HeliosFilter/">
 <span>class</span>
 <strong>HeliosFilter</strong>

@@ -8,7 +8,7 @@
 <dt>Kind</dt>
 <dd>class</dd>
 <dt>Source</dt>
-<dd>src/pipeline/Mapper.js:1208</dd>
+<dd>src/pipeline/Mapper.js:1034</dd>
 </dl>
 
 ## Description
@@ -64,7 +64,7 @@ them before applying visual attributes.
 
 <div class="helios-api-member-detail">
 
-<p class="helios-api-source">Source: <code>src/pipeline/Mapper.js:1266</code></p>
+<p class="helios-api-source">Source: <code>src/pipeline/Mapper.js:1110</code></p>
 <p>Configures or reads create mapper.</p>
 <h4>Parameters</h4>
 <table class="helios-api-params">
@@ -81,7 +81,7 @@ them before applying visual attributes.
 
 <div class="helios-api-member-detail">
 
-<p class="helios-api-source">Source: <code>src/pipeline/Mapper.js:1289</code></p>
+<p class="helios-api-source">Source: <code>src/pipeline/Mapper.js:1133</code></p>
 <p>Merges all registered mappers into a single Mapper (channels override in insertion order).</p>
 <h4>Parameters</h4>
 <table class="helios-api-params">
@@ -110,7 +110,7 @@ helios.toCombinedMapper({
 
 <div class="helios-api-member-detail">
 
-<p class="helios-api-source">Source: <code>src/pipeline/Mapper.js:1258</code></p>
+<p class="helios-api-source">Source: <code>src/pipeline/Mapper.js:1101</code></p>
 <p>Replaces the default mapper.</p>
 <h4>Parameters</h4>
 <table class="helios-api-params">
@@ -133,8 +133,8 @@ helios.toCombinedMapper({
 
 <div class="helios-api-member-detail">
 
-<p class="helios-api-source">Source: <code>src/pipeline/Mapper.js:1223</code></p>
-<p>Returns a ChannelBuilder bound to the default mapper. Calling <code>.done()</code> will mark the collection dirty.</p>
+<p class="helios-api-source">Source: <code>src/pipeline/Mapper.js:1065</code></p>
+<p>Returns a ChannelBuilder bound to the default mapper. Calling <code>.done()</code> will mark the collection dirty. Map node shape to fixed contour names with a constant, categorical, or threshold channel. For edge decoration, map category codes to &#x27;solid&#x27;, &#x27;dashed&#x27;, &#x27;arrow&#x27;, or &#x27;dashed-arrow&#x27;. A passthrough with no source reads bits 28 (dash) and 29 (arrow) of the existing edge state attribute. Label channels are size (CSS pixels), weight, style, color, outline (CSS pixels) and outlineColor. They read node attributes during text placement. Use the &#x27;color&#x27; source with passthrough on label color or outlineColor to follow the node&#x27;s fixed or mapped base RGBA. An outlineColor constant of &#x27;auto-contrast&#x27; chooses black or white from the final text color. A null constant restores the base label setting.</p>
 <h4>Parameters</h4>
 <table class="helios-api-params">
 <thead><tr><th>Name</th><th>Type</th><th>Attributes</th><th>Default</th><th>Description</th></tr></thead>
@@ -142,6 +142,13 @@ helios.toCombinedMapper({
 <tr><td class="helios-api-param-name"><code>name</code></td><td class="helios-api-param-type"><code>string</code></td><td class="helios-api-param-attributes"></td><td class="helios-api-param-default"></td><td class="helios-api-param-description">Attribute or API identifier.</td></tr>
 </tbody>
 </table>
+<h4>Example</h4>
+<pre class="helios-api-example"><code>
+helios.labelMapper.channel(&#x27;outlineColor&#x27;).from(&#x27;color&#x27;).passthrough().done();
+helios.labelMapper.channel(&#x27;size&#x27;).from(&#x27;score&#x27;).linear([0, 1], [10, 24]).done();
+helios.edgeMapper.channel(&#x27;decoration&#x27;).from(&#x27;relationship&#x27;)
+  .categorical([1, 2], [&#x27;dashed&#x27;, &#x27;arrow&#x27;]).default(&#x27;solid&#x27;).done();
+</code></pre>
 </div>
 
 <a id="method-add" class="helios-api-member-anchor"></a>
@@ -150,7 +157,7 @@ helios.toCombinedMapper({
 
 <div class="helios-api-member-detail">
 
-<p class="helios-api-source">Source: <code>src/pipeline/Mapper.js:1240</code></p>
+<p class="helios-api-source">Source: <code>src/pipeline/Mapper.js:1082</code></p>
 <p>Adds a Mapper instance or a descriptor object describing channels.</p>
 <h4>Parameters</h4>
 <table class="helios-api-params">
@@ -170,7 +177,7 @@ helios.toCombinedMapper({
 
 <div class="helios-api-member-detail">
 
-<p class="helios-api-source">Source: <code>src/pipeline/Mapper.js:1272</code></p>
+<p class="helios-api-source">Source: <code>src/pipeline/Mapper.js:1116</code></p>
 <p>Configures or reads build from descriptor.</p>
 <h4>Parameters</h4>
 <table class="helios-api-params">
@@ -183,10 +190,17 @@ helios.toCombinedMapper({
 
 <a id="method-touch" class="helios-api-member-anchor"></a>
 
-### `touch()`
+### `touch(change = undefined)`
 
 <div class="helios-api-member-detail">
 
-<p class="helios-api-source">Source: <code>src/pipeline/Mapper.js:1314</code></p>
+<p class="helios-api-source">Source: <code>src/pipeline/Mapper.js:1158</code></p>
 <p>Configures or reads touch.</p>
+<h4>Parameters</h4>
+<table class="helios-api-params">
+<thead><tr><th>Name</th><th>Type</th><th>Attributes</th><th>Default</th><th>Description</th></tr></thead>
+<tbody>
+<tr><td class="helios-api-param-name"><code>change</code></td><td class="helios-api-param-type"></td><td class="helios-api-param-attributes">optional</td><td class="helios-api-param-default"><code>undefined</code></td><td class="helios-api-param-description">Value passed to <code>touch</code>.</td></tr>
+</tbody>
+</table>
 </div>

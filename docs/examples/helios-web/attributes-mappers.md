@@ -49,4 +49,10 @@ helios.behavior.mappers.setChannelConfig('edge', 'width', {
 });
 ```
 
+## Read visual values from node endpoints
+
+Edges inherit node colors by default. To color the entire edge from its source, call `helios.edgeMapper.channel('color').nodeAttribute('color', 'source').done()`. Pass `'destination'` for the target or `'both'` to sample each endpoint. The renderer reads inherited color, width, opacity, and endpoint size from node storage. For a custom color source, supply a four-component Float node attribute with RGBA values. Width, opacity, and endpoint size take scalar Float attributes.
+
+In the app, the Mappers panel has icons for **Nodes**, **Edges**, **Labels**, and **Density**. Hover over a target or focus it with the keyboard to see its name.
+
 Next, [use color for categories](category-colors.md).

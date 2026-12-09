@@ -8,7 +8,7 @@
 <dt>Kind</dt>
 <dd>class</dd>
 <dt>Source</dt>
-<dd>src/behaviors/AppearanceBehavior.js:463</dd>
+<dd>src/behaviors/AppearanceBehavior.js:499</dd>
 </dl>
 
 ## Description
@@ -60,7 +60,7 @@ ambient-occlusion controls.
 
 <div class="helios-api-member-detail">
 
-<p class="helios-api-source">Source: <code>src/behaviors/AppearanceBehavior.js:464</code></p>
+<p class="helios-api-source">Source: <code>src/behaviors/AppearanceBehavior.js:500</code></p>
 <p>Id exposed by the class.</p>
 </div>
 
@@ -74,7 +74,7 @@ ambient-occlusion controls.
 
 <div class="helios-api-member-detail">
 
-<p class="helios-api-source">Source: <code>src/behaviors/AppearanceBehavior.js:634</code></p>
+<p class="helios-api-source">Source: <code>src/behaviors/AppearanceBehavior.js:674</code></p>
 <p>Returns the current public state value or state.</p>
 <h4>Example</h4>
 <pre class="helios-api-example"><code>
@@ -92,7 +92,7 @@ const value = helios.getPublicState();
 
 <div class="helios-api-member-detail">
 
-<p class="helios-api-source">Source: <code>src/behaviors/AppearanceBehavior.js:473</code></p>
+<p class="helios-api-source">Source: <code>src/behaviors/AppearanceBehavior.js:509</code></p>
 <p>Configures or reads attach.</p>
 <h4>Parameters</h4>
 <table class="helios-api-params">
@@ -109,7 +109,7 @@ const value = helios.getPublicState();
 
 <div class="helios-api-member-detail">
 
-<p class="helios-api-source">Source: <code>src/behaviors/AppearanceBehavior.js:504</code></p>
+<p class="helios-api-source">Source: <code>src/behaviors/AppearanceBehavior.js:544</code></p>
 <p>Handles serialize for the current graph or visualization state.</p>
 </div>
 
@@ -119,7 +119,7 @@ const value = helios.getPublicState();
 
 <div class="helios-api-member-detail">
 
-<p class="helios-api-source">Source: <code>src/behaviors/AppearanceBehavior.js:618</code></p>
+<p class="helios-api-source">Source: <code>src/behaviors/AppearanceBehavior.js:658</code></p>
 <p>Updates the restore state on the current instance.</p>
 <h4>Parameters</h4>
 <table class="helios-api-params">
@@ -142,7 +142,7 @@ const value = helios.getPublicState();
 
 <div class="helios-api-member-detail">
 
-<p class="helios-api-source">Source: <code>src/behaviors/AppearanceBehavior.js:630</code></p>
+<p class="helios-api-source">Source: <code>src/behaviors/AppearanceBehavior.js:670</code></p>
 <p>Configures or reads supports ambient occlusion.</p>
 </div>
 
@@ -156,7 +156,7 @@ const value = helios.getPublicState();
 
 <div class="helios-api-member-detail">
 
-<p class="helios-api-source">Source: <code>src/behaviors/AppearanceBehavior.js:494</code></p>
+<p class="helios-api-source">Source: <code>src/behaviors/AppearanceBehavior.js:530</code></p>
 <p>Read or set the update setting.</p>
 <h4>Parameters</h4>
 <table class="helios-api-params">
@@ -181,7 +181,7 @@ helios.update({
 
 <div class="helios-api-member-detail">
 
-<p class="helios-api-source">Source: <code>src/behaviors/AppearanceBehavior.js:510</code></p>
+<p class="helios-api-source">Source: <code>src/behaviors/AppearanceBehavior.js:550</code></p>
 <p>Configures or reads state entries.</p>
 </div>
 
@@ -191,7 +191,7 @@ helios.update({
 
 <div class="helios-api-member-detail">
 
-<p class="helios-api-source">Source: <code>src/behaviors/AppearanceBehavior.js:625</code></p>
+<p class="helios-api-source">Source: <code>src/behaviors/AppearanceBehavior.js:665</code></p>
 <p>Read or set the appearance setting.</p>
 <h4>Parameters</h4>
 <table class="helios-api-params">
@@ -216,7 +216,7 @@ helios.appearance({
 
 <div class="helios-api-member-detail">
 
-<p class="helios-api-source">Source: <code>src/behaviors/AppearanceBehavior.js:638</code></p>
+<p class="helios-api-source">Source: <code>src/behaviors/AppearanceBehavior.js:678</code></p>
 <p>Configures or reads emit change.</p>
 <h4>Parameters</h4>
 <table class="helios-api-params">

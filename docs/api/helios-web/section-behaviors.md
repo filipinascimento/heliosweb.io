@@ -83,7 +83,7 @@ the implementation pages when you want to configure an existing workflow.
 <a class="helios-api-directory-item" href="../MappersBehavior/">
 <span>class</span>
 <strong>MappersBehavior</strong>
-<em>Built-in behavior for node and edge visual mappers.</em>
+<em>Built-in behavior for node, edge and label appearance mappers.</em>
 </a>
 <a class="helios-api-directory-item" href="../SelectionBehavior/">
 <span>class</span>

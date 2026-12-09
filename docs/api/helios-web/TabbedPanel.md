@@ -8,7 +8,7 @@
 <dt>Kind</dt>
 <dd>class</dd>
 <dt>Source</dt>
-<dd>src/ui/panels/TabbedPanel.js:24</dd>
+<dd>src/ui/panels/TabbedPanel.js:26</dd>
 </dl>
 
 ## Description
@@ -34,7 +34,7 @@ export class TabbedPanel {
 <thead><tr><th>Name</th><th>Type</th><th>Attributes</th><th>Default</th><th>Description</th></tr></thead>
 <tbody>
 <tr><td class="helios-api-param-name"><code>options</code></td><td class="helios-api-param-type"><code>Object</code></td><td class="helios-api-param-attributes">optional</td><td class="helios-api-param-default"></td><td class="helios-api-param-description">Tab panel options.</td></tr>
-<tr><td class="helios-api-param-name"><span class="helios-api-param-nested" title="options.tabs"><span aria-hidden="true">|</span><code>tabs</code></span></td><td class="helios-api-param-type"><code>Array</code>.&lt;<code>Object</code>&gt;</td><td class="helios-api-param-attributes">optional</td><td class="helios-api-param-default"></td><td class="helios-api-param-description">Initial tabs.</td></tr>
+<tr><td class="helios-api-param-name"><span class="helios-api-param-nested" title="options.tabs"><span aria-hidden="true">|</span><code>tabs</code></span></td><td class="helios-api-param-type"><code>Array</code>.&lt;<code>Object</code>&gt;</td><td class="helios-api-param-attributes">optional</td><td class="helios-api-param-default"></td><td class="helios-api-param-description">Initial tabs. A tab with an icon element displays its title as a tooltip and accessible name.</td></tr>
 <tr><td class="helios-api-param-name"><span class="helios-api-param-nested" title="options.activeId"><span aria-hidden="true">|</span><code>activeId</code></span></td><td class="helios-api-param-type"><code>string</code></td><td class="helios-api-param-attributes">optional</td><td class="helios-api-param-default"></td><td class="helios-api-param-description">Initially active tab id.</td></tr>
 </tbody>
 </table>
@@ -50,7 +50,7 @@ export class TabbedPanel {
 
 <div class="helios-api-member-detail">
 
-<p class="helios-api-source">Source: <code>src/ui/panels/TabbedPanel.js:100</code></p>
+<p class="helios-api-source">Source: <code>src/ui/panels/TabbedPanel.js:112</code></p>
 <p>Manages destroy for the current instance.</p>
 </div>
 
@@ -64,7 +64,7 @@ export class TabbedPanel {
 
 <div class="helios-api-member-detail">
 
-<p class="helios-api-source">Source: <code>src/ui/panels/TabbedPanel.js:79</code></p>
+<p class="helios-api-source">Source: <code>src/ui/panels/TabbedPanel.js:90</code></p>
 <p>Set the active setting.</p>
 <h4>Parameters</h4>
 <table class="helios-api-params">
@@ -87,7 +87,7 @@ export class TabbedPanel {
 
 <div class="helios-api-member-detail">
 
-<p class="helios-api-source">Source: <code>src/ui/panels/TabbedPanel.js:57</code></p>
+<p class="helios-api-source">Source: <code>src/ui/panels/TabbedPanel.js:59</code></p>
 <p>Manages tab for the current instance.</p>
 <h4>Parameters</h4>
 <table class="helios-api-params">
@@ -106,6 +106,6 @@ export class TabbedPanel {
 
 <div class="helios-api-member-detail">
 
-<p class="helios-api-source">Source: <code>src/ui/panels/TabbedPanel.js:96</code></p>
+<p class="helios-api-source">Source: <code>src/ui/panels/TabbedPanel.js:108</code></p>
 <p>Configures or reads active id.</p>
 </div>

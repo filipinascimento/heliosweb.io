@@ -23,6 +23,11 @@ Node, edge, neighbor, compaction, and topology mutation APIs.
 <strong>CXNeighborContainerGetNodes</strong>
 <em>Copies neighbour node ids into `outNodes`.</em>
 </a>
+<a class="helios-api-directory-item" href="../CXNetworkAcknowledgeEdgeLanes/">
+<span>function</span>
+<strong>CXNetworkAcknowledgeEdgeLanes</strong>
+<em>Clear the journal after uploading the lane snapshot. Returns CXFalse if tracking is unavailable.</em>
+</a>
 <a class="helios-api-directory-item" href="../CXNetworkAddEdges/">
 <span>function</span>
 <strong>CXNetworkAddEdges</strong>
@@ -72,6 +77,16 @@ Node, edge, neighbor, compaction, and topology mutation APIs.
 <span>function</span>
 <strong>CXNetworkEdgeFreeListCount</strong>
 <em>Returns the current edge free-list size (recycled indices).</em>
+</a>
+<a class="helios-api-directory-item" href="../CXNetworkEdgeLanePageCount/">
+<span>function</span>
+<strong>CXNetworkEdgeLanePageCount</strong>
+<em>Incremental upload journal in pages of 32 endpoint texels. -1 requests a full upload.</em>
+</a>
+<a class="helios-api-directory-item" href="../CXNetworkEdgeLanePages/">
+<span>function</span>
+<strong>CXNetworkEdgeLanePages</strong>
+<em>Borrow the indices of dirty pages until the next topology edit or acknowledgment.</em>
 </a>
 <a class="helios-api-directory-item" href="../CXNetworkForceTopologyAllocatedBytes/">
 <span>function</span>
@@ -123,10 +138,25 @@ Node, edge, neighbor, compaction, and topology mutation APIs.
 <strong>CXNetworkOutNeighbors</strong>
 <em>Returns the outbound neighbor container for the given node.</em>
 </a>
+<a class="helios-api-directory-item" href="../CXNetworkPrepareEdgeLanes/">
+<span>function</span>
+<strong>CXNetworkPrepareEdgeLanes</strong>
+<em>Build the optional pair index on first use, then flush only edited groups. Signed float lanes follow the endpoint array. Returns 1 if parallel pairs exist, 0 otherwise, or -1 if allocation failed. Borrow views after preparation.</em>
+</a>
+<a class="helios-api-directory-item" href="../CXNetworkPrepareEdgeRoutes/">
+<span>function</span>
+<strong>CXNetworkPrepareEdgeRoutes</strong>
+<em>Opt in to parallel (bit 0) and loop (bit 1) indexing. Result flags report parallel groups, repeated loops and any loop, respectively; -1 on failure.</em>
+</a>
 <a class="helios-api-directory-item" href="../CXNetworkPrepareForceTopology/">
 <span>function</span>
 <strong>CXNetworkPrepareForceTopology</strong>
 <em>Packs bidirectional, non-self adjacency in active edge order. Null selectors use the current native active indices.</em>
+</a>
+<a class="helios-api-directory-item" href="../CXNetworkReleaseEdgeLanes/">
+<span>function</span>
+<strong>CXNetworkReleaseEdgeLanes</strong>
+<em>Stop tracking edits and release the pair index and upload journal.</em>
 </a>
 <a class="helios-api-directory-item" href="../CXNetworkRemoveEdges/">
 <span>function</span>

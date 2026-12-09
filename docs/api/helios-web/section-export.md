@@ -18,6 +18,11 @@ host applications that need deterministic preview images.
 <strong>buildFigureExportPresetList</strong>
 <em>Build export preset metadata for a viewport and renderer capability.</em>
 </a>
+<a class="helios-api-directory-item" href="../ExportedStateFormat/">
+<span>symbol</span>
+<strong>ExportedStateFormat</strong>
+<em>Representation returned by visualization-state export.</em>
+</a>
 <a class="helios-api-directory-item" href="../getFigureExportCapability/">
 <span>function</span>
 <strong>getFigureExportCapability</strong>

@@ -17,7 +17,7 @@ constant style settings.
 <a class="helios-api-directory-item" href="../Mapper/">
 <span>class</span>
 <strong>Mapper</strong>
-<em>Low-level mapper for one node or edge visual mode.</em>
+<em>Low-level mapper for node, edge, or label appearance.</em>
 </a>
 <a class="helios-api-directory-item" href="../MapperCollection/">
 <span>class</span>

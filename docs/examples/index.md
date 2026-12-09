@@ -2,7 +2,7 @@
 
 ## Helios Web
 
-[Start with four nodes](helios-web/basic.md) and follow the [Helios Web learning path](helios-web/index.md) through attributes, labels, selection, camera controls and filters.
+[Start with four nodes](helios-web/basic.md) and follow the [Helios Web learning path](helios-web/index.md) through attributes, labels, selection, camera controls and filters. Try [arrows and dashed edges](helios-web/directed-edges.md), [parallel routes and loops](helios-web/parallel-edges-and-loops.md), [mapped label styles](helios-web/mapped-labels.md), or [editable SVG export](helios-web/persistence-export.md#export-editable-svg).
 
 ## UMAP
 

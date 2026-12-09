@@ -32,4 +32,4 @@ helios.on(EVENTS.NODE_CLICK, ({ detail }) => {
 });
 ```
 
-For hover details, subscribe to `EVENTS.NODE_HOVER_IN` in the same handler. Next, [find and frame matching nodes](find-nodes.md).
+For hover details, subscribe to `EVENTS.NODE_HOVER_IN` in the same handler. Next, [map label appearance from node attributes](mapped-labels.md).

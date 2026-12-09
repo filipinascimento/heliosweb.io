@@ -51,4 +51,4 @@ helios.behavior.mappers.setChannelConfig('node', 'color', {
 });
 ```
 
-Next, [select a node and show its name](interaction-labels.md).
+Next, [add arrows and map node shapes](directed-edges.md).

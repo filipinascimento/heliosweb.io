@@ -8,7 +8,7 @@
 <dt>Kind</dt>
 <dd>class</dd>
 <dt>Source</dt>
-<dd>src/ui/HeliosUI.js:331</dd>
+<dd>src/ui/HeliosUI.js:336</dd>
 </dl>
 
 ## Description
@@ -57,7 +57,7 @@ export class HeliosUI {
 
 <div class="helios-api-member-detail">
 
-<p class="helios-api-source">Source: <code>src/ui/HeliosUI.js:539</code></p>
+<p class="helios-api-source">Source: <code>src/ui/HeliosUI.js:544</code></p>
 <p>Register a UI-owned value with the Helios state manager.</p>
 <h4>Parameters</h4>
 <table class="helios-api-params">
@@ -77,7 +77,7 @@ export class HeliosUI {
 
 <div class="helios-api-member-detail">
 
-<p class="helios-api-source">Source: <code>src/ui/HeliosUI.js:582</code></p>
+<p class="helios-api-source">Source: <code>src/ui/HeliosUI.js:587</code></p>
 <p>Write a UI control value through the Helios state manager.</p>
 <h4>Parameters</h4>
 <table class="helios-api-params">
@@ -98,7 +98,7 @@ export class HeliosUI {
 
 <div class="helios-api-member-detail">
 
-<p class="helios-api-source">Source: <code>src/ui/HeliosUI.js:620</code></p>
+<p class="helios-api-source">Source: <code>src/ui/HeliosUI.js:625</code></p>
 <p>Create a dirty/default indicator for a state path or state scope.</p>
 <h4>Parameters</h4>
 <table class="helios-api-params">
@@ -119,7 +119,7 @@ export class HeliosUI {
 
 <div class="helios-api-member-detail">
 
-<p class="helios-api-source">Source: <code>src/ui/HeliosUI.js:678</code></p>
+<p class="helios-api-source">Source: <code>src/ui/HeliosUI.js:683</code></p>
 <p>Apply a UI theme.</p>
 <h4>Parameters</h4>
 <table class="helios-api-params">
@@ -139,7 +139,7 @@ export class HeliosUI {
 
 <div class="helios-api-member-detail">
 
-<p class="helios-api-source">Source: <code>src/ui/HeliosUI.js:692</code></p>
+<p class="helios-api-source">Source: <code>src/ui/HeliosUI.js:697</code></p>
 <p>Toggle between the built-in dark and light themes.</p>
 <h4>Parameters</h4>
 <table class="helios-api-params">
@@ -164,7 +164,7 @@ helios.toggleTheme({
 
 <div class="helios-api-member-detail">
 
-<p class="helios-api-source">Source: <code>src/ui/HeliosUI.js:707</code></p>
+<p class="helios-api-source">Source: <code>src/ui/HeliosUI.js:712</code></p>
 <p>Serialize UI panel, dock, theme, and responsive-interface state.</p>
 <h4>Returns</h4>
 <div class="helios-api-return"><p>Serializable UI state snapshot.</p><span class="helios-api-return-type"><strong>Type</strong> <code>Object</code></span></div>
@@ -176,7 +176,7 @@ helios.toggleTheme({
 
 <div class="helios-api-member-detail">
 
-<p class="helios-api-source">Source: <code>src/ui/HeliosUI.js:726</code></p>
+<p class="helios-api-source">Source: <code>src/ui/HeliosUI.js:731</code></p>
 <p>Restore a UI state snapshot.</p>
 <h4>Parameters</h4>
 <table class="helios-api-params">
@@ -195,7 +195,7 @@ helios.toggleTheme({
 
 <div class="helios-api-member-detail">
 
-<p class="helios-api-source">Source: <code>src/ui/HeliosUI.js:744</code></p>
+<p class="helios-api-source">Source: <code>src/ui/HeliosUI.js:749</code></p>
 <p>Resolve the best available viewport width for responsive UI behavior.</p>
 <h4>Returns</h4>
 <div class="helios-api-return"><p>Width in CSS pixels, or zero when unavailable.</p><span class="helios-api-return-type"><strong>Type</strong> <code>number</code></span></div>
@@ -211,7 +211,7 @@ const value = helios.getViewportWidth();
 
 <div class="helios-api-member-detail">
 
-<p class="helios-api-source">Source: <code>src/ui/HeliosUI.js:768</code></p>
+<p class="helios-api-source">Source: <code>src/ui/HeliosUI.js:773</code></p>
 <p>Apply responsive interface state to the UI container and panel manager.</p>
 <h4>Parameters</h4>
 <table class="helios-api-params">
@@ -230,7 +230,7 @@ const value = helios.getViewportWidth();
 
 <div class="helios-api-member-detail">
 
-<p class="helios-api-source">Source: <code>src/ui/HeliosUI.js:1454</code></p>
+<p class="helios-api-source">Source: <code>src/ui/HeliosUI.js:1459</code></p>
 <p>Bind a Helios accessor method to a UIAttribute.</p>
 <h4>Parameters</h4>
 <table class="helios-api-params">
@@ -250,7 +250,7 @@ const value = helios.getViewportWidth();
 
 <div class="helios-api-member-detail">
 
-<p class="helios-api-source">Source: <code>src/ui/HeliosUI.js:1523</code></p>
+<p class="helios-api-source">Source: <code>src/ui/HeliosUI.js:1528</code></p>
 <p>Bind a behavior accessor method to a UIAttribute.</p>
 <h4>Parameters</h4>
 <table class="helios-api-params">
@@ -271,7 +271,7 @@ const value = helios.getViewportWidth();
 
 <div class="helios-api-member-detail">
 
-<p class="helios-api-source">Source: <code>src/ui/HeliosUI.js:1646</code></p>
+<p class="helios-api-source">Source: <code>src/ui/HeliosUI.js:1651</code></p>
 <p>Create a standard Helios UI panel.</p>
 <h4>Parameters</h4>
 <table class="helios-api-params">
@@ -296,7 +296,7 @@ helios.createPanel({
 
 <div class="helios-api-member-detail">
 
-<p class="helios-api-source">Source: <code>src/ui/HeliosUI.js:1683</code></p>
+<p class="helios-api-source">Source: <code>src/ui/HeliosUI.js:1688</code></p>
 <p>Create a panel whose content is managed by a tabbed panel primitive.</p>
 <h4>Parameters</h4>
 <table class="helios-api-params">
@@ -321,7 +321,7 @@ helios.createTabbedPanel({
 
 <div class="helios-api-member-detail">
 
-<p class="helios-api-source">Source: <code>src/ui/HeliosUI.js:1711</code></p>
+<p class="helios-api-source">Source: <code>src/ui/HeliosUI.js:1716</code></p>
 <p>Create the default scene/demo controls panel.</p>
 <h4>Parameters</h4>
 <table class="helios-api-params">
@@ -346,7 +346,7 @@ helios.createDemoPanel({
 
 <div class="helios-api-member-detail">
 
-<p class="helios-api-source">Source: <code>src/ui/HeliosUI.js:4583</code></p>
+<p class="helios-api-source">Source: <code>src/ui/HeliosUI.js:4642</code></p>
 <p>Create the graph filtering panel with node and edge rule editors.</p>
 <h4>Parameters</h4>
 <table class="helios-api-params">
@@ -371,7 +371,7 @@ helios.createFilterPanel({
 
 <div class="helios-api-member-detail">
 
-<p class="helios-api-source">Source: <code>src/ui/HeliosUI.js:4884</code></p>
+<p class="helios-api-source">Source: <code>src/ui/HeliosUI.js:4943</code></p>
 <p>Create a metrics panel for basic graph and renderer counters.</p>
 <h4>Parameters</h4>
 <table class="helios-api-params">
@@ -396,7 +396,7 @@ helios.createMetricsPanel({
 
 <div class="helios-api-member-detail">
 
-<p class="helios-api-source">Source: <code>src/ui/HeliosUI.js:7383</code></p>
+<p class="helios-api-source">Source: <code>src/ui/HeliosUI.js:7442</code></p>
 <p>Create a debug panel for persistence and state-manager counters.</p>
 <h4>Parameters</h4>
 <table class="helios-api-params">
@@ -421,7 +421,7 @@ helios.createDebugPanel({
 
 <div class="helios-api-member-detail">
 
-<p class="helios-api-source">Source: <code>src/ui/HeliosUI.js:7481</code></p>
+<p class="helios-api-source">Source: <code>src/ui/HeliosUI.js:7540</code></p>
 <p>Dispose all UI controls, panels, listeners, timers, and container resources.</p>
 <h4>Returns</h4>
 <div class="helios-api-return"><span class="helios-api-return-type"><strong>Type</strong> <code>void</code></span></div>
@@ -433,7 +433,7 @@ helios.createDebugPanel({
 
 <div class="helios-api-member-detail">
 
-<p class="helios-api-source">Source: <code>src/ui/HeliosUI.js:7506</code></p>
+<p class="helios-api-source">Source: <code>src/ui/HeliosUI.js:7565</code></p>
 <p>Create the visual mapper configuration panel.</p>
 <h4>Parameters</h4>
 <table class="helios-api-params">
@@ -458,7 +458,7 @@ helios.createMappersPanel({
 
 <div class="helios-api-member-detail">
 
-<p class="helios-api-source">Source: <code>src/ui/HeliosUI.js:9523</code></p>
+<p class="helios-api-source">Source: <code>src/ui/HeliosUI.js:9584</code></p>
 <p>Create the layout controls panel.</p>
 <h4>Parameters</h4>
 <table class="helios-api-params">
@@ -483,7 +483,7 @@ helios.createLayoutPanel({
 
 <div class="helios-api-member-detail">
 
-<p class="helios-api-source">Source: <code>src/ui/HeliosUI.js:9535</code></p>
+<p class="helios-api-source">Source: <code>src/ui/HeliosUI.js:9596</code></p>
 <p>Create the legends controls panel.</p>
 <h4>Parameters</h4>
 <table class="helios-api-params">
@@ -508,7 +508,7 @@ helios.createLegendsPanel({
 
 <div class="helios-api-member-detail">
 
-<p class="helios-api-source">Source: <code>src/ui/HeliosUI.js:9547</code></p>
+<p class="helios-api-source">Source: <code>src/ui/HeliosUI.js:9608</code></p>
 <p>Create the camera controls panel.</p>
 <h4>Parameters</h4>
 <table class="helios-api-params">
@@ -533,7 +533,7 @@ helios.createCameraPanel({
 
 <div class="helios-api-member-detail">
 
-<p class="helios-api-source">Source: <code>src/ui/HeliosUI.js:9559</code></p>
+<p class="helios-api-source">Source: <code>src/ui/HeliosUI.js:9620</code></p>
 <p>Create the selection and hover controls panel.</p>
 <h4>Parameters</h4>
 <table class="helios-api-params">
