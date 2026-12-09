@@ -44,6 +44,10 @@ For a local source override, set `HELIOS_WEB_SOURCE` or
 to `node_modules/helios-web/src`; Helios Network still needs the source checkout
 for Python and native C reference pages.
 
+## Interactive example controls
+
+Put lesson buttons, sliders, selectors, and download actions in a row below the plot. In a Sidecode Header, use `createExamplePlot(container)` from `docs/assets/javascripts/example-plot.js`. Pass its `viewport` to Helios and add actions through `button(label, handler)` or append inputs to `controls`. The row wraps on narrow screens and reserves its own height. See [the force layout guide](docs/guides/advanced/layout.md) for an example.
+
 ## Versioned Docs
 
 The docs version follows Helios Web. The website has its own patch version. To publish a versioned snapshot of the 0.12.0 docs, run:

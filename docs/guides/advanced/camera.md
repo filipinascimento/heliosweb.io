@@ -24,22 +24,14 @@ network.nodeAttribute('_helios_visuals_position', nodes.map((_, i) => {
   return [(i < 6 ? -60 : 60) + 26 * Math.cos(angle), 26 * Math.sin(angle), 0];
 }), { type: 'float', dimension: 3 });
 
+const { createExamplePlot } = await import(new URL('/docs/assets/javascripts/example-plot.js', document.baseURI));
+const { viewport, button } = createExamplePlot(container);
+
 async function buildView(type) {
-  const view = new Helios(network, { container, mode: '2d', layout: { type } });
+  const view = new Helios(network, { container: viewport, mode: '2d', layout: { type } });
   registerCleanup(() => view.destroy());
   await view.ready;
-  container.append(controls);
   return view;
-}
-container.style.position = 'relative';
-const controls = document.createElement('div');
-controls.style.cssText = 'position:absolute; top:12px; left:48px; right:12px; z-index:10; display:flex; gap:6px; flex-wrap:wrap';
-function button(label, onClick) {
-  const control = document.createElement('button');
-  control.textContent = label;
-  control.style.cssText = 'background:white; color:#222; border:1px solid #888; border-radius:4px; padding:5px';
-  control.addEventListener('click', onClick);
-  controls.append(control);
 }
 //@BODY camera_frame
 const helios = await buildView('static');

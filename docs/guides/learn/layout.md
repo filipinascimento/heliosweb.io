@@ -25,13 +25,8 @@ network.addEdges([
 ]);
 network.nodeAttribute('name', ['Home', 'Guide', 'API', 'FAQ', 'News', 'Archive']);
 
-const stage = document.createElement('div');
-stage.className = 'helios-layout-example';
-const viewport = document.createElement('div');
-const controls = document.createElement('div');
-controls.className = 'helios-layout-controls';
-stage.append(viewport, controls);
-container.append(stage);
+const { createExamplePlot } = await import(new URL('/docs/assets/javascripts/example-plot.js', document.baseURI));
+const { viewport, controls, button } = createExamplePlot(container);
 
 async function openView(layout) {
   const view = new Helios(network, { container: viewport, mode: '2d', layout, ui: false, quickControls: false });
@@ -42,12 +37,6 @@ async function openView(layout) {
   return view;
 }
 
-function button(name, action) {
-  const button = document.createElement('button');
-  button.textContent = name;
-  button.addEventListener('click', action);
-  controls.append(button);
-}
 
 //@BODY learn_layout_pause
 const helios = await openView({ type: 'gpu-force' });

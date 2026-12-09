@@ -5,6 +5,9 @@
 Return to the [first four-node graph](basic.md). Select B, save the view, then clear the selection. Importing the saved state selects B again. Run it once with the last line commented out to see the difference.
 
 ```javascript sidecode title="Restore a selection" height=420
+//@HEADER persistence_plot
+const { createExamplePlot } = await import(new URL('/docs/assets/javascripts/example-plot.js', document.baseURI));
+const { viewport, controls } = createExamplePlot(container);
 //@BODY helios_web_persistence
 import HeliosNetwork from 'helios-network';
 import { Helios } from 'helios-web';
@@ -13,7 +16,7 @@ const network = await HeliosNetwork.create();
 const [a, b, c, d] = network.addNodes(4);
 network.addEdges([[a, b], [b, c], [b, d]]);
 
-const helios = new Helios(network, { container, mode: '2d' });
+const helios = new Helios(network, { container: viewport, mode: '2d' });
 await helios.ready;
 helios.behavior.selection.setNodeSelected(b, true);
 const state = helios.exportVisualizationState({ format: 'string' });
@@ -27,13 +30,14 @@ await helios.importVisualizationState(state);
 The saved state can be reopened in Helios. To share the current view as an image, export a PNG instead. The preview below shows the restored selection.
 
 ```javascript sidecode title="Export a PNG" height=420
+//@REF HEADER persistence_plot
 //@REF BODY helios_web_persistence
 //@BODY helios_web_exporter
 const blob = await helios.exportFigurePreviewBlob({ format: 'png', width: 960, height: 540 });
 const preview = new Image();
 preview.className = 'helios-export-preview';
 preview.src = URL.createObjectURL(blob);
-container.append(preview);
+viewport.append(preview);
 ```
 
 ## Export editable SVG
@@ -41,6 +45,7 @@ container.append(preview);
 Choose vector geometry to edit a node or edge individually in a vector editor. The image here previews the same SVG you can download. Helios keeps node contours, curved edges, loops, arrowheads, and dash patterns as geometry. Graph objects carry their network IDs in `data-node-id` or `data-edge-id` attributes.
 
 ```javascript sidecode title="Preview and download an editable SVG" height=420
+//@REF HEADER persistence_plot
 //@REF BODY helios_web_persistence
 //@BODY helios_web_export_svg
 helios.edgeDecoration('dashed-arrow');
@@ -64,7 +69,8 @@ download.className = 'helios-export-download';
 download.textContent = 'Download editable SVG';
 download.download = 'helios-figure.svg';
 download.href = url;
-container.append(image, download);
+viewport.append(image);
+controls.append(download);
 ```
 
 In the app, open **Data → Figure**, choose **SVG**, then use **SVG content** to choose how the graph is drawn.

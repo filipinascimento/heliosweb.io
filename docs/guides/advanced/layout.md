@@ -22,24 +22,12 @@ network.addEdges([
   [nodes[0], nodes[12]],
 ]);
 network.nodeAttribute('ring', (_, id) => id < 12 ? 0 : 1);
-function makeLayoutControls(container) {
-  container.style.position = 'relative';
-  const controls = document.createElement('div');
-  controls.style.cssText = 'position:absolute; top:12px; left:48px; right:12px; z-index:10; display:flex; gap:6px; flex-wrap:wrap';
-  container.append(controls);
-
-  return (label, onClick) => {
-    const button = document.createElement('button');
-    button.textContent = label;
-    button.style.cssText = 'background:white; color:#222; border:1px solid #888; border-radius:4px; padding:5px';
-    button.addEventListener('click', onClick);
-    controls.append(button);
-  };
-}
+const { createExamplePlot } = await import(new URL('/docs/assets/javascripts/example-plot.js', document.baseURI));
+const { viewport, button } = createExamplePlot(container);
 //@BODY layout_start
 const forces = { kAttraction: 0.62, kRepulsion: 1, kGravity: 0.001, linkDistance: 1 };
 const helios = new Helios(network, {
-  container, mode: '2d',
+  container: viewport, mode: '2d',
   layout: { type: 'gpu-force', options: forces },
 });
 registerCleanup(() => helios.destroy());
@@ -53,7 +41,6 @@ helios.nodeMapper.channel('color').from('ring')
 //@REF BODY layout_start
 //@BODY layout_compare
 const layout = helios.behavior.layout;
-const button = makeLayoutControls(container);
 function tryForces(patch = {}) {
   layout.parameters({ ...forces, ...patch });
   layout.start();
@@ -89,7 +76,6 @@ Try **Reheat and run** after the layout settles. Heating increases the size of u
 //@REF BODY layout_start
 //@BODY layout_temperature
 const layout = helios.behavior.layout;
-const button = makeLayoutControls(container);
 layout.parameters({ alphaDecay: 0.025, alphaTarget: 0, alphaMin: 0.02 });
 button('Pause', () => layout.stop());
 button('Reheat and run', () => {
@@ -113,7 +99,7 @@ Helios also supports the D3 force simulation in a web worker. Try its `linkDista
 //@REF HEADER layout_graph
 //@BODY layout_d3_worker
 const helios = new Helios(network, {
-  container, mode: '2d',
+  container: viewport, mode: '2d',
   layout: { type: 'd3-force-3d', options: { settings: { linkDistance: 30 } } },
 });
 registerCleanup(() => helios.destroy());

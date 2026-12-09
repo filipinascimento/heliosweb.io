@@ -22,26 +22,17 @@ network.nodeAttribute('name', ['Source', 'Hub', 'East', 'West']);
 network.nodeAttribute('_helios_visuals_position', [
   [-60, 0, 0], [0, 0, 0], [58, 33, 0], [58, -33, 0],
 ], { type: 'float', dimension: 3 });
+const { createExamplePlot } = await import(new URL('/docs/assets/javascripts/example-plot.js', document.baseURI));
+const { viewport, button } = createExamplePlot(container);
+
 const helios = new Helios(network, {
-  container, mode: '2d', layout: { type: 'static' }, session: false,
+  container: viewport, mode: '2d', layout: { type: 'static' }, session: false,
 });
 registerCleanup(() => helios.destroy());
 await helios.ready;
 helios.frameNetwork({ animate: false });
 helios.labels({ source: 'name', mode: 'selected-only', minScreenRadiusPx: 0 });
 
-container.style.position = 'relative';
-const controls = document.createElement('div');
-controls.style.cssText = 'position:absolute; top:12px; left:48px; right:12px; z-index:10; display:flex; gap:6px; flex-wrap:wrap';
-container.append(controls);
-function button(label, onClick) {
-  const control = document.createElement('button');
-  control.textContent = label;
-  control.style.cssText = 'background:white; color:#222; border:1px solid #888; border-radius:4px; padding:5px';
-  control.addEventListener('click', onClick);
-  controls.append(control);
-  return control;
-}
 //@BODY sessions_snapshot
 let snapshot;
 const restore = button('Restore view', async () => {

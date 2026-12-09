@@ -23,20 +23,17 @@ network.nodeAttribute('_helios_visuals_position', [
   [-120, 0, 0], [-55, 0, 0], [0, 45, 0], [0, -45, 0], [85, 0, 0],
 ], { type: 'float', dimension: 3 });
 
-const helios = new Helios(network, { container, mode: '2d', layout: { type: 'static' } });
+const { createExamplePlot } = await import(new URL('/docs/assets/javascripts/example-plot.js', document.baseURI));
+const { viewport, button } = createExamplePlot(container);
+const helios = new Helios(network, { container: viewport, mode: '2d', layout: { type: 'static' } });
 registerCleanup(() => helios.destroy());
 await helios.ready;
 helios.legends({ enabled: false });
 helios.frameNetwork({ animate: false });
 helios.labels({ mode: 'auto', source: 'name', minScreenRadiusPx: 0 });
 
-container.style.position = 'relative';
-
 function downloadButton(label, filename, exportBlob) {
-  const button = document.createElement('button');
-  button.className = 'helios-export-download';
-  button.textContent = label;
-  button.addEventListener('click', async () => {
+  button(label, async () => {
     const url = URL.createObjectURL(await exportBlob());
     registerCleanup(() => URL.revokeObjectURL(url));
     const link = document.createElement('a');
@@ -44,7 +41,6 @@ function downloadButton(label, filename, exportBlob) {
     link.download = filename;
     link.click();
   });
-  container.append(button);
 }
 
 //@BODY learn_export_png

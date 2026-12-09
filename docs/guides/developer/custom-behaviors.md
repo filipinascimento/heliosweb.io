@@ -22,13 +22,8 @@ network.nodeAttribute('name', ['Source', 'East', 'West']);
 network.nodeAttribute('_helios_visuals_position', [
   [-60, 0, 0], [45, 35, 0], [45, -35, 0],
 ], { type: 'float', dimension: 3 });
-const stage = document.createElement('div');
-stage.className = 'helios-layout-example';
-const viewport = document.createElement('div');
-const controls = document.createElement('div');
-controls.className = 'helios-layout-controls';
-stage.append(viewport, controls);
-container.append(stage);
+const { createExamplePlot } = await import(new URL('/docs/assets/javascripts/example-plot.js', document.baseURI));
+const { viewport, controls } = createExamplePlot(container);
 const helios = new Helios(network, { container: viewport, mode: '2d', layout: { type: 'static' } });
 registerCleanup(() => helios.destroy());
 await helios.ready;

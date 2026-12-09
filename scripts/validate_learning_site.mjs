@@ -70,6 +70,41 @@ async function checkConsole(page) {
   assert.ok(await wrapped(), 'The desktop console should wrap a long unbroken value');
 }
 
+async function checkPlotFooters(scope) {
+  const failures = await scope.locator('.helios-example-controls:not(:empty)').evaluateAll(footers =>
+    footers.filter(footer => {
+      const canvas = footer.previousElementSibling?.querySelector('canvas');
+      if (!canvas) return true;
+      const plot = canvas.getBoundingClientRect();
+      const bounds = footer.getBoundingClientRect();
+      const actions = footer.querySelectorAll('button, input, select, a');
+      return plot.height <= 0 || bounds.top < plot.bottom - 1 || [...actions].some(action => {
+        const rect = action.getBoundingClientRect();
+        return rect.left < bounds.left - 1 || rect.right > bounds.right + 1 ||
+          rect.top < bounds.top - 1 || rect.bottom > bounds.bottom + 1;
+      });
+    }).map(footer => footer.textContent.trim()));
+  assert.deepEqual(failures, [], 'Example controls must fit in their row below the canvas');
+}
+
+async function checkForceButtons(page) {
+  await page.goto(base + '/docs/guides/advanced/layout/');
+  const panel = page.locator('.sidecode').filter({ hasText: 'Compare attraction, repulsion, gravity, and link distance' });
+  const actions = panel.locator('.helios-example-controls button');
+  await actions.first().waitFor();
+  assert.equal(await actions.count(), 5);
+  for (const width of [1360, 360]) {
+    await page.setViewportSize({ width, height: 840 });
+    await panel.scrollIntoViewIfNeeded();
+    await checkPlotFooters(panel);
+    const zoom = await panel.locator('[data-helios-quick-control="zoom-out"]').boundingBox();
+    const footer = await panel.locator('.helios-example-controls').boundingBox();
+    assert.ok(zoom && zoom.y + zoom.height <= footer.y + 1, 'Zoom controls must fit above the footer');
+    await actions.filter({ hasText: 'More repulsion' }).click();
+    await actions.filter({ hasText: 'Reset forces' }).click();
+  }
+}
+
 async function checkLayoutControls(page) {
   await page.getByRole('button', { name: 'Pause', exact: true }).click();
   await page.getByRole('button', { name: 'Resume', exact: true }).click();
@@ -167,6 +202,7 @@ async function checkLesson(browser, path) {
         const start = Date.now();
         while (!visible && Date.now() - start < 8000) visible = hasDrawing(await canvas.screenshot());
         assert.ok(visible, path + ' has a blank canvas in ' + config.title);
+        await checkPlotFooters(panel);
       } else if (config.console) {
         await panel.locator('.sidecode__console-line').first().waitFor();
       }
@@ -189,7 +225,8 @@ try {
       const page = await browser.newPage();
       await checkHeader(page);
       await checkConsole(page);
-      console.log(engine.name() + ' passed desktop navigation, mobile drawer and console wrapping');
+      await checkForceButtons(page);
+      console.log(engine.name() + ' passed desktop navigation, mobile drawer, console wrapping and example controls');
     } finally {
       await browser.close();
     }

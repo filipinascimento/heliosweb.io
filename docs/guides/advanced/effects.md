@@ -33,24 +33,16 @@ positions.forEach(([ax, ay, az], a) => {
   }
 });
 network.addEdges(edges);
-const helios = new Helios(network, { container, mode: '3d', layout: { type: 'static' } });
+const { createExamplePlot } = await import(new URL('/docs/assets/javascripts/example-plot.js', document.baseURI));
+const { viewport, button } = createExamplePlot(container);
+
+const helios = new Helios(network, { container: viewport, mode: '3d', layout: { type: 'static' } });
 registerCleanup(() => helios.destroy());
 await helios.ready;
 helios.edgeOpacityScale(0);
 helios.nodeSizeScale(1.7);
 helios.frameNetwork({ animate: false });
 
-container.style.position = 'relative';
-const controls = document.createElement('div');
-controls.style.cssText = 'position:absolute; top:12px; left:48px; right:12px; z-index:10; display:flex; gap:6px; flex-wrap:wrap';
-container.append(controls);
-function button(label, onClick) {
-  const control = document.createElement('button');
-  control.textContent = label;
-  control.style.cssText = 'background:white; color:#222; border:1px solid #888; border-radius:4px; padding:5px';
-  control.addEventListener('click', onClick);
-  controls.append(control);
-}
 //@BODY effects_lighting
 helios.shadedEnabled(true)
   .shadedNodes(true)
@@ -98,16 +90,14 @@ for (let a = 0; a < positions.length; a++) {
 network.addEdges(contacts);
 network.nodeAttribute('_helios_visuals_position', positions, { type: 'float', dimension: 3 });
 
-const stage = document.createElement('div');
-stage.className = 'helios-layout-example';
-const viewport = document.createElement('div');
-const controls = document.createElement('label');
+const { createExamplePlot } = await import(new URL('/docs/assets/javascripts/example-plot.js', document.baseURI));
+const { viewport, controls } = createExamplePlot(container);
+const label = document.createElement('label');
 const checkbox = document.createElement('input');
 checkbox.type = 'checkbox';
 checkbox.checked = true;
-controls.append(checkbox, ' Ambient occlusion');
-stage.append(viewport, controls);
-container.append(stage);
+label.append(checkbox, ' Ambient occlusion');
+controls.append(label);
 
 const helios = new Helios(network, {
   container: viewport, mode: '3d', layout: { type: 'static' }, ui: false, quickControls: false,
@@ -171,18 +161,16 @@ network.addEdges(edges);
 network.nodeAttribute('_helios_visuals_position', positions, { type: 'float', dimension: 3 });
 network.edgeAttribute('corridor', routes);
 
-const stage = document.createElement('div');
-stage.className = 'helios-layout-example';
-const viewport = document.createElement('div');
-const controls = document.createElement('label');
-controls.textContent = 'Blend mode ';
+const { createExamplePlot } = await import(new URL('/docs/assets/javascripts/example-plot.js', document.baseURI));
+const { viewport, controls } = createExamplePlot(container);
+const label = document.createElement('label');
+label.textContent = 'Blend mode ';
 const select = document.createElement('select');
-controls.append(select);
+label.append(select);
 const status = document.createElement('output');
 status.setAttribute('aria-live', 'polite');
-controls.append(status);
-stage.append(viewport, controls);
-container.append(stage);
+label.append(status);
+controls.append(label);
 
 const helios = new Helios(network, {
   container: viewport, mode: '2d', layout: { type: 'static' }, ui: false, quickControls: false,

@@ -678,9 +678,7 @@
 }
 
 .helios-export-download {
-  position: absolute;
-  right: 0.75rem;
-  bottom: 0.75rem;
+  justify-self: start;
   padding: 0.2rem 0.55rem;
   border: 1px solid var(--helios-line);
   border-radius: 6px;
@@ -835,6 +833,11 @@ html {
     height: min(17rem, var(--sidecode-height));
   }
 
+  /* Leave room for the graph's zoom controls when the example buttons wrap. */
+  .md-typeset .sidecode__pane--output:has(.helios-example-controls:not(:empty)) {
+    min-height: 22rem;
+  }
+
   .md-typeset .sidecode__pane--output:has([data-role="render-tab"]:disabled) {
     height: auto;
   }
@@ -848,13 +851,19 @@ html {
   }
 }
 
-.helios-layout-example {
+.helios-example-plot {
   display: grid;
   grid-template-rows: minmax(0, 1fr) auto;
   height: 100%;
 }
 
-.helios-layout-controls {
+.helios-example-plot > :first-child {
+  position: relative;
+  min-width: 0;
+  min-height: 0;
+}
+
+.helios-example-controls {
   display: grid;
   grid-auto-flow: row;
   gap: 0.25rem;
@@ -863,20 +872,24 @@ html {
   color: var(--md-default-fg-color);
   font-size: 0.7rem;
 }
-.helios-layout-controls:empty { display: none; }
-.helios-layout-controls:has(button) { display: flex; }
+.helios-example-controls:empty { display: none; }
+.helios-example-controls:has(button) {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+}
 
-.helios-layout-controls label {
+.helios-example-controls label:has(input[type="range"]) {
   display: grid;
   grid-template-columns: 5em minmax(0, 1fr) 3em;
   align-items: center;
   gap: 0.4rem;
 }
-.helios-layout-controls output {
+.helios-example-controls output {
   text-align: end;
   font-variant-numeric: tabular-nums;
 }
-.helios-layout-controls button {
+.helios-example-controls button {
   padding: 0.15rem 0.5rem;
   border: 1px solid var(--helios-line);
   border-radius: 0.2rem;

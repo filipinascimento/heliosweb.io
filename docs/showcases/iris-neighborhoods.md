@@ -10,21 +10,21 @@ import { Helios } from 'helios-web';
 const file = await fetch('/docs/assets/umap/iris-embedding.zxnet', { signal: context.signal });
 if (!file.ok) throw new Error('Could not load the Iris embedding');
 const network = await HeliosNetwork.fromZXNet(file);
-const helios = new Helios(network, { container, ui: false, mode: '2d', layout: { type: 'static' } });
+const { createExamplePlot } = await import(new URL('/docs/assets/javascripts/example-plot.js', document.baseURI));
+const { viewport, controls } = createExamplePlot(container);
+const helios = new Helios(network, { container: viewport, ui: false, mode: '2d', layout: { type: 'static' } });
 registerCleanup(() => helios.destroy());
 await helios.ready;
 helios.background([0.035, 0.07, 0.12, 1]);
 helios.nodeSizeScale(0.035);
 helios.frameNetwork({ animate: false, paddingRatio: 0.11 });
 
-container.style.position = 'relative';
-const controls = document.createElement('label');
-controls.style.cssText = 'position:absolute;top:1rem;left:1rem;z-index:5;display:flex;gap:.45rem;align-items:center;padding:.4rem .65rem;border-radius:.35rem;background:#162c44;color:#f1f7ff;font:14px system-ui';
+const label = document.createElement('label');
 const showEdges = document.createElement('input');
 showEdges.type = 'checkbox';
 showEdges.autocomplete = 'off';
-controls.append(showEdges, 'Show neighborhood edges');
-container.append(controls);
+label.append(showEdges, 'Show neighborhood edges');
+controls.append(label);
 
 //@BODY iris_neighborhood_showcase
 // Species is a recorded class. It was attached after fitting the embedding.
