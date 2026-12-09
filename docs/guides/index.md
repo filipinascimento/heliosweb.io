@@ -2,7 +2,7 @@
 
 Helios Web is a JavaScript framework for building interactive network visualizations. You can embed a network in a web page or build your own exploration tool. If you already have a network file and want to explore it without writing code, [launch the Helios app](https://heliosweb.io/app/).
 
-In this guide you’ll build a trail map. Each **node** is a place and each **edge** is a trail joining two places. You’ll use Helios Network to store those connections and Helios Web to draw a map you can pan and zoom.
+In this guide you’ll build a trail map. Each **node** is a place and each **edge** is a trail joining two places. You’ll store those connections with [helios-network](https://github.com/filipinascimento/helios-network) and draw a map you can pan and zoom with [helios-web](https://github.com/filipinascimento/helios-web).
 
 ## Import Helios and choose where to run it
 

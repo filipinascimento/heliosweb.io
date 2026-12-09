@@ -8,7 +8,7 @@ Vite starter templates, richer analytics-interface templates, reusable UI
 snippets, conversion scripts, and verification guidance for apps built with
 `helios-web` and `helios-network`.
 
-Project link: https://github.com/filipinascimento/helios-web-builder-skill
+Browse the templates and installation instructions in [helios-web-builder-skill](https://github.com/filipinascimento/helios-web-builder-skill).
 
 ## When To Use It
 

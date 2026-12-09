@@ -5,8 +5,6 @@ connects a Python `helios_network.Network` to the Helios Web renderer through an
 AnyWidget-backed frontend in notebooks, and can also open a local browser view
 from a plain Python process.
 
-Project link: https://github.com/filipinascimento/helios-widget
-
 ## Minimal Notebook Use
 
 ```python

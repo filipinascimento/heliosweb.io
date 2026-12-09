@@ -10,9 +10,9 @@ Save this file as **main.js** in your project folder. [Open the JavaScript sourc
 --8<-- "first-network/main.js"
 ```
 
-`HeliosNetwork` is the default export of the graph package. `await HeliosNetwork.create()` initializes the WebAssembly graph store. Use the indices returned by `addNodes` when adding edges. Here, the place named Lake is the common endpoint of three trails.
+`HeliosNetwork` is the default export of [helios-network](https://github.com/filipinascimento/helios-network). `await HeliosNetwork.create()` initializes the WebAssembly graph store. Use the indices returned by `addNodes` when adding edges. Here, the place named Lake is the common endpoint of three trails.
 
-`Helios` is a named export of the visualization package. Its constructor takes the network and a DOM element with a height. `await helios.ready` waits for the view to initialize before you configure its labels and frame the network. In a component-based app, keep the instance and call `helios.destroy()` when you remove the component. By default this also disposes of its network. If your application owns and reuses that network, pass `disposeNetworkOnDestroy: false` when constructing the view.
+`Helios` is a named export of [helios-web](https://github.com/filipinascimento/helios-web). Its constructor takes the network and a DOM element with a height. `await helios.ready` waits for the view to initialize before you configure its labels and frame the network. In a component-based app, keep the instance and call `helios.destroy()` when you remove the component. By default this also disposes of its network. If your application owns and reuses that network, pass `disposeNetworkOnDestroy: false` when constructing the view.
 
 ## Run it with native browser modules { #cdn-or-static-esm }
 

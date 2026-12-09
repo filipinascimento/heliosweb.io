@@ -1,6 +1,6 @@
 # The Helios Network library
 
-Use Helios Network to build or import a graph, attach attributes, query it, and write a file. The JavaScript package stores topology and attributes in WebAssembly. Helios Web can draw the same network object. Its labels, mappers, and filters read the attributes you wrote.
+Use [helios-network](https://github.com/filipinascimento/helios-network) to build or import a graph, attach attributes, query it, and write a file. The JavaScript package stores topology and attributes in WebAssembly. Helios Web can draw the same network object. Its labels, mappers, and filters read the attributes you wrote.
 
 ## Inspect a network before opening a view
 

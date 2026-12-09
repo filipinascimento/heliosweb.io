@@ -4,8 +4,8 @@ The extraction pipeline is implemented in `scripts/generate_api_reference.py`.
 
 It generates Markdown reference pages before MkDocs builds:
 
-- Helios Web from the `filipinascimento/helios-web` source checkout.
-- Helios Network JS/WASM from `src/helios-network.js` and JSDoc in `src/js/HeliosNetwork.js`.
+- Helios Web from the [helios-web](https://github.com/filipinascimento/helios-web) source checkout.
+- The JS/WASM API in [helios-network](https://github.com/filipinascimento/helios-network) from `src/helios-network.js` and JSDoc in `src/js/HeliosNetwork.js`.
 - Helios Network Python from `helios_network.__all__` and docstrings.
 - Helios Network native C from `CX_EXTERN` and `CX_WASM_EXPORT` declarations and Doxygen-style comments in public headers.
 

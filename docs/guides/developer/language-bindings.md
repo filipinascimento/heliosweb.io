@@ -4,7 +4,7 @@ Choose the binding that fits where the data already lives. Build a network in Py
 
 ## Setup
 
-Install `helios-network` with pip in the Python environment producing the data. In the web app, install the JavaScript package and import its default `HeliosNetwork` export. Native projects can start with the headers and lifecycle functions in the [C API reference](../../api/helios-network-native-c/section-network-lifecycle.md). [JavaScript and browser setup](../installation.md).
+Install [helios-network](https://github.com/filipinascimento/helios-network) with pip in the Python environment producing the data. In the web app, install the JavaScript package and import its default `HeliosNetwork` export. Native projects can start with the headers and lifecycle functions in the [C API reference](../../api/helios-network-native-c/section-network-lifecycle.md). [JavaScript and browser setup](../installation.md).
 
 ## Hand off a graph from Python to the browser
 

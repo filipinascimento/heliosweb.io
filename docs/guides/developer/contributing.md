@@ -4,9 +4,11 @@ Start in the package that owns the behavior you want to change. A change to grap
 
 | Change | Start in | Verify |
 | --- | --- | --- |
-| Graph schema, topology, queries, or binary formats | `helios-network-v2` | The package’s tests and a round trip through any file formats you changed |
-| Rendering, layout, interaction, or behaviors | `helios-web` | Unit and browser tests, plus the affected examples |
-| Tutorial, navigation, or showcase | `heliosweb.io` | Strict site build, internal links, and the interactions described on the page |
+| Graph schema, topology, queries, or binary formats | [helios-network](https://github.com/filipinascimento/helios-network) | The package’s tests and a round trip through any file formats you changed |
+| Rendering, layout, interaction, or behaviors | [helios-web](https://github.com/filipinascimento/helios-web) | Unit and browser tests, plus the affected examples |
+| Tutorial, navigation, or showcase | [heliosweb.io](https://github.com/filipinascimento/heliosweb.io) | Strict site build, internal links, and the interactions described on the page |
+| CLI commands and session automation | [helios-cli](https://github.com/filipinascimento/helios-cli) | CLI tests and the affected command |
+| Agent instructions or starter projects | [helios-web-builder-skill](https://github.com/filipinascimento/helios-web-builder-skill) | Build and run the affected template |
 | Public API descriptions | The owning package’s source annotations | Regenerate the site reference and open the affected symbol pages |
 
 Use [the build and test commands](../development.md) for local setup and package linking. For a change that spans Network and Web, rebuild the graph package first and link it locally before testing the renderer. The build logs identify the bundles that the documentation examples loaded.

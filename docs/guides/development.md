@@ -6,24 +6,20 @@ artifacts, and keeping heliosweb.io in sync with source annotations.
 
 ## Repository Shape
 
-The Helios checkout contains related packages rather than one single package:
+Clone the repositories you need into the same parent directory. Each has its own build and test commands.
 
-- `helios-network-v2` is the C/WASM graph store plus JavaScript, Python, and
-  native C surfaces.
-- `helios-web` is the renderer, interaction, behavior, UI, layout,
-  persistence, and export package.
-- `heliosweb.io` is the MkDocs site. It stages browser runtime bundles from
-  the installed npm packages before building.
-
-Several package folders have their own build and test commands. Do not assume a
-top-level build updates everything.
+- [helios-network](https://github.com/filipinascimento/helios-network) contains the graph store, JavaScript and Python bindings, and native C headers.
+- [helios-web](https://github.com/filipinascimento/helios-web) contains the renderer, layouts, behaviors, UI, and figure export.
+- [heliosweb.io](https://github.com/filipinascimento/heliosweb.io) builds this website and stages the browser packages used by the examples.
+- [helios-cli](https://github.com/filipinascimento/helios-cli) provides the terminal command published on npm as `helios-web-cli`.
+- [helios-web-builder-skill](https://github.com/filipinascimento/helios-web-builder-skill) contains the starter projects and instructions for coding agents.
 
 ## Local Build Order
 
 When native/network code changes:
 
 ```bash
-cd helios-network-v2
+cd helios-network
 npm install
 npm run build:wasm
 npm run build

@@ -4,8 +4,6 @@ Helios Desktop is the native document shell for Helios network files. It uses
 NW.js for the app window and delegates each document view to a Helios CLI
 session, so the desktop app does not maintain a separate visualization runtime.
 
-Project link: https://github.com/filipinascimento/helios-desktop
-
 Status: coming soon on the hosted website. The development documentation below
 describes the desktop package shape and CLI-backed document model.
 

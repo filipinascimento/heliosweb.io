@@ -6,7 +6,7 @@ browser, and exposes JSON-RPC methods for scene, network, camera, layout,
 mappers, filters, labels, legends, density, metrics, picking, persistence, and
 figure export.
 
-Project link: https://www.npmjs.com/package/helios-web-cli
+Install [helios-web-cli from npm](https://www.npmjs.com/package/helios-web-cli). Its source and issue tracker are in [helios-cli](https://github.com/filipinascimento/helios-cli).
 
 ## When To Use It
 

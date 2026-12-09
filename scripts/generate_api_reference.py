@@ -48,7 +48,7 @@ HELIOS_WEB_SOURCE = resolve_source_root(
 HELIOS_NETWORK_SOURCE = resolve_source_root(
     "HELIOS_NETWORK_SOURCE",
     "helios-network",
-    ("helios-network-v2", "helios-network"),
+    ("helios-network", "helios-network-v2"),
     ("package.json", "src/helios-network.js", "src/js/HeliosNetwork.js", "python/pyproject.toml", "src/native/include/helios"),
 )
 

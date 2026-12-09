@@ -220,6 +220,16 @@ def test_examples_first_pages_use_real_sidecode_fences():
 
 def test_docs_build_path_succeeds():
     run([sys.executable, "scripts/build_docs.py"])
+    built_docs = DOCS_SITE / "site/docs"
+    assert "helios-network-v2" not in (built_docs / "search/search_index.json").read_text(encoding="utf-8")
+    for page, repos in {
+        "guides": ("helios-network", "helios-web"),
+        "guides/developer/graphs-attributes": ("helios-network",),
+        "guides/developer/contributing": ("helios-network", "helios-web", "helios-cli", "helios-web-builder-skill", "heliosweb.io"),
+    }.items():
+        html = (built_docs / page / "index.html").read_text(encoding="utf-8")
+        for repo in repos:
+            assert f'href="https://github.com/filipinascimento/{repo}"' in html, (page, repo)
     index = DOCS_SITE / "site/index.html"
     assert index.exists()
     index_text = index.read_text(encoding="utf-8")
