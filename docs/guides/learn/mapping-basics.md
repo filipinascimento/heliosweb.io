@@ -1,6 +1,8 @@
 # Map data to visual properties
 
-A mapper reads an attribute and sets a visual property such as node size. This example treats each website page as a node and each link as an edge. Visits belong to pages, so the size mapper targets nodes.
+A **mapping** connects a network attribute to something you can see. On a website network, each page is a node and each link is an edge. If a page has a numeric `visits` attribute, you can draw busy pages larger, give them a different color, or do both with the same data.
+
+Read the chain `helios.nodeMapper.channel('size').from('visits')` as “size each node by its visits.” The **channel** is the visual property you want to change. The **source** is the attribute you read. The **scale** tells Helios how to translate values into sizes or colors. To make heavily used links wider, you would use the edge mapper, the width channel, and a traffic attribute stored on the edges.
 
 ## Setup
 
@@ -58,12 +60,14 @@ Size is useful for comparing a few objects. A sequential color scale works well 
 //@REF HEADER learn_map_size_setup
 //@BODY learn_map_colormap
 helios.nodeMapper.channel('color').from('visits')
-  .colormap('interpolateBlues', { domain: [20, 90], clamp: true }).done();
+  .colormap('interpolateViridis', { domain: [20, 90], clamp: true }).done();
 helios.nodeMapper.channel('size').from('visits').linear([20, 90], [5, 11]).done();
 helios.legends({ showNodeColor: true, showNodeSize: true });
 ```
 
-A scale receives values from the input attribute and produces values for one channel. Use the same domain across multiple views when equal values should look equal. Choose [categories](mapping-categories.md) for named groups and [density](density.md) for concentrations of points.
+Home (20 visits) takes the purple end of Viridis and Guide (90 visits) takes the yellow end. The built-in name is `interpolateViridis`. [Compare all supported colormaps on this network](colormaps.md).
+
+Use the same domain across multiple views when equal values should look equal. Choose [categories](mapping-categories.md) for named groups and [density](density.md) for concentrations of points.
 
 ## Turn numeric values into bands
 

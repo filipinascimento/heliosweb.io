@@ -882,3 +882,54 @@ html {
   border-radius: 0.2rem;
   cursor: pointer;
 }
+
+.helios-colormap-explorer {
+  display: grid;
+  height: 100%;
+  grid-template-rows: minmax(0, 3fr) auto auto minmax(0, 2fr);
+  background: var(--md-default-bg-color);
+  color: var(--md-default-fg-color);
+  font-size: 0.68rem;
+}
+
+.helios-colormap-explorer > output {
+  padding: 0.2rem 0.55rem;
+  font-family: var(--md-code-font-family);
+}
+.helios-colormap-explorer input[type="search"] {
+  margin: 0.15rem 0.55rem;
+  padding: 0.3rem;
+  border: 1px solid var(--helios-line);
+  border-radius: 0.2rem;
+}
+.helios-colormap-explorer form {
+  overflow: auto;
+  padding: 0 0.55rem 0.35rem;
+}
+.helios-colormap-explorer fieldset {
+  margin: 0.35rem 0 0;
+  border: 0;
+  padding: 0;
+}
+.helios-colormap-explorer legend {
+  font-weight: 600;
+}
+.helios-colormap-explorer label {
+  display: grid;
+  grid-template-columns: auto minmax(2.5rem, 1fr) minmax(0, 2fr);
+  align-items: center;
+  gap: 0.4rem;
+  min-height: 1.4rem;
+  overflow-wrap: anywhere;
+  cursor: pointer;
+}
+.helios-colormap-explorer label[hidden] { display: none; }
+.helios-colormap-swatch {
+  height: 0.65rem;
+  border-radius: 0.1rem;
+}
+@media (max-width: 900px) {
+  .md-typeset .sidecode__pane--output:has(.helios-colormap-explorer) {
+    height: 24rem;
+  }
+}

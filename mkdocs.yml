@@ -112,7 +112,8 @@ nav:
           - Install Helios in an app: guides/installation.md
       - Layout: guides/learn/layout.md
       - Mapping:
-          - Map numeric values: guides/learn/mapping-basics.md
+          - Introduction and numeric mappings: guides/learn/mapping-basics.md
+          - Choose a colormap: guides/learn/colormaps.md
           - Categories, shapes and legends: guides/learn/mapping-categories.md
           - Style edges and show direction: guides/learn/mapping-edges.md
       - Explore the graph:

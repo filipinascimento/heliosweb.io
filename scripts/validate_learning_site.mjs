@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict';
 import { chromium, firefox, webkit } from 'playwright';
+import { colormaps } from 'helios-web';
 import { createStaticServer, listen, closeServer, hasDrawing } from './validate_visual_examples.mjs';
 
 const server = createStaticServer();
@@ -84,6 +85,29 @@ async function checkLayoutControls(page) {
   }
 }
 
+async function checkColormapExplorer(page) {
+  const gallery = page.locator('.helios-colormap-explorer');
+  const names = Object.values(colormaps).flatMap(collection => Object.keys(collection));
+  const radios = gallery.getByRole('radio');
+  const values = await radios.evaluateAll(inputs => inputs.map(input => input.value));
+  assert.deepEqual(values.sort(), names.sort());
+  const search = gallery.getByRole('searchbox');
+  for (const name of ['schemeBlues', 'interpolateViridis']) {
+    await search.fill(name);
+    await gallery.getByRole('radio', { name, exact: true }).check();
+    assert.equal(await gallery.locator('output').innerText(), name);
+    const config = await page.evaluate(() => {
+      const channel = window.__helios.nodeMapper.defaultMapper.getChannel('color');
+      return { type: channel.type, colormap: channel.colormap };
+    });
+    if (name === 'schemeBlues') assert.equal(config.type, 'categorical');
+    else assert.equal(config.colormap, name);
+  }
+  await search.fill('no-such-colormap');
+  await gallery.getByText('No matching palettes').waitFor();
+  assert.equal(await radios.count(), 0);
+}
+
 async function checkLesson(browser, path) {
   const page = await browser.newPage({ viewport: { width: 1360, height: 860 } });
   const failures = [];
@@ -112,6 +136,7 @@ async function checkLesson(browser, path) {
         await panel.locator('.sidecode__console-line').first().waitFor();
       }
     }
+    if (path === '/docs/guides/learn/colormaps/') await checkColormapExplorer(page);
     if (path === '/docs/guides/learn/layout/') await checkLayoutControls(page);
     failures.push(...await page.locator('.sidecode__console-line--error').allTextContents());
     assert.deepEqual(failures, [], path + ' reported runtime or asset errors');
