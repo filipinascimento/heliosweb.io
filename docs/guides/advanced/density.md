@@ -61,7 +61,7 @@ helios.edgeOpacityScale(0);
 helios.nodeSizeScale(0.35).nodeOpacityScale(0.28);
 helios.frameNetwork({ animate: false });
 //@BODY density_count
-helios.density({ enabled: true, property: 'Uniform', bandwidth: 24, qualityScale: 0.45 });
+helios.density({ enabled: true, property: 'Uniform', bandwidth: 10, qualityScale: 0.45 }).densityWeight(25);
 ```
 
 ## Compare absolute concentration
